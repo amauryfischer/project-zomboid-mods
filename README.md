@@ -26,3 +26,7 @@ Quatre mods solo pour Project Zomboid Build 42 : forge et minage, bricolage de s
 ## Credits
 
 Some Knox Forge icons and tiles are recolored from the base game, and Knox Combat animations and AnimSets are modified from it. Those originals belong to The Indie Stone. This is an unofficial fan project, not affiliated with The Indie Stone.
+
+## License
+
+Our own code is under the [MIT license](LICENSE). It does not cover anything taken or adapted from Project Zomboid (recolored icons and tiles, animations, AnimSets, copied game code or data), which remains the property of The Indie Stone.
