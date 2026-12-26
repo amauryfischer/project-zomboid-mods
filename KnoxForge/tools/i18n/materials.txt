@@ -1,0 +1,6 @@
+# Textes de famille des matieres ; gen_i18n_uses.py y ajoute les postes qui les consomment.
+Tooltip|Tooltip_item_KF_Ore|Raw ore. Smelt it into an ingot at a Knox Forge.|Minerai brut. Faites-le fondre en lingot dans une Forge de Knox.
+Tooltip|Tooltip_item_KF_RawGem|Uncut gemstone. Cut it with a chisel at an anvil to get a usable gem.|Gemme brute. Taillez-la au burin sur une enclume pour obtenir une pierre précieuse utilisable.
+Tooltip|Tooltip_item_KF_Ingot|Refined metal ingot. Melt it in the crucible of a hot forge to alloy it or cast it.|Lingot de métal raffiné. Fondez-le au creuset d'une forge chaude pour l'allier ou le couler.
+Tooltip|Tooltip_item_KF_Bar|Metal bar, split into halves or quarters for finer work. Feeds vanilla recipes for blades, tool heads, and armor plating.|Barre de métal, à diviser en demies ou en quarts pour un travail plus fin. Alimente les recettes vanilla de lames, têtes d'outils et plaques d'armure.
+Tooltip|Tooltip_item_KF_Sulfur|Native sulfur. Not a metal: it goes into black powder and weapon coatings.|Soufre natif. Ce n'est pas un métal : il entre dans la poudre noire et les enduits d'armes.

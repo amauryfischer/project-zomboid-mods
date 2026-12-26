@@ -1,0 +1,4 @@
+Sandbox|Sandbox_KnoxForge_DepositHits|Deposit richness|Richesse des gisements
+Sandbox|Sandbox_KnoxForge_DepositHits_tooltip|Multiplies how many swings a deposit takes before it runs out. One swing always yields one item, so this is also how much a single boulder gives you in total.|Multiplie le nombre de coups qu'un gisement encaisse avant de s'épuiser. Un coup rend toujours un objet : c'est donc aussi ce qu'un seul rocher vous rapportera en tout.
+Sandbox|Sandbox_KnoxForge_DepositRegrowDays|Deposit regrowth (days)|Repousse des gisements (jours)
+Sandbox|Sandbox_KnoxForge_DepositRegrowDays_tooltip|An exhausted deposit comes back at the same spot, same ore, full hits, after this many in-game days. 0 disables regrowth.|Un gisement épuisé revient au même endroit, même minerai, coups pleins, après ce nombre de jours de jeu. 0 désactive la repousse.

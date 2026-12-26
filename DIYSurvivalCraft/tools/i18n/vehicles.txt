@@ -1,0 +1,11 @@
+# Vehicules : forcer une portiere et faire les fils au tournevis (Mecanique niv.1)
+ContextMenu|ContextMenu_DIY_ForceDoor|Force the lock with a screwdriver|Forcer la serrure au tournevis
+ContextMenu|ContextMenu_DIY_ForceDoorNeed|You need a screwdriver and<br>Mechanics level 1<br>to force the lock.|Il faut un tournevis et Mécanique niv.1<br>pour forcer la serrure.
+ContextMenu|ContextMenu_DIY_Hotwire|Hotwire with a screwdriver|Faire les fils au tournevis
+ContextMenu|ContextMenu_DIY_HotwireNeed|No key. You need a screwdriver and<br>Mechanics level 1<br>to hotwire.|Pas de clé. Il faut un tournevis et<br>Mécanique niv.1<br>pour faire les fils.
+IG_UI|IGUI_DIY_LockResists|The lock resists.|La serrure résiste.
+IG_UI|IGUI_DIY_LockForced|The lock gives way.|La serrure cède.
+IG_UI|IGUI_DIY_HotwireDone|The engine can be started.|Le contact est câblé.
+IG_UI|IGUI_DIY_HotwireSlip|The wires slip, try again.|Les fils glissent, à refaire.
+IG_UI|IGUI_DIY_HotwireBurnt|The ignition wiring is burnt out.|Les fils du contact sont grillés.
+IG_UI|IGUI_DIY_AlarmTriggered|You set off the alarm!|Vous déclenchez l'alarme !

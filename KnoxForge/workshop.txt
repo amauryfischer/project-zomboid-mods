@@ -1,0 +1,7 @@
+version=1
+title=amo - Knox Forge
+description=Mining and smithing overhaul plugged into vanilla Build 42 blacksmithing. Mine ore-bearing rocks scattered across Knox County's forests, with drops gated by your pickaxe tier: smelt ore into ingots at the Knox Forge, alloy metals at the Foundry, and forge tiered pickaxes, axes and hammers plus stock bars at the Knox Anvil. Anvil bar recipes produce the vanilla iron and steel bars, which unlock the vanilla blacksmith's blades, tool heads and armor -- no duplicated recipes. Five tiers of progression, from stone tools to tungsten.
+description=
+description=All crafting happens at native workbench stations, no custom UI. Compatible with Build 42.20 and above. Single-player; the vanilla mining hook is solo-only for this release, multiplayer support is planned. FR + EN translations included.
+tags=Build 42;Build;Items;Misc;Balance;
+visibility=public

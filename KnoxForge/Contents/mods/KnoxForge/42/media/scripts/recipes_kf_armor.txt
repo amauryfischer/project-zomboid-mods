@@ -1,0 +1,1534 @@
+module Base
+{
+    craftRecipe KF_Forge_BronzeSheet
+    {
+        time = 200,
+        SkillRequired = Blacksmith:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:100,
+        AutoLearnAll = Blacksmith:6,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 1 [Base.KF_BronzeBar],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingchisel] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeSheet,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeSmallSheet
+    {
+        time = 200,
+        SkillRequired = Blacksmith:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:100,
+        AutoLearnAll = Blacksmith:6,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 1 [Base.KF_BronzeBarQuarter],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingchisel] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeSmallSheet,
+        }
+    }
+
+    craftRecipe KF_Split_BronzeSheet
+    {
+        time = 200,
+        SkillRequired = Blacksmith:3,
+        timedAction = HammerMetalStanding,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        inputs
+        {
+            item 1 [Base.KF_BronzeSheet],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingchisel] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 4 Base.KF_BronzeSmallSheet,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessSheet
+    {
+        time = 200,
+        SkillRequired = Blacksmith:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:100,
+        AutoLearnAll = Blacksmith:6,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 1 [Base.KF_StainlessBar],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingchisel] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessSheet,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessSmallSheet
+    {
+        time = 200,
+        SkillRequired = Blacksmith:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:100,
+        AutoLearnAll = Blacksmith:6,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 1 [Base.KF_StainlessBarQuarter],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingchisel] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessSmallSheet,
+        }
+    }
+
+    craftRecipe KF_Split_StainlessSheet
+    {
+        time = 200,
+        SkillRequired = Blacksmith:3,
+        timedAction = HammerMetalStanding,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        inputs
+        {
+            item 1 [Base.KF_StainlessSheet],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingchisel] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 4 Base.KF_StainlessSmallSheet,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumSheet
+    {
+        time = 200,
+        SkillRequired = Blacksmith:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:100,
+        AutoLearnAll = Blacksmith:6,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBar],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingchisel] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumSheet,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumSmallSheet
+    {
+        time = 200,
+        SkillRequired = Blacksmith:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:100,
+        AutoLearnAll = Blacksmith:6,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBarQuarter],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingchisel] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumSmallSheet,
+        }
+    }
+
+    craftRecipe KF_Split_TitaniumSheet
+    {
+        time = 200,
+        SkillRequired = Blacksmith:3,
+        timedAction = HammerMetalStanding,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        inputs
+        {
+            item 1 [Base.KF_TitaniumSheet],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingchisel] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 4 Base.KF_TitaniumSmallSheet,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelSheet
+    {
+        time = 200,
+        SkillRequired = Blacksmith:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:100,
+        AutoLearnAll = Blacksmith:6,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelBar],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingchisel] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelSheet,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelSmallSheet
+    {
+        time = 200,
+        SkillRequired = Blacksmith:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:100,
+        AutoLearnAll = Blacksmith:6,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelBarQuarter],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingchisel] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelSmallSheet,
+        }
+    }
+
+    craftRecipe KF_Split_TungstenSteelSheet
+    {
+        time = 200,
+        SkillRequired = Blacksmith:3,
+        timedAction = HammerMetalStanding,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        inputs
+        {
+            item 1 [Base.KF_TungstenSteelSheet],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingchisel] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 4 Base.KF_TungstenSteelSmallSheet,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeVambraceLeft
+    {
+        time = 600,
+        SkillRequired = Blacksmith:6;Tailoring:3,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:140;Tailoring:8,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:7,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_BronzeSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeVambraceLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeVambraceRight
+    {
+        time = 600,
+        SkillRequired = Blacksmith:6;Tailoring:3,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:140;Tailoring:8,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:7,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_BronzeSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeVambraceRight,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessVambraceLeft
+    {
+        time = 600,
+        SkillRequired = Blacksmith:8;Tailoring:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:180;Tailoring:10,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:9,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_StainlessSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessVambraceLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessVambraceRight
+    {
+        time = 600,
+        SkillRequired = Blacksmith:8;Tailoring:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:180;Tailoring:10,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:9,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_StainlessSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessVambraceRight,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumVambraceLeft
+    {
+        time = 600,
+        SkillRequired = Blacksmith:10;Tailoring:5,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:12,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_TitaniumSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumVambraceLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumVambraceRight
+    {
+        time = 600,
+        SkillRequired = Blacksmith:10;Tailoring:5,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:12,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_TitaniumSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumVambraceRight,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelVambraceLeft
+    {
+        time = 600,
+        SkillRequired = Blacksmith:10;Tailoring:6,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:14,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_TungstenSteelSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelVambraceLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelVambraceRight
+    {
+        time = 600,
+        SkillRequired = Blacksmith:10;Tailoring:6,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:14,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_TungstenSteelSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelVambraceRight,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeGreaveLeft
+    {
+        time = 400,
+        SkillRequired = Blacksmith:2;Tailoring:1,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:60;Tailoring:8,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:4,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_BronzeSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeGreaveLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeGreaveRight
+    {
+        time = 400,
+        SkillRequired = Blacksmith:2;Tailoring:1,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:60;Tailoring:8,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:4,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_BronzeSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeGreaveRight,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessGreaveLeft
+    {
+        time = 400,
+        SkillRequired = Blacksmith:4;Tailoring:2,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:100;Tailoring:10,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:6,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_StainlessSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessGreaveLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessGreaveRight
+    {
+        time = 400,
+        SkillRequired = Blacksmith:4;Tailoring:2,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:100;Tailoring:10,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:6,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_StainlessSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessGreaveRight,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumGreaveLeft
+    {
+        time = 400,
+        SkillRequired = Blacksmith:6;Tailoring:3,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:140;Tailoring:12,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:8,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumGreaveLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumGreaveRight
+    {
+        time = 400,
+        SkillRequired = Blacksmith:6;Tailoring:3,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:140;Tailoring:12,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:8,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumGreaveRight,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelGreaveLeft
+    {
+        time = 400,
+        SkillRequired = Blacksmith:8;Tailoring:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:180;Tailoring:14,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelGreaveLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelGreaveRight
+    {
+        time = 400,
+        SkillRequired = Blacksmith:8;Tailoring:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:180;Tailoring:14,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelGreaveRight,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeShinGuardLeft
+    {
+        time = 800,
+        SkillRequired = Blacksmith:6;Tailoring:3,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:140;Tailoring:8,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:7,
+        inputs
+        {
+            item 7 tags[base:charcoal],
+            item 3 [Base.KF_BronzeSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeShinGuardLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeShinGuardRight
+    {
+        time = 800,
+        SkillRequired = Blacksmith:6;Tailoring:3,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:140;Tailoring:8,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:7,
+        inputs
+        {
+            item 7 tags[base:charcoal],
+            item 3 [Base.KF_BronzeSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeShinGuardRight,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessShinGuardLeft
+    {
+        time = 800,
+        SkillRequired = Blacksmith:8;Tailoring:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:180;Tailoring:10,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:9,
+        inputs
+        {
+            item 7 tags[base:charcoal],
+            item 3 [Base.KF_StainlessSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessShinGuardLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessShinGuardRight
+    {
+        time = 800,
+        SkillRequired = Blacksmith:8;Tailoring:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:180;Tailoring:10,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:9,
+        inputs
+        {
+            item 7 tags[base:charcoal],
+            item 3 [Base.KF_StainlessSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessShinGuardRight,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumShinGuardLeft
+    {
+        time = 800,
+        SkillRequired = Blacksmith:10;Tailoring:5,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:12,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 7 tags[base:charcoal],
+            item 3 [Base.KF_TitaniumSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumShinGuardLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumShinGuardRight
+    {
+        time = 800,
+        SkillRequired = Blacksmith:10;Tailoring:5,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:12,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 7 tags[base:charcoal],
+            item 3 [Base.KF_TitaniumSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumShinGuardRight,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelShinGuardLeft
+    {
+        time = 800,
+        SkillRequired = Blacksmith:10;Tailoring:6,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:14,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 7 tags[base:charcoal],
+            item 3 [Base.KF_TungstenSteelSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelShinGuardLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelShinGuardRight
+    {
+        time = 800,
+        SkillRequired = Blacksmith:10;Tailoring:6,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:14,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 7 tags[base:charcoal],
+            item 3 [Base.KF_TungstenSteelSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelShinGuardRight,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeThighGuardLeft
+    {
+        time = 600,
+        SkillRequired = Blacksmith:6;Tailoring:3,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:140;Tailoring:8,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:7,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_BronzeSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeThighGuardLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeThighGuardRight
+    {
+        time = 600,
+        SkillRequired = Blacksmith:6;Tailoring:3,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:140;Tailoring:8,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:7,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_BronzeSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeThighGuardRight,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessThighGuardLeft
+    {
+        time = 600,
+        SkillRequired = Blacksmith:8;Tailoring:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:180;Tailoring:10,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:9,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_StainlessSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessThighGuardLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessThighGuardRight
+    {
+        time = 600,
+        SkillRequired = Blacksmith:8;Tailoring:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:180;Tailoring:10,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:9,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_StainlessSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessThighGuardRight,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumThighGuardLeft
+    {
+        time = 600,
+        SkillRequired = Blacksmith:10;Tailoring:5,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:12,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_TitaniumSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumThighGuardLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumThighGuardRight
+    {
+        time = 600,
+        SkillRequired = Blacksmith:10;Tailoring:5,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:12,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_TitaniumSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumThighGuardRight,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelThighGuardLeft
+    {
+        time = 600,
+        SkillRequired = Blacksmith:10;Tailoring:6,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:14,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_TungstenSteelSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelThighGuardLeft,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelThighGuardRight
+    {
+        time = 600,
+        SkillRequired = Blacksmith:10;Tailoring:6,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:14,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_TungstenSteelSmallSheet],
+            item 2 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.Buckle],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelThighGuardRight,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeCodpiece
+    {
+        time = 400,
+        SkillRequired = Blacksmith:2;Tailoring:2,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:60;Tailoring:4,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:4,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_BronzeSmallSheet],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingpunch;base:smallpunch] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:headingtool] mode:keep,
+            item 1 tags[base:scissors] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:leathercrudetannedsmall],
+            item 1 tags[base:heavythread],
+            item 1 [Base.LeatherStrips] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeCodpiece,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessCodpiece
+    {
+        time = 400,
+        SkillRequired = Blacksmith:4;Tailoring:3,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:100;Tailoring:5,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:6,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_StainlessSmallSheet],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingpunch;base:smallpunch] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:headingtool] mode:keep,
+            item 1 tags[base:scissors] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:leathercrudetannedsmall],
+            item 1 tags[base:heavythread],
+            item 1 [Base.LeatherStrips] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessCodpiece,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumCodpiece
+    {
+        time = 400,
+        SkillRequired = Blacksmith:6;Tailoring:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:140;Tailoring:6,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:8,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumSmallSheet],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingpunch;base:smallpunch] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:headingtool] mode:keep,
+            item 1 tags[base:scissors] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:leathercrudetannedsmall],
+            item 1 tags[base:heavythread],
+            item 1 [Base.LeatherStrips] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumCodpiece,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelCodpiece
+    {
+        time = 400,
+        SkillRequired = Blacksmith:8;Tailoring:5,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:180;Tailoring:7,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelSmallSheet],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingpunch;base:smallpunch] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:headingtool] mode:keep,
+            item 1 tags[base:scissors] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:leathercrudetannedsmall],
+            item 1 tags[base:heavythread],
+            item 1 [Base.LeatherStrips] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelCodpiece,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeGorget
+    {
+        time = 600,
+        SkillRequired = Blacksmith:4;Tailoring:2,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:100;Tailoring:4,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:4,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_BronzeSmallSheet],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingpunch;base:smallpunch] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:headingtool] mode:keep,
+            item 1 tags[base:scissors] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:leathercrudetannedsmall],
+            item 1 tags[base:heavythread],
+            item 1 [Base.LeatherStrips] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeGorget,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessGorget
+    {
+        time = 600,
+        SkillRequired = Blacksmith:6;Tailoring:3,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:140;Tailoring:5,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:6,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_StainlessSmallSheet],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingpunch;base:smallpunch] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:headingtool] mode:keep,
+            item 1 tags[base:scissors] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:leathercrudetannedsmall],
+            item 1 tags[base:heavythread],
+            item 1 [Base.LeatherStrips] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessGorget,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumGorget
+    {
+        time = 600,
+        SkillRequired = Blacksmith:8;Tailoring:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:180;Tailoring:6,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:8,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_TitaniumSmallSheet],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingpunch;base:smallpunch] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:headingtool] mode:keep,
+            item 1 tags[base:scissors] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:leathercrudetannedsmall],
+            item 1 tags[base:heavythread],
+            item 1 [Base.LeatherStrips] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumGorget,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelGorget
+    {
+        time = 600,
+        SkillRequired = Blacksmith:10;Tailoring:5,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:7,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 2 [Base.KF_TungstenSteelSmallSheet],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 tags[base:metalworkingpunch;base:smallpunch] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:headingtool] mode:keep,
+            item 1 tags[base:scissors] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:leathercrudetannedsmall],
+            item 1 tags[base:heavythread],
+            item 1 [Base.LeatherStrips] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelGorget,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeGloves
+    {
+        time = 300,
+        SkillRequired = Blacksmith:4;Tailoring:2,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:100;Tailoring:4,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:4,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 1 [Base.KF_BronzeSmallSheet],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl;base:smallpunch] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:headingtool] mode:keep,
+            item 1 tags[base:scissors] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+            item 1 [Base.Gloves_FingerlessGloves;Base.Gloves_FingerlessLeatherGloves;Base.Gloves_FingerlessLeatherGloves_Black;Base.Gloves_LeatherGloves;Base.Gloves_LeatherGlovesBlack;Base.Gloves_LeatherGlovesBrown],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeGloves,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessGloves
+    {
+        time = 300,
+        SkillRequired = Blacksmith:6;Tailoring:3,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:140;Tailoring:5,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:6,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 1 [Base.KF_StainlessSmallSheet],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl;base:smallpunch] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:headingtool] mode:keep,
+            item 1 tags[base:scissors] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+            item 1 [Base.Gloves_FingerlessGloves;Base.Gloves_FingerlessLeatherGloves;Base.Gloves_FingerlessLeatherGloves_Black;Base.Gloves_LeatherGloves;Base.Gloves_LeatherGlovesBlack;Base.Gloves_LeatherGlovesBrown],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessGloves,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumGloves
+    {
+        time = 300,
+        SkillRequired = Blacksmith:8;Tailoring:4,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:180;Tailoring:6,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:8,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumSmallSheet],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl;base:smallpunch] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:headingtool] mode:keep,
+            item 1 tags[base:scissors] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+            item 1 [Base.Gloves_FingerlessGloves;Base.Gloves_FingerlessLeatherGloves;Base.Gloves_FingerlessLeatherGloves_Black;Base.Gloves_LeatherGloves;Base.Gloves_LeatherGlovesBlack;Base.Gloves_LeatherGlovesBrown],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumGloves,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelGloves
+    {
+        time = 300,
+        SkillRequired = Blacksmith:10;Tailoring:5,
+        NeedToBeLearn = true,
+        timedAction = HammerMetalStanding,
+        xpAward = Blacksmith:220;Tailoring:7,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeArmor,
+        AutoLearnAll = Blacksmith:10,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelSmallSheet],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:awl;base:smallpunch] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:headingtool] mode:keep,
+            item 1 tags[base:scissors] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:heavythread],
+            item 1 [Base.Gloves_FingerlessGloves;Base.Gloves_FingerlessLeatherGloves;Base.Gloves_FingerlessLeatherGloves_Black;Base.Gloves_LeatherGloves;Base.Gloves_LeatherGlovesBlack;Base.Gloves_LeatherGlovesBrown],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelGloves,
+        }
+    }
+}

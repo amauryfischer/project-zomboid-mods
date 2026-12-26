@@ -1,0 +1,102 @@
+# Traductions du lot ALCHIMIE DU VIVANT (recipes_diy_alchemy.txt / items_diy_alchemy.txt)
+# Format : TABLE|CLE|texte anglais|texte francais
+# Les cles Recipes et ItemName sont sans prefixe, Tooltip_x et IGUI_x gardent le leur.
+# A fusionner a la main dans lua/shared/Translate/{EN,FR}/*.json
+
+IG_UI|IGUI_CraftingCategories_DIYBiomat|Living Materials|Matières du vivant
+IG_UI|IGUI_CraftingCategories_DIYRemedies|Foraged Remedies|Remèdes de cueillette
+
+ItemName|Base.DIY_PlantFiber|Retted Plant Fibre|Fibre végétale rouie
+ItemName|Base.DIY_RawSilk|Raw Silk|Soie grège
+ItemName|Base.DIY_PlantDown|Thistle Down|Duvet de chardon
+ItemName|Base.DIY_PlantWax|Berry Wax|Cire de baies
+ItemName|Base.DIY_InsectFat|Rendered Insect Fat|Graisse d'insecte fondue
+ItemName|Base.DIY_TanninExtract|Tannin Extract|Extrait tannique
+ItemName|Base.DIY_FormicExtract|Formic Extract|Extrait formique
+ItemName|Base.DIY_CarmineExtract|Carmine Extract|Extrait de carmin
+ItemName|Base.DIY_ChitinFlake|Chitin Flakes|Écailles de chitine
+ItemName|Base.DIY_BoneMeal|Bone Meal|Farine d'os
+ItemName|Base.DIY_CarmineJar|Jar of Carmine Dye|Bocal de teinture au carmin
+ItemName|Base.DIY_IronGallInk|Jar of Iron Gall Ink|Bocal d'encre ferro-gallique
+ItemName|Base.DIY_ForageDyeJar|Jar of Foraged Dye|Bocal de teinture de cueillette
+ItemName|Base.DIY_ComfreyPoultice|Comfrey Field Dressing|Pansement à la consoude
+ItemName|Base.DIY_PlantainSalve|Plantain Salve|Baume de plantain
+ItemName|Base.DIY_GarlicTincture|Wild Garlic Tincture|Teinture d'ail sauvage
+ItemName|Base.DIY_RosehipSyrup|Rosehip Syrup|Sirop de cynorrhodon
+ItemName|Base.DIY_MallowSyrup|Mallow Syrup|Sirop de mauve
+ItemName|Base.DIY_ForageCoffee|Foraged Coffee Substitute|Ersatz de café de cueillette
+ItemName|Base.DIY_GingerTonic|Wild Ginger Tonic|Tonique au gingembre sauvage
+ItemName|Base.DIY_GinsengTonic|Ginseng Tonic|Tonique au ginseng
+ItemName|Base.DIY_CalmingDraught|Calming Draught|Préparation apaisante
+ItemName|Base.DIY_NettleInfusion|Nettle Infusion|Infusion d'ortie
+ItemName|Base.DIY_ProteinMeal|Famine Protein Meal|Farine de protéines de disette
+
+Tooltip|Tooltip_DIY_ComfreyPoultice|Crushed comfrey taken up into a cloth strip. Unlike a cataplasm it also binds the wound.|Consoude écrasée prise dans une bande de tissu. Contrairement à un cataplasme, elle bande aussi la plaie.
+Tooltip|Tooltip_DIY_PlantainSalve|Plantain worked into a fatty base so it stays on the skin. Holds better than a poultice.|Plantain monté dans un corps gras pour qu'il tienne sur la peau. Tient mieux qu'un cataplasme.
+Tooltip|Tooltip_DIY_GarlicTincture|Wild garlic steeped in distilled alcohol. Helps against an infection, but nowhere near a real course of antibiotics.|Ail sauvage macéré dans de l'alcool distillé. Aide contre une infection, mais reste très loin d'une vraie boîte d'antibiotiques.
+Tooltip|Tooltip_DIY_RosehipSyrup|Rosehips cooked down with sugar. Britain lived on this when citrus stopped coming.|Cynorrhodons réduits avec du sucre. La Grande-Bretagne a vécu là-dessus quand les agrumes ont cessé d'arriver.
+Tooltip|Tooltip_DIY_MallowSyrup|Thick, sweet, soothing. Mallow was the softening plant of every country pharmacy.|Épais, sucré, adoucissant. La mauve était la plante émolliente de toutes les pharmacies de campagne.
+Tooltip|Tooltip_DIY_ForageCoffee|Roasted roots or acorns. It is not coffee, but it keeps the eyes open.|Racines ou glands torréfiés. Ce n'est pas du café, mais ça garde les yeux ouverts.
+Tooltip|Tooltip_DIY_GingerTonic|Wild ginger is the rarest root in the woods. Nothing settles a turning stomach better.|Le gingembre sauvage est la racine la plus rare des bois. Rien ne calme mieux un estomac qui se retourne.
+Tooltip|Tooltip_DIY_GinsengTonic|Ginseng drawn out in alcohol. The cash crop of the Appalachians, now a way to stay on your feet.|Ginseng extrait à l'alcool. La culture de rente des Appalaches, devenue un moyen de rester debout.
+Tooltip|Tooltip_DIY_CalmingDraught|An infusion of the calming plants of the forest floor. It will not put you to sleep, but it lets you.|Une infusion des plantes apaisantes du sous-bois. Elle ne vous endort pas, elle vous laisse dormir.
+Tooltip|Tooltip_DIY_NettleInfusion|Nettles grow everywhere and the drink is worth about that much. Still better than warm water.|L'ortie pousse partout et la boisson vaut à peu près ça. Ça reste mieux que de l'eau tiède.
+Tooltip|Tooltip_DIY_ProteinMeal|Everything that crawls, dried and ground. All the calories you need and not one pleasant mouthful.|Tout ce qui rampe, séché et broyé. Toutes les calories qu'il faut et pas une bouchée agréable.
+
+Recipes|RetNettlesIntoFiber|Ret nettles into fibre|Rouir des orties en fibre
+Recipes|RetThistleIntoFiber|Ret thistle into fibre|Rouir du chardon en fibre
+Recipes|SpinFiberIntoString|Spin fibre into string|Filer de la fibre en ficelle
+Recipes|SpinFiberIntoTwine|Spin fibre into twine|Filer de la fibre en cordelette
+Recipes|BraidFiberIntoRope|Braid fibre into rope|Tresser de la fibre en corde
+Recipes|PressFiberIntoPaper|Press fibre into paper|Presser de la fibre en papier
+Recipes|WeaveFiberBandage|Weave fibre bandages|Tisser des pansements en fibre
+Recipes|ReelSilkFromCocoons|Reel silk from cocoons|Dévider la soie des cocons
+Recipes|SpinSilkIntoThread|Spin silk into thread|Filer la soie en fil
+Recipes|SpinSilkIntoFishingLine|Spin silk into fishing line|Filer la soie en ligne de pêche
+Recipes|SpinFiberIntoFishingLine|Spin fibre into fishing line|Filer de la fibre en ligne de pêche
+Recipes|CardThistleDown|Card thistle down|Carder du duvet de chardon
+Recipes|MakeTinderBlockFromDown|Make a tinder block from down|Faire un allume-feu au duvet
+Recipes|RenderBayberryWax|Render berry wax|Fondre de la cire de baies
+Recipes|MakeWaxCandle|Make a wax candle|Faire une bougie de cire
+Recipes|MakeFatCandle|Make a tallow candle|Faire une chandelle de suif
+Recipes|WaxClothIntoTarpPiece|Wax cloth into oilcloth|Cirer du tissu en toile cirée
+Recipes|RenderInsectFat|Render insect fat|Fondre de la graisse d'insecte
+Recipes|RenderInsectFatIntoGlycerin|Render insect fat into glycerin|Transformer la graisse d'insecte en glycérine
+Recipes|LeachAcornsIntoFlour|Leach acorns into flour|Lessiver des glands en farine
+Recipes|SteepLeavesIntoTannin|Steep leaves into tannin|Faire macérer des feuilles en tannin
+Recipes|CalcineShellsIntoLime|Calcine shells into quicklime|Calciner des coquilles en chaux vive
+Recipes|CalcineEggshellsIntoLime|Calcine eggshells into quicklime|Calciner des coquilles d'oeuf en chaux vive
+Recipes|GrindShellsIntoAbrasive|Grind shells into abrasive|Broyer des coquilles en abrasif
+Recipes|GrindBonesIntoMeal|Grind bones into bone meal|Broyer des os en farine d'os
+Recipes|MakeBoneFertilizer|Make bone meal fertiliser|Faire de l'engrais à la farine d'os
+Recipes|ExtractChitinFromShells|Extract chitin from carapaces|Extraire la chitine des carapaces
+Recipes|MakeChitinGlue|Make chitin glue|Faire de la colle de chitine
+Recipes|MakeChitinWoodGlue|Make chitin wood glue|Faire de la colle à bois de chitine
+Recipes|ExtractFormicFromTermites|Extract formic from termites|Extraire du formique des termites
+Recipes|ConcentrateFormicIntoAcid|Concentrate formic extract into acid|Concentrer l'extrait formique en acide
+Recipes|ExtractCarmineFromLadybugs|Extract carmine from ladybugs|Extraire du carmin des coccinelles
+Recipes|MakeCarmineDyeJar|Make a jar of carmine dye|Faire un bocal de teinture au carmin
+Recipes|MakeMushroomDyeJar|Make a jar of mushroom dye|Faire un bocal de teinture de champignons
+Recipes|MakeBerryDyeJar|Make a jar of berry dye|Faire un bocal de teinture de baies
+Recipes|MakeLeafDyeJar|Make a jar of leaf dye|Faire un bocal de teinture de feuilles
+Recipes|MakeIronGallInk|Make iron gall ink|Faire de l'encre ferro-gallique
+Recipes|MakeInkPen|Make an ink pen|Tailler une plume à encre
+Recipes|FixDyeWithTannin|Fix dye with tannin|Fixer une teinture au tannin
+Recipes|MakeTanninWoodStain|Make tannin wood stain|Faire un brou à bois au tannin
+Recipes|MakeEarthPaintFromDye|Make earth paint from dye|Faire une peinture de terre à la teinture
+Recipes|MakeComfreyDressing|Make a comfrey field dressing|Faire un pansement à la consoude
+Recipes|MakePlantainSalve|Make a plantain salve|Faire un baume de plantain
+Recipes|MakeGarlicTincture|Make wild garlic tincture|Faire une teinture d'ail sauvage
+Recipes|MakeHerbalAntiseptic|Make herbal antiseptic|Faire un antiseptique aux herbes
+Recipes|MakeRosehipSyrup|Make rosehip syrup|Faire du sirop de cynorrhodon
+Recipes|PressVitaminTablets|Press vitamin tablets|Presser des comprimés de vitamines
+Recipes|MakeMallowSyrup|Make mallow syrup|Faire du sirop de mauve
+Recipes|RoastDandelionCoffee|Roast dandelion root coffee|Torréfier un café de racine de pissenlit
+Recipes|RoastAcornCoffee|Roast acorn coffee|Torréfier un café de glands
+Recipes|MakeGingerTonic|Make wild ginger tonic|Faire un tonique au gingembre sauvage
+Recipes|MakeGinsengTonic|Make ginseng tonic|Faire un tonique au ginseng
+Recipes|MakeCalmingDraught|Make a calming draught|Faire une préparation apaisante
+Recipes|MakeNettleInfusion|Make nettle infusion|Faire une infusion d'ortie
+Recipes|MakeMedicinalTeabags|Make medicinal teabags|Faire des sachets d'infusion médicinale
+Recipes|RinseAlchemyJar|Rinse an alchemy jar|Rincer un bocal d'alchimie
+Recipes|MakeProteinMeal|Make famine protein meal|Faire de la farine de protéines de disette

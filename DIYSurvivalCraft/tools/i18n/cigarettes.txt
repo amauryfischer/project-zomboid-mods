@@ -1,0 +1,31 @@
+# Cigarettes : sept paliers de rarete, voir docs/plans/2026-09-08-cigarettes-rarete-dependance.md
+ItemName|Base.CigaretteBlack|Cigarette (Black Reserve)|Cigarette Réserve noire
+ItemName|Base.CigaretteBlackPack|Cigarette Pack (Black Reserve)|Paquet de Réserve noire
+ItemName|Base.CigaretteHavana|Cigarette (Havana)|Cigarette Havane
+ItemName|Base.CigaretteHavanaPack|Cigarette Pack (Havana)|Paquet de Havane
+ItemName|Base.CigarettePresidential|Cigarette (Presidential)|Cigarette Présidentielle
+ItemName|Base.CigarettePresidentialPack|Cigarette Pack (Presidential)|Paquet de Présidentielles
+ItemName|Base.CigaretteLast|The Last Cigarette in the World|Dernière cigarette du monde
+ItemName|Base.CigaretteLastPack|Pack of the Last Cigarettes in the World|Paquet des dernières cigarettes du monde
+Recipes|TakeACigaretteBlack|Take One Cigarette (Black Reserve)|Prendre une cigarette (Réserve noire)
+Recipes|AddACigaretteBlack|Add One Cigarette to Pack (Black Reserve)|Ajouter une cigarette au paquet (Réserve noire)
+Recipes|TakeACigaretteHavana|Take One Cigarette (Havana)|Prendre une cigarette (Havane)
+Recipes|AddACigaretteHavana|Add One Cigarette to Pack (Havana)|Ajouter une cigarette au paquet (Havane)
+Recipes|TakeACigarettePresidential|Take One Cigarette (Presidential)|Prendre une cigarette (Présidentielle)
+Recipes|AddACigarettePresidential|Add One Cigarette to Pack (Presidential)|Ajouter une cigarette au paquet (Présidentielle)
+Recipes|TakeACigaretteLast|Take One Cigarette (Last in the World)|Prendre une cigarette (Dernière du monde)
+Recipes|AddACigaretteLast|Add One Cigarette to Pack (Last in the World)|Ajouter une cigarette au paquet (Dernière du monde)
+Tooltip|Tooltip_item_CigaretteLight|Common. Takes the edge off stress. Builds addiction: 1 point.|Commune. Calme un peu le stress. Crée une dépendance : 1 point.
+Tooltip|Tooltip_item_CigaretteLightPack|Common. Twenty cigarettes that take the edge off stress. Builds addiction: 1 point.|Commune. Vingt cigarettes qui calment un peu le stress. Crée une dépendance : 1 point.
+Tooltip|Tooltip_item_CigaretteMenthol|Uncommon. Soothes stress and lifts the mood a little. Builds addiction: 1 point.|Peu commune. Calme le stress et remonte un peu le moral. Crée une dépendance : 1 point.
+Tooltip|Tooltip_item_CigaretteMentholPack|Uncommon. Twenty cigarettes that soothe stress and lift the mood a little. Builds addiction: 1 point.|Peu commune. Vingt cigarettes qui calment le stress et remontent un peu le moral. Crée une dépendance : 1 point.
+Tooltip|Tooltip_item_CigaretteGold|Rare. Soothes stress, lifts the mood and dulls pain. Builds addiction: 2 points.|Rare. Calme le stress, remonte le moral et atténue la douleur. Crée une dépendance : 2 points.
+Tooltip|Tooltip_item_CigaretteGoldPack|Rare. Twenty cigarettes that soothe stress, lift the mood and dull pain. Builds addiction: 2 points.|Rare. Vingt cigarettes qui calment le stress, remontent le moral et atténuent la douleur. Crée une dépendance : 2 points.
+Tooltip|Tooltip_item_CigaretteBlack|Epic. Strongly soothes stress, lifts the mood, relieves pain and shakes off some fatigue. Builds addiction: 3 points.|Épique. Apaise fortement le stress, remonte le moral, soulage la douleur et chasse un peu la fatigue. Crée une dépendance : 3 points.
+Tooltip|Tooltip_item_CigaretteBlackPack|Epic. Twenty cigarettes that strongly soothe stress, lift the mood, relieve pain and shake off some fatigue. Builds addiction: 3 points.|Épique. Vingt cigarettes qui apaisent fortement le stress, remontent le moral, soulagent la douleur et chassent un peu la fatigue. Crée une dépendance : 3 points.
+Tooltip|Tooltip_item_CigaretteHavana|Legendary. Everything Black Reserve does, plus it clears panic and restores 30% endurance. Builds addiction: 4 points.|Légendaire. Tout ce que fait la Réserve noire, dissipe la panique et rend 30 % d'endurance. Crée une dépendance : 4 points.
+Tooltip|Tooltip_item_CigaretteHavanaPack|Legendary. Twenty cigarettes that do everything Black Reserve does, clear panic and restore 30% endurance. Builds addiction: 4 points.|Légendaire. Vingt cigarettes qui font tout ce que fait la Réserve noire, dissipent la panique et rendent 30 % d'endurance. Crée une dépendance : 4 points.
+Tooltip|Tooltip_item_CigarettePresidential|Mythic. Everything Havana does, then for one hour: no panic, full endurance, no pain. Builds addiction: 6 points.|Mythique. Tout ce que fait la Havane, puis pendant une heure : aucune panique, endurance pleine, aucune douleur. Crée une dépendance : 6 points.
+Tooltip|Tooltip_item_CigarettePresidentialPack|Mythic. Twenty cigarettes that do everything Havana does, then for one hour: no panic, full endurance, no pain. Builds addiction: 6 points.|Mythique. Vingt cigarettes qui font tout ce que fait la Havane, puis pendant une heure : aucune panique, endurance pleine, aucune douleur. Crée une dépendance : 6 points.
+Tooltip|Tooltip_item_CigaretteLast|Unique. Everything Presidential does, wipes out fatigue and keeps the effects going for four hours. Builds addiction: 8 points.|Unique. Tout ce que fait la Présidentielle, efface la fatigue et prolonge les effets pendant quatre heures. Crée une dépendance : 8 points.
+Tooltip|Tooltip_item_CigaretteLastPack|Unique. Only five cigarettes, each doing everything Presidential does, wiping out fatigue and keeping the effects going for four hours. Builds addiction: 8 points.|Unique. Cinq cigarettes seulement, qui font tout ce que fait la Présidentielle, effacent la fatigue et prolongent les effets pendant quatre heures. Crée une dépendance : 8 points.

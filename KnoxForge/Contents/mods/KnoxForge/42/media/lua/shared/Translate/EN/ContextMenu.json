@@ -1,0 +1,15 @@
+{
+    "ContextMenu_KF_Coat": "Apply coating",
+    "ContextMenu_KF_Gem": "Set a gem at the anvil",
+    "ContextMenu_KF_Melt": "Melting",
+    "ContextMenu_KF_Mine_Named": "Mine: %1",
+    "ContextMenu_KF_Mine_Wear": "Mine %1 (%2)",
+    "ContextMenu_KF_OpenStation": "Knox Forge",
+    "ContextMenu_KF_Perm": "Rework at the anvil",
+    "ContextMenu_KF_Prospect": "Sound the ground",
+    "ContextMenu_KF_Quench": "Quench in water",
+    "ContextMenu_KF_QuenchMany": "Quench the hot pieces (%1)",
+    "ContextMenu_KF_ReadHandbook": "Consult the handbook",
+    "ContextMenu_KF_Stoke": "Feed charcoal",
+    "ContextMenu_KF_StokeMany": "Load the hearth (%1 charcoal)"
+}

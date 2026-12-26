@@ -1,0 +1,581 @@
+module Base
+{
+    /* ============================================================
+       RECUPERATION LOURDE — v3.3
+       ------------------------------------------------------------
+       Deuxieme vague : epaves de voiture, contenants rigides,
+       petit outillage et rebuts de bureau. Toutes les entrees
+       listees ici n'etaient citees par AUCUNE recette du jeu de
+       base ni par le reste du mod (verifie contre les scripts
+       vanilla, mappers et listes a point-virgule compris).
+       ============================================================ */
+
+    /* ============================================================
+       EPAVE AUTOMOBILE — une carcasse, c'est de la tole gratuite
+       ============================================================ */
+
+    /* Les vitres se cassent vers l'exterieur : le verre reste
+       exploitable, la garniture non. */
+    craftRecipe SalvageCarWindow
+    {
+        timedAction = SmashBottle,
+        time = 90,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:5,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeVeryLight],
+            item 1 [Base.Windshield1;Base.Windshield2;Base.Windshield3;Base.RearWindshield1;Base.RearWindshield2;Base.RearWindshield3;Base.FrontWindow1;Base.FrontWindow2;Base.FrontWindow3;Base.RearWindow1;Base.RearWindow2;Base.RearWindow3] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 4 Base.BrokenGlass,
+        }
+    }
+
+    craftRecipe SalvageCarDoor
+    {
+        timedAction = SawSmallItemMetal,
+        time = 400,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:15;Maintenance:10,
+        inputs
+        {
+            item 1 tags[base:metalsaw;base:sheetmetalsnips] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.FrontCarDoor1;Base.FrontCarDoor2;Base.FrontCarDoor3;Base.RearCarDoor1;Base.RearCarDoor2;Base.RearCarDoor3;Base.RearCarDoorDouble1;Base.RearCarDoorDouble2;Base.RearCarDoorDouble3;Base.EngineDoor1;Base.EngineDoor2;Base.EngineDoor3;Base.TrunkDoor1;Base.TrunkDoor2;Base.TrunkDoor3] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.SheetMetal,
+            item 3 Base.ScrapMetal,
+        }
+    }
+
+    /* Le siege donne le rembourrage ; les ressorts de l'assise sont
+       du fil d'acier tout trouve. */
+    craftRecipe SalvageCarSeat
+    {
+        timedAction = CutClothing,
+        time = 260,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:8;Maintenance:5,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.NormalCarSeat1;Base.NormalCarSeat2;Base.NormalCarSeat3;Base.VanSeatsTrunk2] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 6 Base.CottonBalls,
+            item 4 Base.RippedSheets,
+            item 3 Base.Wire,
+        }
+    }
+
+    craftRecipe SalvageCarMuffler
+    {
+        timedAction = SawSmallItemMetal,
+        time = 280,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:12,
+        inputs
+        {
+            item 1 tags[base:metalsaw] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.ModernCarMuffler1;Base.ModernCarMuffler2;Base.ModernCarMuffler3;Base.NormalCarMuffler1;Base.NormalCarMuffler2;Base.NormalCarMuffler3;Base.OldCarMuffler1;Base.OldCarMuffler2;Base.OldCarMuffler3] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.MetalPipe,
+            item 3 Base.ScrapMetal,
+        }
+    }
+
+    craftRecipe SalvageCarFuelTank
+    {
+        timedAction = SawSmallItemMetal,
+        time = 360,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:15,
+        inputs
+        {
+            item 1 tags[base:metalsaw;base:sheetmetalsnips] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.BigGasTank1;Base.BigGasTank2;Base.BigGasTank3;Base.NormalGasTank1;Base.NormalGasTank2;Base.NormalGasTank3;Base.SmallGasTank1;Base.SmallGasTank2;Base.SmallGasTank3] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 3 Base.SheetMetal,
+            item 2 Base.ScrapMetal,
+        }
+    }
+
+    craftRecipe SalvageCarTrunk
+    {
+        timedAction = SawSmallItemMetal,
+        time = 320,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:12;Maintenance:8,
+        inputs
+        {
+            item 1 tags[base:metalsaw;base:sheetmetalsnips] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.BigTrunk1;Base.BigTrunk2;Base.BigTrunk3;Base.NormalTrunk1;Base.NormalTrunk2;Base.NormalTrunk3;Base.SmallTrunk1;Base.SmallTrunk2;Base.SmallTrunk3;Base.TrailerTrunk1;Base.TrailerTrunk2;Base.TrailerTrunk3] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.SheetMetal,
+            item 2 Base.ScrapMetal,
+        }
+    }
+
+    /* Un ressort de suspension detendu se retire en une longueur de
+       fil d'acier dur. */
+    craftRecipe SalvageCarSuspension
+    {
+        timedAction = SawSmallItemMetal,
+        time = 300,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:12,
+        inputs
+        {
+            item 1 tags[base:metalsaw;base:boltcutters] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.ModernSuspension1;Base.ModernSuspension2;Base.ModernSuspension3;Base.NormalSuspension1;Base.NormalSuspension2;Base.NormalSuspension3] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 4 Base.Wire,
+            item 2 Base.ScrapMetal,
+        }
+    }
+
+    craftRecipe DismantleLightbar
+    {
+        timedAction = DismantleElectrical,
+        time = 200,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:12,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.LightbarBlue;Base.LightbarRed;Base.LightbarRedBlue;Base.LightbarYellow] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.LightBulb,
+            item 2 Base.ElectronicsScrap,
+            item 2 Base.ElectricWire,
+        }
+    }
+
+    /* ============================================================
+       CONTENANTS RIGIDES — les coffrets et mallettes sont pleins de
+       charnieres et de tole
+       ============================================================ */
+
+    craftRecipe DismantleToolbox
+    {
+        timedAction = Dismantle,
+        time = 160,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Toolbox;Base.Toolbox_Farming;Base.Toolbox_Fishing;Base.Tacklebox;Base.Cashbox;Base.Flightcase] mode:destroy flags[Prop2;AllowDestroyedItem;IsEmpty],
+        }
+        outputs
+        {
+            item 1 Base.Hinge,
+            item 1 Base.SmallSheetMetal,
+            item 2 Base.ScrapMetal,
+        }
+    }
+
+    craftRecipe DismantleLuggage
+    {
+        timedAction = CutClothing,
+        time = 140,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:6,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Suitcase;Base.Briefcase;Base.Guitarcase;Base.Handbag;Base.Hatbox] mode:destroy flags[Prop2;AllowDestroyedItem;IsEmpty],
+        }
+        outputs
+        {
+            item 3 Base.RippedSheets,
+            item 1 Base.LeatherStrips,
+            item 1 Base.Wire,
+        }
+    }
+
+    /* La glaciere donne surtout sa charniere et sa poignee ; la
+       mousse isolante part au briquet. */
+    craftRecipe DismantleCooler
+    {
+        timedAction = Dismantle,
+        time = 150,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:6,
+        inputs
+        {
+            item 1 tags[base:screwdriver;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Cooler;Base.Cooler_Beer;Base.Cooler_Meat;Base.Cooler_Seafood;Base.Cooler_Soda] mode:destroy flags[Prop2;AllowDestroyedItem;IsEmpty],
+        }
+        outputs
+        {
+            item 1 Base.Hinge,
+            item 1 Base.ScrapMetal,
+            item 2 Base.CottonBalls,
+        }
+    }
+
+    craftRecipe DismantleKeyRing
+    {
+        timedAction = Dismantle,
+        time = 50,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:2,
+        inputs
+        {
+            item 1 tags[base:pliers] mode:keep flags[Prop1;MayDegradeVeryLight],
+            item 2 [Base.KeyRing;Base.KeyRing_Large;Base.KeyRing_CarDealer;Base.KeyRing_SecurityPass] mode:destroy flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.Wire,
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* Un cadenas casse est deux morceaux d'acier trempe et un ressort. */
+    craftRecipe DismantlePadlock
+    {
+        timedAction = HammerMetalStanding,
+        time = 130,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:6,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:boltcutters] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Padlock;Base.KeyPadlock;Base.CombinationPadlock] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ScrapMetal,
+            item 1 Base.Wire,
+        }
+    }
+
+    /* ============================================================
+       PAPETERIE ET REBUTS — ce qui traine dans un tiroir de bureau
+       ============================================================ */
+
+    /* Papier trempe, essore et seche a plat : les fibres reprennent
+       assez pour ecrire dessus. */
+    craftRecipe PulpDocumentsIntoPaper
+    {
+        timedAction = MixingBucket,
+        time = 260,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Maintenance:6,
+        inputs
+        {
+            item 8 [Base.Note;Base.IndexCard;Base.Receipt;Base.OfficialDocument;Base.Paperwork;Base.LetterHandwritten;Base.StockCertificate;Base.Passport;Base.PressID;Base.IDcard;Base.IDcard_Female;Base.IDcard_Male;Base.IDcard_Stolen;Base.BusinessCard;Base.BusinessCard_Nolans;Base.BusinessCard_Personal;Base.Flier_Nolans;Base.ParkingTicket;Base.SpeedingTicket;Base.ScratchTicket_Loser;Base.ScratchTicket_Winner] mode:destroy flags[ItemCount],
+            item 1 tags[base:glue],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 3 Base.SheetPaper2,
+        }
+    }
+
+    craftRecipe StraightenStaplesIntoWire
+    {
+        timedAction = Dismantle,
+        time = 110,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:4,
+        inputs
+        {
+            item 1 tags[base:pliers] mode:keep flags[Prop1;MayDegradeVeryLight],
+            item 4 [Base.Staples] mode:destroy flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.Wire,
+        }
+    }
+
+    /* Le fumier composte est le seul engrais qu'on refabrique sans
+       usine ; il lui faut de l'eau et du temps. */
+    craftRecipe CompostDungIntoFertilizer
+    {
+        timedAction = MixingBucket,
+        time = 400,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Farming:15,
+        inputs
+        {
+            item 6 [Base.Dung_Cow;Base.Dung_Pig;Base.Dung_Sheep;Base.Dung_Chicken;Base.Dung_Turkey;Base.Dung_Deer;Base.Dung_Rabbit;Base.Dung_Raccoon;Base.Dung_Rat;Base.Dung_Mouse] mode:destroy flags[ItemCount],
+            item 1 [*],
+            -fluid 1.0 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.Fertilizer,
+        }
+    }
+
+    craftRecipe ShredCigarsIntoTobacco
+    {
+        timedAction = SliceFood_Surface,
+        time = 70,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:2,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;MayDegradeVeryLight],
+            item 3 [Base.Cigar;Base.Cigarillo] mode:destroy flags[ItemCount],
+        }
+        outputs
+        {
+            item 2 Base.TobaccoDried,
+        }
+    }
+
+    /* ============================================================
+       PETIT OUTILLAGE — refaire les objets qu'on ne trouve jamais
+       ============================================================ */
+
+    craftRecipe CutHeavyChainIntoScrap
+    {
+        timedAction = SawSmallItemMetal,
+        time = 300,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:12,
+        inputs
+        {
+            item 1 tags[base:metalsaw;base:boltcutters] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.HeavyChain;Base.HeavyChain_Hook] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 5 Base.ScrapMetal,
+        }
+    }
+
+    craftRecipe DismantleBullhorn
+    {
+        timedAction = DismantleElectrical,
+        time = 180,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:12,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Bullhorn] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.Speaker,
+            item 2 Base.ElectronicsScrap,
+            item 1 Base.Battery,
+        }
+    }
+
+    craftRecipe DismantleHairIron
+    {
+        timedAction = DismantleElectrical,
+        time = 160,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:10,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.HairIron] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ElectricWire,
+            item 2 Base.ScrapMetal,
+            item 1 Base.ElectronicsScrap,
+        }
+    }
+
+    craftRecipe DismantleBlowerFan
+    {
+        timedAction = DismantleElectrical,
+        time = 220,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:14,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.BlowerFan] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ElectricWire,
+            item 3 Base.ScrapMetal,
+            item 1 Base.ElectronicsScrap,
+        }
+    }
+
+    /* Debouche de GrindLensFromGlass : la lentille montee sur une
+       bague de tole devient une loupe d'horloger. */
+    craftRecipe MakeLoupeFromLens
+    {
+        timedAction = MakingJewellery,
+        time = 200,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 1 tags[base:pliers] mode:keep flags[Prop1;MayDegradeVeryLight],
+            item 1 [Base.MagnifyingGlass] mode:destroy,
+            item 1 [Base.ScrapMetal],
+            item 1 tags[base:glue],
+        }
+        outputs
+        {
+            item 1 Base.Loupe,
+        }
+    }
+
+    craftRecipe MakeThimbleFromScrap
+    {
+        timedAction = HammerMetalStanding,
+        time = 150,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:6;Tailoring:4,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeVeryLight],
+            item 1 [Base.ScrapMetal],
+        }
+        outputs
+        {
+            item 1 Base.Thimble,
+        }
+    }
+
+    /* ============================================================
+       BOIS, TISSU ET OS
+       ============================================================ */
+
+    craftRecipe DismantleDrawer
+    {
+        timedAction = Dismantle,
+        time = 170,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:8,
+        inputs
+        {
+            item 1 tags[base:hammer;base:crowbar] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Drawer] mode:destroy flags[Prop2;AllowDestroyedItem;IsEmpty],
+        }
+        outputs
+        {
+            item 2 Base.Plank,
+            item 4 Base.Nails,
+        }
+    }
+
+    craftRecipe SawLargePlank
+    {
+        timedAction = SawLogs,
+        time = 180,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:8,
+        inputs
+        {
+            item 1 tags[base:saw;base:crudesaw] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.LargePlank] mode:destroy,
+        }
+        outputs
+        {
+            item 2 Base.Plank,
+        }
+    }
+
+    craftRecipe CutTowelIntoRags
+    {
+        timedAction = CutClothing,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:4,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeVeryLight],
+            item 1 [Base.BathTowel] mode:destroy flags[Prop2],
+        }
+        outputs
+        {
+            item 4 Base.RippedSheets,
+        }
+    }
+
+    craftRecipe DismantleClipboard
+    {
+        timedAction = Dismantle,
+        time = 60,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:3,
+        inputs
+        {
+            item 1 [Base.Clipboard] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.SheetPaper2,
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    craftRecipe CarveButtonsFromBone
+    {
+        timedAction = SharpenStakeBone,
+        time = 200,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Carving:10;Tailoring:4,
+        inputs
+        {
+            item 1 tags[base:sharpknife;base:smallfiles] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.AnimalBone] mode:destroy flags[Prop2],
+        }
+        outputs
+        {
+            item 6 Base.Button,
+        }
+    }
+}

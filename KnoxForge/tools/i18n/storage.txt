@@ -1,0 +1,9 @@
+# Rangements fabriques a l'atelier de fortune, poses avec l'outil de deplacement de meubles.
+ItemName|ItemName_Base.KF_PlankCrate|Plank Crate|Caisse en planches
+Recipes|Recipe_KF_CraftPlankCrate|Plank Crate|Caisse en planches
+Tooltip|Tooltip_craft_KF_PlankCrate|Nail planks into a crate that holds 40. Place it with the furniture tool (Place tab), pick it up again to move it.|Clouer des planches en une caisse de capacité 40. Se pose avec l'outil de déplacement de meubles (onglet Placer) et se ramasse pour la déplacer.
+Tooltip|Tooltip_item_KF_PlankCrate|A wooden crate, capacity 40. Place it with the furniture tool (Place tab).|Caisse en planches, capacité 40. Se pose avec l'outil de déplacement de meubles (onglet Placer).
+ItemName|ItemName_Base.KF_SheetMetalCrate|Sheet Metal Crate|Caisse en tôle
+Recipes|Recipe_KF_CraftSheetMetalCrate|Sheet Metal Crate|Caisse en tôle
+Tooltip|Tooltip_craft_KF_SheetMetalCrate|Rivet sheet metal over an iron frame: a crate that holds 60. Place it with the furniture tool (Place tab), pick it up again to move it.|River de la tôle sur une armature de fer : une caisse de capacité 60. Se pose avec l'outil de déplacement de meubles (onglet Placer) et se ramasse pour la déplacer.
+Tooltip|Tooltip_item_KF_SheetMetalCrate|A riveted metal crate, capacity 60. Place it with the furniture tool (Place tab).|Caisse en tôle rivetée, capacité 60. Se pose avec l'outil de déplacement de meubles (onglet Placer).

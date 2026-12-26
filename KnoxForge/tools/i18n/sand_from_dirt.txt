@@ -1,0 +1,3 @@
+# Du sable dans la terre : sans ca, une base loin de l'eau n'a jamais de creuset.
+Sandbox|Sandbox_KnoxForge_SandFromDirtPercent|Sand found while digging dirt|Sable trouvé en creusant la terre
+Sandbox|Sandbox_KnoxForge_SandFromDirtPercent_tooltip|Chance that a shovelful of dirt comes out as sand. Sand is otherwise only found by water, which locks crucibles and smelting for any base built inland. Set to 0 to keep the vanilla behaviour.|Chance qu'une pelletée de terre donne du sable. Le sable ne se trouve autrement qu'au bord de l'eau, ce qui interdit les creusets et la fonte à toute base construite dans les terres. Mettre à 0 pour retrouver le comportement du jeu de base.

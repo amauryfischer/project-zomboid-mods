@@ -1,0 +1,38 @@
+# Chauffe du foyer, refus sur foyer froid et trempe (KnoxForge_Heat.lua).
+IG_UI|IGUI_KF_Heat_Hours|%1 h %2|%1 h %2
+IG_UI|IGUI_KF_Heat_Minutes|%1 min|%1 min
+IG_UI|IGUI_KF_Station_KF_Forge|Forge|Forge
+IG_UI|IGUI_KF_Station_KF_Foundry|Foundry|Fonderie
+IG_UI|IGUI_KF_Station_KF_Smokehouse|Smokehouse|Fumoir
+IG_UI|IGUI_KF_Station_Generic|Hearth|Foyer
+IG_UI|IGUI_KF_Forge_Cold|The hearth is cold. Feed it charcoal before working metal.|Le foyer est froid. Alimentez-le en charbon avant de travailler le métal.
+IG_UI|IGUI_KF_Forge_Lit|The hearth is hot for %1.|Le foyer est chaud pour %1.
+IG_UI|IGUI_KF_Forge_State_Cold|Cold hearth.|Foyer froid.
+IG_UI|IGUI_KF_Forge_State_Hot|Hot hearth, %1 left.|Foyer chaud, %1 restantes.
+IG_UI|IGUI_KF_Forge_NoFuel|No charcoal on you.|Aucun charbon sur vous.
+IG_UI|IGUI_KF_Forge_Full|The hearth is loaded to the brim.|Le foyer est chargé à bloc.
+IG_UI|IGUI_KF_Forge_FuelValue|One charcoal burns for %1, %2 stored at most.|Un charbon brûle %1, %2 stockées au maximum.
+IG_UI|IGUI_KF_Quench_Ready|Straight out of the fire. Quench it in water within %1.|Ça sort du feu. Trempez la pièce dans l'eau d'ici %1.
+IG_UI|IGUI_KF_Quench_Done|Quenched: +%1 damage and durability.|Trempe réussie : +%1 de dégâts et de solidité.
+IG_UI|IGUI_KF_Quench_Failed|Nothing to harden on this piece.|Rien à durcir sur cette pièce.
+IG_UI|IGUI_KF_Quench_Hint|Cools down in %1.|Refroidit dans %1.
+IG_UI|IGUI_KF_Quench_NoWater|No water within reach.|Aucune eau à portée.
+IG_UI|IGUI_KF_QuenchedName|%1 (quenched)|%1 (trempe)
+IG_UI|IGUI_KF_Handbook_S7_Title|Heat and quenching|Chauffe et trempe
+IG_UI|IGUI_KF_Handbook_S7|A forge or a foundry is cold until you feed it: right-click the station and add charcoal, it then stays hot for hours. Smelting refuses to start on a cold hearth, and says so. What comes out of the fire stays hot for a short while: quench it in water before it cools and it keeps a sharper edge and a sturdier body for good. A bucket, a bottle, a barrel or a sink will do, and the better you forge, the better the temper.|Une forge ou une fonderie reste froide tant qu'on ne l'alimente pas : clic droit sur la station, ajoute du charbon, et elle tient chaud pendant des heures. Une fusion lancée sur un foyer froid est refusée, et le jeu te le dit. Ce qui sort du feu reste chaud un court moment : trempe-le dans l'eau avant qu'il refroidisse et il garde un tranchant et une solidité définitifs. Un seau, une bouteille, un tonneau ou un évier font l'affaire, et plus tu forges bien, meilleure est la trempe.
+ContextMenu|ContextMenu_KF_Stoke|Feed charcoal|Alimenter en charbon
+ContextMenu|ContextMenu_KF_StokeMany|Load the hearth (%1 charcoal)|Charger le foyer (%1 charbons)
+ContextMenu|ContextMenu_KF_Quench|Quench in water|Tremper dans l'eau
+ContextMenu|ContextMenu_KF_QuenchMany|Quench the hot pieces (%1)|Tremper les pièces chaudes (%1)
+Sandbox|Sandbox_KnoxForge_ForgeHeatRequired|Hearths must be lit|Les foyers doivent être allumés
+Sandbox|Sandbox_KnoxForge_ForgeHeatRequired_tooltip|Smelting and alloying refuse to start on a cold forge or foundry. Turn off to craft as before, with no fuel to manage.|La fusion et les alliages refusent de démarrer sur une forge ou une fonderie froide. Désactivez pour fabriquer comme avant, sans combustible à gérer.
+Sandbox|Sandbox_KnoxForge_ForgeFuelMinutes|Burn time per charcoal (minutes)|Durée de combustion par charbon (minutes)
+Sandbox|Sandbox_KnoxForge_ForgeFuelMinutes_tooltip|Game minutes of heat given by one piece of charcoal or coal. Three hours by default: one piece covers an ordinary forging session.|Minutes de jeu de chaleur données par un charbon. Trois heures par défaut : un morceau couvre une session de forge ordinaire.
+Sandbox|Sandbox_KnoxForge_ForgeHeatMaxHours|Stored heat cap (hours)|Chaleur stockée maximale (heures)
+Sandbox|Sandbox_KnoxForge_ForgeHeatMaxHours_tooltip|How much heat a hearth holds at once. With the default values a hearth takes four pieces of charcoal.|Chaleur qu'un foyer peut contenir d'un coup. Avec les valeurs par défaut, un foyer accepte quatre charbons.
+Sandbox|Sandbox_KnoxForge_QuenchEnabled|Quenching|Trempe
+Sandbox|Sandbox_KnoxForge_QuenchEnabled_tooltip|A weapon or a tool leaving the fire stays hot for a while; quenching it in water grants a permanent quality bonus.|Une arme ou un outil qui sort du feu reste chaud un moment ; le tremper dans l'eau donne un bonus de qualité définitif.
+Sandbox|Sandbox_KnoxForge_QuenchWindowMinutes|Quenching window (minutes)|Délai de trempe (minutes)
+Sandbox|Sandbox_KnoxForge_QuenchWindowMinutes_tooltip|Game minutes during which a fresh piece stays hot enough to be quenched.|Minutes de jeu pendant lesquelles une pièce reste assez chaude pour être trempée.
+Sandbox|Sandbox_KnoxForge_QuenchBonusPercent|Quenching bonus (percent)|Bonus de trempe (pour cent)
+Sandbox|Sandbox_KnoxForge_QuenchBonusPercent_tooltip|Damage and durability gained by a perfectly quenched piece. Full value at blacksmith level 10, a little under half of it at level 0.|Dégâts et solidité gagnés par une pièce parfaitement trempée. Valeur pleine au niveau 10 de forge, un peu moins de la moitié au niveau 0.

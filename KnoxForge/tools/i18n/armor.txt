@@ -1,0 +1,114 @@
+# Fragment i18n : armures en alliages (tools/gen_kf_armor.py)
+# Format : TABLE|CLE|texte anglais|texte francais
+
+ItemName|ItemName_Base.KF_BronzeVambraceLeft|Bronze Vambrace (Left)|Protège-bras en bronze (gauche)
+ItemName|ItemName_Base.KF_BronzeVambraceRight|Bronze Vambrace (Right)|Protège-bras en bronze (droite)
+ItemName|ItemName_Base.KF_TitaniumVambraceLeft|Titanium Vambrace (Left)|Protège-bras en titane (gauche)
+ItemName|ItemName_Base.KF_TitaniumVambraceRight|Titanium Vambrace (Right)|Protège-bras en titane (droite)
+ItemName|ItemName_Base.KF_TungstenSteelVambraceLeft|Tungsten Steel Vambrace (Left)|Protège-bras en acier au tungstène (gauche)
+ItemName|ItemName_Base.KF_TungstenSteelVambraceRight|Tungsten Steel Vambrace (Right)|Protège-bras en acier au tungstène (droite)
+ItemName|ItemName_Base.KF_BronzeGreaveLeft|Bronze Greave (Left)|Protège-tibia en bronze (gauche)
+ItemName|ItemName_Base.KF_BronzeGreaveRight|Bronze Greave (Right)|Protège-tibia en bronze (droite)
+ItemName|ItemName_Base.KF_TitaniumGreaveLeft|Titanium Greave (Left)|Protège-tibia en titane (gauche)
+ItemName|ItemName_Base.KF_TitaniumGreaveRight|Titanium Greave (Right)|Protège-tibia en titane (droite)
+ItemName|ItemName_Base.KF_TungstenSteelGreaveLeft|Tungsten Steel Greave (Left)|Protège-tibia en acier au tungstène (gauche)
+ItemName|ItemName_Base.KF_TungstenSteelGreaveRight|Tungsten Steel Greave (Right)|Protège-tibia en acier au tungstène (droite)
+ItemName|ItemName_Base.KF_BronzeShinGuardLeft|Bronze Articulated Shin Guard (Left)|Protège-tibia articulé en bronze (gauche)
+ItemName|ItemName_Base.KF_BronzeShinGuardRight|Bronze Articulated Shin Guard (Right)|Protège-tibia articulé en bronze (droite)
+ItemName|ItemName_Base.KF_TitaniumShinGuardLeft|Titanium Articulated Shin Guard (Left)|Protège-tibia articulé en titane (gauche)
+ItemName|ItemName_Base.KF_TitaniumShinGuardRight|Titanium Articulated Shin Guard (Right)|Protège-tibia articulé en titane (droite)
+ItemName|ItemName_Base.KF_TungstenSteelShinGuardLeft|Tungsten Steel Articulated Shin Guard (Left)|Protège-tibia articulé en acier au tungstène (gauche)
+ItemName|ItemName_Base.KF_TungstenSteelShinGuardRight|Tungsten Steel Articulated Shin Guard (Right)|Protège-tibia articulé en acier au tungstène (droite)
+ItemName|ItemName_Base.KF_BronzeThighGuardLeft|Bronze Articulated Thigh Guard (Left)|Cuissarde articulée en bronze (gauche)
+ItemName|ItemName_Base.KF_BronzeThighGuardRight|Bronze Articulated Thigh Guard (Right)|Cuissarde articulée en bronze (droite)
+ItemName|ItemName_Base.KF_TitaniumThighGuardLeft|Titanium Articulated Thigh Guard (Left)|Cuissarde articulée en titane (gauche)
+ItemName|ItemName_Base.KF_TitaniumThighGuardRight|Titanium Articulated Thigh Guard (Right)|Cuissarde articulée en titane (droite)
+ItemName|ItemName_Base.KF_TungstenSteelThighGuardLeft|Tungsten Steel Articulated Thigh Guard (Left)|Cuissarde articulée en acier au tungstène (gauche)
+ItemName|ItemName_Base.KF_TungstenSteelThighGuardRight|Tungsten Steel Articulated Thigh Guard (Right)|Cuissarde articulée en acier au tungstène (droite)
+ItemName|ItemName_Base.KF_BronzeCodpiece|Bronze Codpiece|Coquille en bronze
+ItemName|ItemName_Base.KF_TitaniumCodpiece|Titanium Codpiece|Coquille en titane
+ItemName|ItemName_Base.KF_TungstenSteelCodpiece|Tungsten Steel Codpiece|Coquille en acier au tungstène
+ItemName|ItemName_Base.KF_BronzeGorget|Bronze Gorget|Protection de cou en bronze
+ItemName|ItemName_Base.KF_TitaniumGorget|Titanium Gorget|Protection de cou en titane
+ItemName|ItemName_Base.KF_TungstenSteelGorget|Tungsten Steel Gorget|Protection de cou en acier au tungstène
+ItemName|ItemName_Base.KF_BronzeGloves|Bronze Armored Gloves|Mitaines en bronze
+ItemName|ItemName_Base.KF_TitaniumGloves|Titanium Armored Gloves|Mitaines en titane
+ItemName|ItemName_Base.KF_TungstenSteelGloves|Tungsten Steel Armored Gloves|Mitaines en acier au tungstène
+ItemName|ItemName_Base.KF_BronzeSheet|Bronze Sheet|Tôle de bronze
+ItemName|ItemName_Base.KF_BronzeSmallSheet|Bronze Small Sheet|Petite tôle de bronze
+ItemName|ItemName_Base.KF_TitaniumSheet|Titanium Sheet|Tôle de titane
+ItemName|ItemName_Base.KF_TitaniumSmallSheet|Titanium Small Sheet|Petite tôle de titane
+ItemName|ItemName_Base.KF_TungstenSteelSheet|Tungsten Steel Sheet|Tôle d'acier au tungstène
+ItemName|ItemName_Base.KF_TungstenSteelSmallSheet|Tungsten Steel Small Sheet|Petite tôle d'acier au tungstène
+
+Recipes|Recipe_KF_Forge_BronzeVambraceLeft|Vambrace (Bronze, Left)|Protège-bras (bronze, gauche)
+Recipes|Recipe_KF_Forge_BronzeVambraceRight|Vambrace (Bronze, Right)|Protège-bras (bronze, droite)
+Recipes|Recipe_KF_Forge_TitaniumVambraceLeft|Vambrace (Titanium, Left)|Protège-bras (titane, gauche)
+Recipes|Recipe_KF_Forge_TitaniumVambraceRight|Vambrace (Titanium, Right)|Protège-bras (titane, droite)
+Recipes|Recipe_KF_Forge_TungstenSteelVambraceLeft|Vambrace (Tungsten Steel, Left)|Protège-bras (acier au tungstène, gauche)
+Recipes|Recipe_KF_Forge_TungstenSteelVambraceRight|Vambrace (Tungsten Steel, Right)|Protège-bras (acier au tungstène, droite)
+Recipes|Recipe_KF_Forge_BronzeGreaveLeft|Greave (Bronze, Left)|Protège-tibia (bronze, gauche)
+Recipes|Recipe_KF_Forge_BronzeGreaveRight|Greave (Bronze, Right)|Protège-tibia (bronze, droite)
+Recipes|Recipe_KF_Forge_TitaniumGreaveLeft|Greave (Titanium, Left)|Protège-tibia (titane, gauche)
+Recipes|Recipe_KF_Forge_TitaniumGreaveRight|Greave (Titanium, Right)|Protège-tibia (titane, droite)
+Recipes|Recipe_KF_Forge_TungstenSteelGreaveLeft|Greave (Tungsten Steel, Left)|Protège-tibia (acier au tungstène, gauche)
+Recipes|Recipe_KF_Forge_TungstenSteelGreaveRight|Greave (Tungsten Steel, Right)|Protège-tibia (acier au tungstène, droite)
+Recipes|Recipe_KF_Forge_BronzeShinGuardLeft|Articulated Shin Guard (Bronze, Left)|Protège-tibia articulé (bronze, gauche)
+Recipes|Recipe_KF_Forge_BronzeShinGuardRight|Articulated Shin Guard (Bronze, Right)|Protège-tibia articulé (bronze, droite)
+Recipes|Recipe_KF_Forge_TitaniumShinGuardLeft|Articulated Shin Guard (Titanium, Left)|Protège-tibia articulé (titane, gauche)
+Recipes|Recipe_KF_Forge_TitaniumShinGuardRight|Articulated Shin Guard (Titanium, Right)|Protège-tibia articulé (titane, droite)
+Recipes|Recipe_KF_Forge_TungstenSteelShinGuardLeft|Articulated Shin Guard (Tungsten Steel, Left)|Protège-tibia articulé (acier au tungstène, gauche)
+Recipes|Recipe_KF_Forge_TungstenSteelShinGuardRight|Articulated Shin Guard (Tungsten Steel, Right)|Protège-tibia articulé (acier au tungstène, droite)
+Recipes|Recipe_KF_Forge_BronzeThighGuardLeft|Articulated Thigh Guard (Bronze, Left)|Cuissarde articulée (bronze, gauche)
+Recipes|Recipe_KF_Forge_BronzeThighGuardRight|Articulated Thigh Guard (Bronze, Right)|Cuissarde articulée (bronze, droite)
+Recipes|Recipe_KF_Forge_TitaniumThighGuardLeft|Articulated Thigh Guard (Titanium, Left)|Cuissarde articulée (titane, gauche)
+Recipes|Recipe_KF_Forge_TitaniumThighGuardRight|Articulated Thigh Guard (Titanium, Right)|Cuissarde articulée (titane, droite)
+Recipes|Recipe_KF_Forge_TungstenSteelThighGuardLeft|Articulated Thigh Guard (Tungsten Steel, Left)|Cuissarde articulée (acier au tungstène, gauche)
+Recipes|Recipe_KF_Forge_TungstenSteelThighGuardRight|Articulated Thigh Guard (Tungsten Steel, Right)|Cuissarde articulée (acier au tungstène, droite)
+Recipes|Recipe_KF_Forge_BronzeCodpiece|Codpiece (Bronze)|Coquille (bronze)
+Recipes|Recipe_KF_Forge_TitaniumCodpiece|Codpiece (Titanium)|Coquille (titane)
+Recipes|Recipe_KF_Forge_TungstenSteelCodpiece|Codpiece (Tungsten Steel)|Coquille (acier au tungstène)
+Recipes|Recipe_KF_Forge_BronzeGorget|Gorget (Bronze)|Protection de cou (bronze)
+Recipes|Recipe_KF_Forge_TitaniumGorget|Gorget (Titanium)|Protection de cou (titane)
+Recipes|Recipe_KF_Forge_TungstenSteelGorget|Gorget (Tungsten Steel)|Protection de cou (acier au tungstène)
+Recipes|Recipe_KF_Forge_BronzeGloves|Armored Gloves (Bronze)|Mitaines (bronze)
+Recipes|Recipe_KF_Forge_TitaniumGloves|Armored Gloves (Titanium)|Mitaines (titane)
+Recipes|Recipe_KF_Forge_TungstenSteelGloves|Armored Gloves (Tungsten Steel)|Mitaines (acier au tungstène)
+Recipes|Recipe_KF_Forge_BronzeSheet|Sheet (Bronze)|Tôle (bronze)
+Recipes|Recipe_KF_Forge_BronzeSmallSheet|Small Sheet (Bronze)|Petite tôle (bronze)
+Recipes|Recipe_KF_Split_BronzeSheet|Small Sheet (Bronze, Split)|Petite tôle (bronze, découpe)
+Recipes|Recipe_KF_Forge_TitaniumSheet|Sheet (Titanium)|Tôle (titane)
+Recipes|Recipe_KF_Forge_TitaniumSmallSheet|Small Sheet (Titanium)|Petite tôle (titane)
+Recipes|Recipe_KF_Split_TitaniumSheet|Small Sheet (Titanium, Split)|Petite tôle (titane, découpe)
+Recipes|Recipe_KF_Forge_TungstenSteelSheet|Sheet (Tungsten Steel)|Tôle (acier au tungstène)
+Recipes|Recipe_KF_Forge_TungstenSteelSmallSheet|Small Sheet (Tungsten Steel)|Petite tôle (acier au tungstène)
+Recipes|Recipe_KF_Split_TungstenSteelSheet|Small Sheet (Tungsten Steel, Split)|Petite tôle (acier au tungstène, découpe)
+
+ItemName|ItemName_Base.KF_StainlessVambraceLeft|Stainless Steel Vambrace (Left)|Protège-bras en inox (gauche)
+ItemName|ItemName_Base.KF_StainlessVambraceRight|Stainless Steel Vambrace (Right)|Protège-bras en inox (droite)
+ItemName|ItemName_Base.KF_StainlessGreaveLeft|Stainless Steel Greave (Left)|Protège-tibia en inox (gauche)
+ItemName|ItemName_Base.KF_StainlessGreaveRight|Stainless Steel Greave (Right)|Protège-tibia en inox (droite)
+ItemName|ItemName_Base.KF_StainlessShinGuardLeft|Stainless Steel Articulated Shin Guard (Left)|Protège-tibia articulé en inox (gauche)
+ItemName|ItemName_Base.KF_StainlessShinGuardRight|Stainless Steel Articulated Shin Guard (Right)|Protège-tibia articulé en inox (droite)
+ItemName|ItemName_Base.KF_StainlessThighGuardLeft|Stainless Steel Articulated Thigh Guard (Left)|Cuissarde articulée en inox (gauche)
+ItemName|ItemName_Base.KF_StainlessThighGuardRight|Stainless Steel Articulated Thigh Guard (Right)|Cuissarde articulée en inox (droite)
+ItemName|ItemName_Base.KF_StainlessCodpiece|Stainless Steel Codpiece|Coquille en inox
+ItemName|ItemName_Base.KF_StainlessGorget|Stainless Steel Gorget|Protection de cou en inox
+ItemName|ItemName_Base.KF_StainlessGloves|Stainless Steel Armored Gloves|Mitaines en inox
+ItemName|ItemName_Base.KF_StainlessSheet|Stainless Steel Sheet|Tôle d'inox
+ItemName|ItemName_Base.KF_StainlessSmallSheet|Stainless Steel Small Sheet|Petite tôle d'inox
+Recipes|Recipe_KF_Forge_StainlessVambraceLeft|Vambrace (Stainless Steel, Left)|Protège-bras (inox, gauche)
+Recipes|Recipe_KF_Forge_StainlessVambraceRight|Vambrace (Stainless Steel, Right)|Protège-bras (inox, droite)
+Recipes|Recipe_KF_Forge_StainlessGreaveLeft|Greave (Stainless Steel, Left)|Protège-tibia (inox, gauche)
+Recipes|Recipe_KF_Forge_StainlessGreaveRight|Greave (Stainless Steel, Right)|Protège-tibia (inox, droite)
+Recipes|Recipe_KF_Forge_StainlessShinGuardLeft|Articulated Shin Guard (Stainless Steel, Left)|Protège-tibia articulé (inox, gauche)
+Recipes|Recipe_KF_Forge_StainlessShinGuardRight|Articulated Shin Guard (Stainless Steel, Right)|Protège-tibia articulé (inox, droite)
+Recipes|Recipe_KF_Forge_StainlessThighGuardLeft|Articulated Thigh Guard (Stainless Steel, Left)|Cuissarde articulée (inox, gauche)
+Recipes|Recipe_KF_Forge_StainlessThighGuardRight|Articulated Thigh Guard (Stainless Steel, Right)|Cuissarde articulée (inox, droite)
+Recipes|Recipe_KF_Forge_StainlessCodpiece|Codpiece (Stainless Steel)|Coquille (inox)
+Recipes|Recipe_KF_Forge_StainlessGorget|Gorget (Stainless Steel)|Protection de cou (inox)
+Recipes|Recipe_KF_Forge_StainlessGloves|Armored Gloves (Stainless Steel)|Mitaines (inox)
+Recipes|Recipe_KF_Forge_StainlessSheet|Sheet (Stainless Steel)|Tôle (inox)
+Recipes|Recipe_KF_Forge_StainlessSmallSheet|Small Sheet (Stainless Steel)|Petite tôle (inox)
+Recipes|Recipe_KF_Split_StainlessSheet|Small Sheet (Stainless Steel, Split)|Petite tôle (inox, découpe)
+Tooltip|Tooltip_item_KF_ArmorSheet|Alloy sheet metal, forged from bar stock. Feeds Knox Forge alloy armor recipes.|Tôle en alliage, forgée depuis une barre de stock. Sert aux recettes d'armure en alliage de Knox Forge.

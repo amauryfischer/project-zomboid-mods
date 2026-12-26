@@ -1,0 +1,3 @@
+# Beche taillee sans competence : la premiere facon de creuser du sable.
+Recipes|Recipe_KF_CraftStoneSpade|Wooden Spade (simple carve)|Bêche en bois (taille simple)
+Tooltip|Tooltip_craft_KF_StoneSpade|Carve a spade with any knife or a sharpened stone, with no woodworking skill. It digs sand, dirt, gravel and clay into an empty sack.|Tailler une bêche avec n'importe quel couteau ou une pierre aiguisée, sans aucune compétence de menuiserie. Elle creuse le sable, la terre, le gravier et l'argile dans un sac vide.

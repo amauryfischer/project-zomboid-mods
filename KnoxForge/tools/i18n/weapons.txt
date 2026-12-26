@@ -1,0 +1,69 @@
+# Fragment i18n : armes de mêlée en alliages (tools/gen_kf_weapons.py)
+# Format : TABLE|CLE|texte anglais|texte français
+
+ItemName|ItemName_Base.KF_BronzeHuntingKnifeBlade|Bronze Hunting Knife Blade|Lame de poignard en bronze
+ItemName|ItemName_Base.KF_BronzeHuntingKnifeForged|Bronze Hunting Knife|Poignard en bronze
+ItemName|ItemName_Base.KF_BronzeShortSwordBlade|Bronze Short Sword Blade|Lame d'épée courte en bronze
+ItemName|ItemName_Base.KF_BronzeShortSword|Bronze Short Sword|Épée courte en bronze
+ItemName|ItemName_Base.KF_BronzeSwordBlade|Bronze Sword Blade|Lame d'épée en bronze
+ItemName|ItemName_Base.KF_BronzeSword|Bronze Sword|Épée en bronze
+ItemName|ItemName_Base.KF_BronzeMacheteBlade|Bronze Machete Blade|Lame de machette en bronze
+ItemName|ItemName_Base.KF_BronzeMacheteForged|Bronze Machete|Machette en bronze
+ItemName|ItemName_Base.KF_TitaniumHuntingKnifeBlade|Titanium Hunting Knife Blade|Lame de poignard en titane
+ItemName|ItemName_Base.KF_TitaniumHuntingKnifeForged|Titanium Hunting Knife|Poignard en titane
+ItemName|ItemName_Base.KF_TitaniumShortSwordBlade|Titanium Short Sword Blade|Lame d'épée courte en titane
+ItemName|ItemName_Base.KF_TitaniumShortSword|Titanium Short Sword|Épée courte en titane
+ItemName|ItemName_Base.KF_TitaniumSwordBlade|Titanium Sword Blade|Lame d'épée en titane
+ItemName|ItemName_Base.KF_TitaniumSword|Titanium Sword|Épée en titane
+ItemName|ItemName_Base.KF_TitaniumMacheteBlade|Titanium Machete Blade|Lame de machette en titane
+ItemName|ItemName_Base.KF_TitaniumMacheteForged|Titanium Machete|Machette en titane
+ItemName|ItemName_Base.KF_DamascusHuntingKnifeBlade|Damascus Steel Hunting Knife Blade|Lame de poignard en acier de Damas
+ItemName|ItemName_Base.KF_DamascusHuntingKnifeForged|Damascus Steel Hunting Knife|Poignard en acier de Damas
+ItemName|ItemName_Base.KF_DamascusShortSwordBlade|Damascus Steel Short Sword Blade|Lame d'épée courte en acier de Damas
+ItemName|ItemName_Base.KF_DamascusShortSword|Damascus Steel Short Sword|Épée courte en acier de Damas
+ItemName|ItemName_Base.KF_DamascusSwordBlade|Damascus Steel Sword Blade|Lame d'épée en acier de Damas
+ItemName|ItemName_Base.KF_DamascusSword|Damascus Steel Sword|Épée en acier de Damas
+ItemName|ItemName_Base.KF_DamascusMacheteBlade|Damascus Steel Machete Blade|Lame de machette en acier de Damas
+ItemName|ItemName_Base.KF_DamascusMacheteForged|Damascus Steel Machete|Machette en acier de Damas
+ItemName|ItemName_Base.KF_TungstenSteelHuntingKnifeBlade|Tungsten Steel Hunting Knife Blade|Lame de poignard en acier au tungstène
+ItemName|ItemName_Base.KF_TungstenSteelHuntingKnifeForged|Tungsten Steel Hunting Knife|Poignard en acier au tungstène
+ItemName|ItemName_Base.KF_TungstenSteelShortSwordBlade|Tungsten Steel Short Sword Blade|Lame d'épée courte en acier au tungstène
+ItemName|ItemName_Base.KF_TungstenSteelShortSword|Tungsten Steel Short Sword|Épée courte en acier au tungstène
+ItemName|ItemName_Base.KF_TungstenSteelSwordBlade|Tungsten Steel Sword Blade|Lame d'épée en acier au tungstène
+ItemName|ItemName_Base.KF_TungstenSteelSword|Tungsten Steel Sword|Épée en acier au tungstène
+ItemName|ItemName_Base.KF_TungstenSteelMacheteBlade|Tungsten Steel Machete Blade|Lame de machette en acier au tungstène
+ItemName|ItemName_Base.KF_TungstenSteelMacheteForged|Tungsten Steel Machete|Machette en acier au tungstène
+
+Recipes|Recipe_KF_Forge_BronzeHuntingKnifeBlade|Hunting Knife Blade (Bronze)|Lame de poignard (bronze)
+Recipes|Recipe_KF_Forge_BronzeShortSwordBlade|Short Sword Blade (Bronze)|Lame d'épée courte (bronze)
+Recipes|Recipe_KF_Forge_BronzeSwordBlade|Sword Blade (Bronze)|Lame d'épée (bronze)
+Recipes|Recipe_KF_Forge_BronzeMacheteBlade|Machete Blade (Bronze)|Lame de machette (bronze)
+Recipes|Recipe_KF_Forge_TitaniumHuntingKnifeBlade|Hunting Knife Blade (Titanium)|Lame de poignard (titane)
+Recipes|Recipe_KF_Forge_TitaniumShortSwordBlade|Short Sword Blade (Titanium)|Lame d'épée courte (titane)
+Recipes|Recipe_KF_Forge_TitaniumSwordBlade|Sword Blade (Titanium)|Lame d'épée (titane)
+Recipes|Recipe_KF_Forge_TitaniumMacheteBlade|Machete Blade (Titanium)|Lame de machette (titane)
+Recipes|Recipe_KF_Forge_DamascusHuntingKnifeBlade|Hunting Knife Blade (Damascus Steel)|Lame de poignard (acier de Damas)
+Recipes|Recipe_KF_Forge_DamascusShortSwordBlade|Short Sword Blade (Damascus Steel)|Lame d'épée courte (acier de Damas)
+Recipes|Recipe_KF_Forge_DamascusSwordBlade|Sword Blade (Damascus Steel)|Lame d'épée (acier de Damas)
+Recipes|Recipe_KF_Forge_DamascusMacheteBlade|Machete Blade (Damascus Steel)|Lame de machette (acier de Damas)
+Recipes|Recipe_KF_Forge_TungstenSteelHuntingKnifeBlade|Hunting Knife Blade (Tungsten Steel)|Lame de poignard (acier au tungstène)
+Recipes|Recipe_KF_Forge_TungstenSteelShortSwordBlade|Short Sword Blade (Tungsten Steel)|Lame d'épée courte (acier au tungstène)
+Recipes|Recipe_KF_Forge_TungstenSteelSwordBlade|Sword Blade (Tungsten Steel)|Lame d'épée (acier au tungstène)
+Recipes|Recipe_KF_Forge_TungstenSteelMacheteBlade|Machete Blade (Tungsten Steel)|Lame de machette (acier au tungstène)
+
+ItemName|ItemName_Base.KF_StainlessHuntingKnifeBlade|Stainless Steel Hunting Knife Blade|Lame de poignard en inox
+ItemName|ItemName_Base.KF_StainlessHuntingKnifeForged|Stainless Steel Hunting Knife|Poignard en inox
+ItemName|ItemName_Base.KF_StainlessShortSwordBlade|Stainless Steel Short Sword Blade|Lame d'épée courte en inox
+ItemName|ItemName_Base.KF_StainlessShortSword|Stainless Steel Short Sword|Épée courte en inox
+ItemName|ItemName_Base.KF_StainlessSwordBlade|Stainless Steel Sword Blade|Lame d'épée en inox
+ItemName|ItemName_Base.KF_StainlessSword|Stainless Steel Sword|Épée en inox
+ItemName|ItemName_Base.KF_StainlessMacheteBlade|Stainless Steel Machete Blade|Lame de machette en inox
+ItemName|ItemName_Base.KF_StainlessMacheteForged|Stainless Steel Machete|Machette en inox
+Recipes|Recipe_KF_Forge_StainlessHuntingKnifeBlade|Hunting Knife Blade (Stainless Steel)|Lame de poignard (inox)
+Recipes|Recipe_KF_Forge_StainlessShortSwordBlade|Short Sword Blade (Stainless Steel)|Lame d'épée courte (inox)
+Recipes|Recipe_KF_Forge_StainlessSwordBlade|Sword Blade (Stainless Steel)|Lame d'épée (inox)
+Recipes|Recipe_KF_Forge_StainlessMacheteBlade|Machete Blade (Stainless Steel)|Lame de machette (inox)
+Tooltip|Tooltip_item_KF_Blade|Forged alloy blade, not yet sharpened or fitted with a handle. Assemble it into a weapon with a hammer or mallet and a handle.|Lame forgée en alliage, pas encore affûtée ni montée sur un manche. Assemblez-la en arme avec un marteau ou un maillet et un manche.
+Tooltip|Tooltip_item_KF_Weapon|Melee weapon forged from a high-grade alloy at a Knox Forge anvil.|Arme de mêlée forgée dans un alliage haut de gamme à l'enclume Knox Forge.
+Tooltip|Tooltip_craft_KF_Blade|Forge an alloy blade at an anvil, from bar stock.|Forger une lame en alliage à l'enclume, à partir de barres de stock.
+Tooltip|Tooltip_craft_KF_AssembleBlade|Assemble a forged alloy blade with a handle into a finished weapon.|Assembler une lame en alliage forgée avec un manche pour obtenir une arme finie.

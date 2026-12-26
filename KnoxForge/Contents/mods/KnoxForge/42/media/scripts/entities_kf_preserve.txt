@@ -1,0 +1,133 @@
+module Base
+{
+    entity KF_DryingRack
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_DryingRack,
+            uiEnabled = true,
+        }
+        component Resources
+        {
+            group craft_inputs
+            {
+                Item@Input@12,
+            }
+            group craft_outputs
+            {
+                Item@Output@12@StackAny,
+            }
+        }
+        component DryingCraftLogic
+        {
+            Recipes = KnoxForgeDry,
+            StartMode = Manual,
+            inputGroup = craft_inputs,
+            outputGroup = craft_outputs,
+            actionAnim = Untie_High,
+        }
+        component SpriteConfig
+        {
+            health = 50,
+            skillBaseHealth = 10,
+            face S
+            {
+                layer
+                {
+                    row = crafted_05_120,
+                }
+            }
+            face E
+            {
+                layer
+                {
+                    row = crafted_05_121,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = crafted_05_122,
+                }
+            }
+            face W
+            {
+                layer
+                {
+                    row = crafted_05_123,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildByTyingHigh,
+            time = 60,
+            category = KnoxForgeMetal,
+            xpAward = Woodwork:10,
+            Tooltip = Tooltip_craft_KF_DryingRack,
+            inputs
+            {
+                item 4 [Base.TreeBranch2;Base.WoodenStick2],
+                item 4 tags[base:simpleweaponbinding],
+            }
+        }
+    }
+
+    entity KF_Smokehouse
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_Smokehouse,
+            uiEnabled = true,
+        }
+        component Resources
+        {
+            group craft_inputs
+            {
+                Item@Input@10,
+            }
+            group craft_outputs
+            {
+                Item@Output@10@StackAny,
+            }
+        }
+        component CraftLogic
+        {
+            Recipes = KnoxForgeSmoke,
+            StartMode = Manual,
+            inputGroup = craft_inputs,
+            outputGroup = craft_outputs,
+            actionAnim = Loot,
+        }
+        component SpriteConfig
+        {
+            health = 120,
+            skillBaseHealth = 30,
+            face SINGLE
+            {
+                layer
+                {
+                    row = crafted_05_58,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = Make_With_Brick_Low,
+            time = 90,
+            category = KnoxForgeMetal,
+            SkillRequired = Masonry:1,
+            xpAward = Masonry:20,
+            Tooltip = Tooltip_craft_KF_Smokehouse,
+            inputs
+            {
+                item 1 [Base.MetalDrum;Base.Mov_OrangeBarrel;Base.Mov_DarkGreenBarrel;Base.Mov_LightGreenBarrel],
+                item 6 [Base.Stone2],
+                item 4 [Base.Clay],
+            }
+        }
+    }
+}

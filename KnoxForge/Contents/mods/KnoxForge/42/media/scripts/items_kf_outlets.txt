@@ -1,0 +1,16 @@
+module Base
+{
+    item KF_DiamondWhetstone
+    {
+        DisplayCategory = ToolWeapon,
+        ItemType = base:normal,
+        DisplayName = Diamond Whetstone,
+        Weight = 0.4,
+        Icon = Whetstone2,
+        ConditionMax = 60,
+        ConditionLowerChanceOneIn = 25,
+        WorldStaticModel = Whetstone,
+        Tags = base:whetstone;base:showcondition,
+        Tooltip = Tooltip_item_KF_DiamondWhetstone,
+    }
+}

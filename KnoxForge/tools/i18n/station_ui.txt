@@ -1,0 +1,45 @@
+# Fenêtre de station (KnoxForge_StationUI/, KnoxForge_StationMenu.lua).
+ContextMenu|ContextMenu_KF_OpenStation|Knox Forge|Knox Forge
+IG_UI|IGUI_KF_UI_TabState|STATUS|ÉTAT
+IG_UI|IGUI_KF_UI_TabRecipes|RECIPES|RECETTES
+IG_UI|IGUI_KF_UI_Cold|Cold|Froid
+IG_UI|IGUI_KF_UI_Hot|Hot, %1|Chaud, %1
+IG_UI|IGUI_KF_UI_NeedNeatUI|NeatUI Framework is missing: the standard window opens instead.|NeatUI Framework est absent : la fenêtre standard s'ouvre à la place.
+IG_UI|IGUI_KF_Tier_stone|Stone|Pierre
+IG_UI|IGUI_KF_Tier_copper|Copper|Cuivre
+IG_UI|IGUI_KF_Tier_bronze|Bronze|Bronze
+IG_UI|IGUI_KF_Tier_iron|Iron|Fer
+IG_UI|IGUI_KF_Tier_steel|Steel|Acier
+IG_UI|IGUI_KF_Tier_alloy|Alloys|Alliages
+IG_UI|IGUI_KF_Tier_titanium|Titanium|Titane
+IG_UI|IGUI_KF_Tier_tungsten|Tungsten|Tungstène
+IG_UI|IGUI_KF_Tier_other|Other|Autres
+IG_UI|IGUI_KF_UI_Heat|Heat|Chaleur
+IG_UI|IGUI_KF_UI_Stoke1|Load 1|Charger 1
+IG_UI|IGUI_KF_UI_StokeMax|Load max (%1)|Charger max (%1)
+IG_UI|IGUI_KF_UI_Room|Loads accepted: %1|Charges acceptées : %1
+IG_UI|IGUI_KF_UI_Available|Charcoal on you: %1|Charbon sur vous : %1
+IG_UI|IGUI_KF_UI_MeltRunning|Pour in progress.|Coulée en cours.
+IG_UI|IGUI_KF_UI_MeltIdle|No pour in progress.|Aucune coulée en cours.
+IG_UI|IGUI_KF_UI_Quench|Quenching|Trempe
+IG_UI|IGUI_KF_UI_QuenchButton|Quench (%1)|Tremper (%1)
+IG_UI|IGUI_KF_UI_Water|Water: %1|Eau : %1
+IG_UI|IGUI_KF_UI_WaterNearby|Water source within reach.|Point d'eau à portée.
+IG_UI|IGUI_KF_UI_NoHot|No hot piece on you.|Aucune pièce chaude sur vous.
+IG_UI|IGUI_KF_UI_More|and %1 more|et %1 de plus
+IG_UI|IGUI_KF_UI_Search|Search...|Rechercher...
+IG_UI|IGUI_KF_UI_CraftableOnly|Craftable only|Faisables seulement
+IG_UI|IGUI_KF_UI_Craft|CRAFT|FABRIQUER
+IG_UI|IGUI_KF_UI_Max|Max|Max
+IG_UI|IGUI_KF_UI_MaxHint|max %1|max %1
+IG_UI|IGUI_KF_UI_NoRecipe|Pick a recipe on the left.|Choisissez une recette à gauche.
+IG_UI|IGUI_KF_UI_Empty|No recipe matches.|Aucune recette ne correspond.
+IG_UI|IGUI_KF_UI_Time|Time: %1 s|Temps : %1 s
+IG_UI|IGUI_KF_UI_Skill|%1 level %2 (you: %3)|%1 niveau %2 (vous : %3)
+IG_UI|IGUI_KF_UI_NoSkill|No skill required.|Aucune compétence requise.
+IG_UI|IGUI_KF_UI_Xp|XP: %1|XP : %1
+IG_UI|IGUI_KF_UI_Inputs|Ingredients|Ingrédients
+IG_UI|IGUI_KF_UI_Ready|ready|prêt
+IG_UI|IGUI_KF_UI_Missing|missing: %1|manque : %1
+IG_UI|IGUI_KF_UI_NotReady|not craftable|pas faisable
+IG_UI|IGUI_KF_UI_Locked|skill or recipe missing|compétence ou recette manquante

@@ -1,0 +1,1276 @@
+module Base
+{
+    /* ============================================================
+       ALCHIMIE DU VIVANT — v1.0
+       ------------------------------------------------------------
+       Boucle visee : on sort de la base, on fouille, on rentre, on
+       transforme. Toute la matiere premiere ci-dessous vient de
+       lua/shared/Foraging/Categories (Insects, WildPlants, Berries,
+       Mushrooms, MedicinalPlants, Bones, Animals). Insectes, plantes
+       sauvages, champignons, baies, mollusques et vers n'entraient dans
+       aucune recette du jeu ; les os, eux, servaient deja au taillage,
+       d'ou une seule recette osseuse ici, vers un produit inedit.
+       Les procedes a chaud passent par la paillasse DIY_ChemBench
+       (Tags = DIYChemBench) et reutilisent la verrerie, le charbon et
+       les reactifs de recipes_diy_chemistry.txt. Les gestes purement
+       mecaniques restent en AnySurfaceCraft.
+       Deux nouvelles categories, DIYBiomat et DIYRemedies ; les
+       teintures naturelles vont dans DIYPaint, la categorie que le mod
+       avait deja pour ses teintures de fortune.
+       ============================================================ */
+
+    /* ============================================================
+       FIBRES — l'ortie et le chardon donnent enfin de la corde
+       ============================================================ */
+
+    /* Rouissage : la tige trempe jusqu'a ce que la fibre se detache.
+       C'est le seul debouche non alimentaire de l'ortie dans le jeu. */
+    craftRecipe RetNettlesIntoFiber
+    {
+        timedAction = MixingBucket,
+        time = 320,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Tailoring:10,
+        inputs
+        {
+            item 6 [Base.Nettles] flags[ItemCount;AllowRottenItem],
+            item 1 [*],
+            -fluid 1.0 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 3 Base.DIY_PlantFiber,
+        }
+    }
+
+    craftRecipe RetThistleIntoFiber
+    {
+        timedAction = MixingBucket,
+        time = 320,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Tailoring:10,
+        inputs
+        {
+            item 6 [Base.Thistle] flags[ItemCount;AllowRottenItem],
+            item 1 [*],
+            -fluid 1.0 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.DIY_PlantFiber,
+        }
+    }
+
+    craftRecipe SpinFiberIntoString
+    {
+        timedAction = Making_Surface,
+        time = 120,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 2 [Base.DIY_PlantFiber] flags[ItemCount],
+        }
+        outputs
+        {
+            item 2 Base.String,
+        }
+    }
+
+    craftRecipe SpinFiberIntoTwine
+    {
+        timedAction = Making_Surface,
+        time = 180,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Tailoring:8,
+        inputs
+        {
+            item 3 [Base.DIY_PlantFiber] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.Twine,
+        }
+    }
+
+    craftRecipe BraidFiberIntoRope
+    {
+        timedAction = Making_Surface,
+        time = 300,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Tailoring:12,
+        inputs
+        {
+            item 6 [Base.DIY_PlantFiber] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.Rope,
+        }
+    }
+
+    /* Le papier de chiffon precede le papier de bois : de la fibre
+       battue, egouttee sur un tamis, pressee. */
+    craftRecipe PressFiberIntoPaper
+    {
+        timedAction = MixingBucket,
+        time = 260,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 4 [Base.DIY_PlantFiber] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 5 Base.SheetPaper2,
+        }
+    }
+
+    /* Toile de fibre bouillie : un pansement qui ne coute rien d'autre
+       qu'une sortie en foret. */
+    craftRecipe WeaveFiberBandage
+    {
+        timedAction = MixingBowl,
+        time = 240,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Tailoring:10,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 3 [Base.DIY_PlantFiber] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 3 Base.Bandage,
+        }
+    }
+
+    /* ============================================================
+       SOIE — la chenille du bombyx file un cocon, c'est tout son role
+       ============================================================ */
+
+    craftRecipe ReelSilkFromCocoons
+    {
+        timedAction = MixingBowl,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Tailoring:15,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 3 [Base.SilkMothCaterpillar] flags[ItemCount;AllowRottenItem],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.DIY_RawSilk,
+        }
+    }
+
+    craftRecipe SpinSilkIntoThread
+    {
+        timedAction = Making_Surface,
+        time = 200,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Tailoring:12,
+        inputs
+        {
+            item 2 [Base.DIY_RawSilk] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.Thread,
+        }
+    }
+
+    /* Le fil de soie a ete la ligne de peche de reference avant le
+       nylon : fin, resistant, invisible dans l'eau. */
+    craftRecipe SpinSilkIntoFishingLine
+    {
+        timedAction = Making_Surface,
+        time = 260,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Fishing:10,
+        inputs
+        {
+            item 3 [Base.DIY_RawSilk] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.FishingLine,
+        }
+    }
+
+    /* Le lin et l'ortie ont fait des lignes de peche bien avant la
+       soie : plus grossieres, plus rapides a produire. */
+    craftRecipe SpinFiberIntoFishingLine
+    {
+        timedAction = Making_Surface,
+        time = 300,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Fishing:8,
+        inputs
+        {
+            item 5 [Base.DIY_PlantFiber] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.FishingLine,
+        }
+    }
+
+    /* ============================================================
+       AMADOU ET CIRES
+       ============================================================ */
+
+    craftRecipe CardThistleDown
+    {
+        timedAction = Making_Surface,
+        time = 90,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Woodwork:4,
+        inputs
+        {
+            item 4 [Base.Thistle] flags[ItemCount;AllowRottenItem],
+        }
+        outputs
+        {
+            item 3 Base.DIY_PlantDown,
+        }
+    }
+
+    craftRecipe MakeTinderBlockFromDown
+    {
+        timedAction = Making_Surface,
+        time = 140,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Woodwork:6,
+        inputs
+        {
+            item 3 [Base.DIY_PlantDown] flags[ItemCount],
+            item 1 [Base.DIY_PlantWax;Base.DIY_InsectFat],
+        }
+        outputs
+        {
+            item 2 Base.DryFirestarterBlock,
+        }
+    }
+
+    /* La bougie de cire de baies est celle des colons de la cote est
+       quand la cire d'abeille manquait ; le jeu n'a pas le cirier, ses
+       baies d'hiver en tiennent lieu. Elles ne se ramassent qu'entre
+       septembre et mars : c'est une recette de saison froide. */
+    craftRecipe RenderBayberryWax
+    {
+        timedAction = MixingBowl,
+        time = 380,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Cooking:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 8 [Base.WinterBerry;Base.BeautyBerry;Base.HollyBerry] flags[ItemCount;AllowRottenItem],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.DIY_PlantWax,
+        }
+    }
+
+    craftRecipe MakeWaxCandle
+    {
+        timedAction = Making_Surface,
+        time = 160,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Maintenance:6,
+        inputs
+        {
+            item 1 [Base.DIY_PlantWax],
+            item 1 [Base.String;Base.Twine;Base.Thread],
+        }
+        outputs
+        {
+            item 2 Base.Candle,
+        }
+    }
+
+    craftRecipe MakeFatCandle
+    {
+        timedAction = Making_Surface,
+        time = 160,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Maintenance:6,
+        inputs
+        {
+            item 2 [Base.DIY_InsectFat] flags[ItemCount],
+            item 1 [Base.String;Base.Twine;Base.Thread],
+        }
+        outputs
+        {
+            item 1 Base.Candle,
+        }
+    }
+
+    /* Toile ciree : le tissu imprègne de cire arrete l'eau. */
+    craftRecipe WaxClothIntoTarpPiece
+    {
+        timedAction = MixingBowl,
+        time = 280,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Tailoring:12,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 2 [Base.DIY_PlantWax] flags[ItemCount],
+            item 4 [Base.RippedSheets] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.TarpPiece,
+        }
+    }
+
+    /* Les chenilles et les larves sont grasses : fondues, elles rendent
+       un corps gras utilisable partout ou le mod attendait du suif. */
+    craftRecipe RenderInsectFat
+    {
+        timedAction = MixingBowl,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Cooking:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 4 [Base.AmericanLadyCaterpillar;Base.BandedWoolyBearCaterpillar;Base.MonarchCaterpillar;Base.SwallowtailCaterpillar;Base.SawflyLarva] flags[ItemCount;AllowRottenItem],
+        }
+        outputs
+        {
+            item 2 Base.DIY_InsectFat,
+        }
+    }
+
+    /* Branchement sur la chaine existante : le mod savait deja tirer la
+       glycerine d'une graisse, il lui manquait une graisse renouvelable. */
+    craftRecipe RenderInsectFatIntoGlycerin
+    {
+        timedAction = MixingBowl,
+        time = 340,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 3 [Base.DIY_InsectFat] flags[ItemCount],
+            item 1 [Base.Quicklime],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.DIY_CrudeGlycerin,
+        }
+    }
+
+    /* ============================================================
+       TANNIN — le gland sert deux fois
+       ============================================================ */
+
+    /* Le gland est amer tant qu'on ne l'a pas lessive ; l'eau de
+       lessivage, elle, est chargee de tannin. Une recette, deux sorties. */
+    craftRecipe LeachAcornsIntoFlour
+    {
+        timedAction = MixingBucket,
+        time = 400,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Cooking:15,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 8 [Base.Acorn] flags[ItemCount;AllowRottenItem],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+            item 1 [*],
+            -fluid 1.0 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.Flour2,
+            item 1 Base.DIY_TanninExtract,
+        }
+    }
+
+    craftRecipe SteepLeavesIntoTannin
+    {
+        timedAction = MixingBowl,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 8 [Base.GrapeLeaves;Base.Acorn] flags[ItemCount;AllowRottenItem],
+            item 2 [Base.EmptyJar;Base.JarCrafted] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.DIY_TanninExtract,
+        }
+    }
+
+    /* ============================================================
+       CHAUX ET OS — le calcaire du vivant
+       ============================================================ */
+
+    /* Coquilles calcinees : la chaux d'avant les carrieres. */
+    craftRecipe CalcineShellsIntoLime
+    {
+        timedAction = MixingMortarPestle,
+        time = 320,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Masonry:10,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 2 tags[base:charcoal] flags[ItemCount],
+            item 6 [Base.Snail;Base.Slug;Base.Slug2] flags[ItemCount;AllowRottenItem],
+        }
+        outputs
+        {
+            item 2 Base.Quicklime,
+        }
+    }
+
+    craftRecipe CalcineEggshellsIntoLime
+    {
+        timedAction = MixingMortarPestle,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Masonry:10,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 2 tags[base:charcoal] flags[ItemCount],
+            item 8 [Base.WildEggs;Base.Egg] flags[ItemCount;AllowRottenItem],
+        }
+        outputs
+        {
+            item 2 Base.Quicklime,
+        }
+    }
+
+    /* Coquilles broyees : un abrasif doux, moins mordant que le verre. */
+    craftRecipe GrindShellsIntoAbrasive
+    {
+        timedAction = MixingMortarPestle,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Maintenance:6,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 5 [Base.Snail;Base.Slug;Base.Slug2] flags[ItemCount;AllowRottenItem],
+            item 1 [*],
+            -fluid 0.2 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.DIY_AbrasivePaste,
+        }
+    }
+
+    /* Le vanilla sait deja tailler l'os et casser les cranes, mais
+       personne n'en tirait de farine : c'est le seul chemin du jeu vers
+       un engrais. */
+    craftRecipe GrindBonesIntoMeal
+    {
+        timedAction = MixingMortarPestle,
+        time = 280,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Masonry:8,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 5 [Base.AnimalBone;Base.SmallAnimalBone;Base.LargeAnimalBone;Base.HerbivoreTeeth;Base.PigTusk] flags[ItemCount],
+        }
+        outputs
+        {
+            item 2 Base.DIY_BoneMeal,
+        }
+    }
+
+    craftRecipe MakeBoneFertilizer
+    {
+        timedAction = MixingBucket,
+        time = 220,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 3 [Base.DIY_BoneMeal] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.Fertilizer,
+        }
+    }
+
+    /* ============================================================
+       CARAPACES ET EXTRAITS D'INSECTES
+       ============================================================ */
+
+    /* Les carapaces se ramollissent dans l'acide et laissent une matiere
+       ecailleuse. C'est le debouche des insectes qu'on ramasse par
+       dizaines sans savoir qu'en faire. */
+    craftRecipe ExtractChitinFromShells
+    {
+        timedAction = MixingBowl,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 4 [Base.Cockroach;Base.Pillbug;Base.Millipede;Base.Millipede2;Base.Centipede;Base.Centipede2;Base.Cricket;Base.Grasshopper] flags[ItemCount;AllowRottenItem],
+            item 1 [*],
+            -fluid 0.3 [Acid],
+        }
+        outputs
+        {
+            item 2 Base.DIY_ChitinFlake,
+        }
+    }
+
+    craftRecipe MakeChitinGlue
+    {
+        timedAction = MixingBowl,
+        time = 260,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 3 [Base.DIY_ChitinFlake] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.Glue,
+        }
+    }
+
+    craftRecipe MakeChitinWoodGlue
+    {
+        timedAction = MixingBowl,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Woodwork:10,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 3 [Base.DIY_ChitinFlake] flags[ItemCount],
+            item 1 [Base.DIY_CrudeGlycerin],
+        }
+        outputs
+        {
+            item 1 Base.Woodglue,
+        }
+    }
+
+    /* Les termites sont une source d'acide organique documentee depuis
+       le XVIIe siecle. Ici c'est surtout un mordant a teinture. */
+    craftRecipe ExtractFormicFromTermites
+    {
+        timedAction = MixingBowl,
+        time = 280,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 4 [Base.Termites] flags[ItemCount;AllowRottenItem],
+            item 2 [Base.EmptyJar;Base.JarCrafted] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.3 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.DIY_FormicExtract,
+        }
+    }
+
+    /* Deuxieme voie vers l'acide du mod, a cote du vinaigre reduit et
+       de la batterie ouverte. */
+    craftRecipe ConcentrateFormicIntoAcid
+    {
+        timedAction = MakeCoffee,
+        time = 400,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Maintenance:14,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 [Base.DIY_Condenser] mode:keep flags[Prop2],
+            item 1 tags[base:charcoal],
+            item 4 [Base.DIY_FormicExtract] flags[ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_AcidJar,
+        }
+    }
+
+    /* Le carmin est tire d'un insecte, c'est le seul rouge solide qu'on
+       ait connu pendant trois siecles. La coccinelle est le seul insecte
+       de la fouille qui ne serve meme pas d'appat. */
+    craftRecipe ExtractCarmineFromLadybugs
+    {
+        timedAction = MixingMortarPestle,
+        time = 260,
+        Tags = DIYChemBench,
+        category = DIYBiomat,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 4 [Base.Ladybug] flags[ItemCount;AllowRottenItem],
+            item 1 [Base.DIY_FormicExtract],
+        }
+        outputs
+        {
+            item 2 Base.DIY_CarmineExtract,
+        }
+    }
+
+    /* ============================================================
+       TEINTURES NATURELLES — rejoignent la famille DIYPaint du mod
+       ============================================================ */
+
+    craftRecipe MakeCarmineDyeJar
+    {
+        timedAction = MixingBowl,
+        time = 220,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 2 [Base.DIY_CarmineExtract] flags[ItemCount],
+            item 1 [Base.Quicklime],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.DIY_CarmineJar,
+        }
+    }
+
+    /* Les champignons tinctoriaux donnent des ocres et des roux ; le
+       bonus de fouille des champignons tombe en aout-octobre, cette
+       recette est celle de l'automne. */
+    craftRecipe MakeMushroomDyeJar
+    {
+        timedAction = MixingBowl,
+        time = 260,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 6 [Base.MushroomGeneric1;Base.MushroomGeneric2;Base.MushroomGeneric3;Base.MushroomGeneric4;Base.MushroomGeneric5;Base.MushroomGeneric6;Base.MushroomGeneric7] flags[ItemCount;AllowRottenItem],
+            item 1 [Base.DIY_TanninExtract],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_ForageDyeJar,
+        }
+    }
+
+    /* Les baies donnent des pourpres et des bleus. Bonus de fouille en
+       mai-juillet : la teinture d'ete. */
+    craftRecipe MakeBerryDyeJar
+    {
+        timedAction = MixingBowl,
+        time = 240,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 8 [Base.BerryGeneric1;Base.BerryGeneric2;Base.BerryGeneric3;Base.BerryGeneric4;Base.BerryGeneric5;Base.BerryPoisonIvy;Base.BerryBlack;Base.BerryBlue;Base.HollyBerry;Base.BeautyBerry;Base.WinterBerry] flags[ItemCount;AllowRottenItem],
+            item 1 [Base.DIY_TanninExtract],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_ForageDyeJar,
+        }
+    }
+
+    /* Feuilles et fleurs : les verts et les jaunes. La chaux tient lieu
+       de mordant quand il n'y a pas de tannin. */
+    craftRecipe MakeLeafDyeJar
+    {
+        timedAction = MixingBowl,
+        time = 240,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 8 [Base.Nettles;Base.GrapeLeaves;Base.Dandelions;Base.Violets;Base.Thistle] flags[ItemCount;AllowRottenItem],
+            item 1 [Base.Quicklime],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_ForageDyeJar,
+        }
+    }
+
+    /* Encre ferro-gallique : du tannin sur de la ferraille rouillee.
+       C'est l'encre des archives europeennes pendant mille ans. */
+    craftRecipe MakeIronGallInk
+    {
+        timedAction = MixingBowl,
+        time = 280,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 2 [Base.DIY_TanninExtract] flags[ItemCount],
+            item 2 [Base.UnusableMetal;Base.IronScrap] flags[ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+            item 1 [*],
+            -fluid 0.3 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.DIY_IronGallInk,
+        }
+    }
+
+    craftRecipe MakeInkPen
+    {
+        timedAction = SharpenStakeWood,
+        time = 140,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Carving:6,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Twigs;Base.WoodenStick2],
+            item 1 [*],
+            -fluid 0.2 [Dye] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.Pen,
+        }
+    }
+
+    /* Voie vegetale de la teinture industrielle, a cote de la voie
+       glycerine deja presente : le tannin fixe le pigment sur la fibre. */
+    craftRecipe FixDyeWithTannin
+    {
+        timedAction = MixingBowl,
+        time = 220,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 2 [Base.DIY_TanninExtract] flags[ItemCount],
+            item 1 [*],
+            -fluid 1.0 [Dye] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.IndustrialDye,
+        }
+    }
+
+    /* Le tannin qui noircit au contact du fer : c'est le brou a bois
+       des menuisiers, pas un pigment en suspension. */
+    craftRecipe MakeTanninWoodStain
+    {
+        timedAction = MixingBucket,
+        time = 240,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Woodwork:10,
+        inputs
+        {
+            item 2 [Base.DIY_TanninExtract] flags[ItemCount],
+            item 3 [Base.UnusableMetal;Base.IronScrap] flags[ItemCount],
+            item 1 [Base.PaintbucketEmpty],
+            item 1 [*],
+            -fluid 0.4 [CleaningLiquid],
+        }
+        outputs
+        {
+            item 1 Base.PaintBrown,
+        }
+    }
+
+    craftRecipe MakeEarthPaintFromDye
+    {
+        timedAction = MixingBucket,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 1 [Base.Quicklime],
+            item 1 [Base.PaintbucketEmpty],
+            item 1 [*],
+            -fluid 1.0 [Dye] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.PaintBrown,
+        }
+    }
+
+    /* RinseChemJar de recipes_diy_chemistry.txt liste ses bocaux un par
+       un : les trois nouveaux ne repassent pas par lui. */
+    craftRecipe RinseAlchemyJar
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.DIY_CarmineJar;Base.DIY_IronGallInk;Base.DIY_ForageDyeJar] mode:destroy flags[IsEmpty],
+            item 1 [*],
+            -fluid 0.3 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.EmptyJar,
+        }
+    }
+
+    /* ============================================================
+       REMEDES ET PREPARATIONS
+       ------------------------------------------------------------
+       Aucun de ces objets n'egale son equivalent trouve en ville :
+       la teinture d'ail plafonne a 16 la ou Base.Antibiotics est a 50,
+       et le cataplasme reste sous le pansement sterile du commerce.
+       Ce sont des depannages payes par une sortie en foret.
+       ============================================================ */
+
+    /* Distinct du cataplasme vanilla, qui se pose sur la plaie sans
+       la couvrir : ici l'herbe est prise dans une bande, ca bande.
+       Le pansement du commerce ne se fabrique nulle part dans le jeu. */
+    craftRecipe MakeComfreyDressing
+    {
+        timedAction = MixingMortarPestle,
+        time = 220,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:10,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 4 [Base.Comfrey] flags[ItemCount;AllowRottenItem],
+            item 2 [Base.RippedSheets] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.2 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.DIY_ComfreyPoultice,
+        }
+    }
+
+    /* Le plantain est la plante a plaie du bord des chemins ; monte
+       dans un corps gras, il tient sur la peau. */
+    craftRecipe MakePlantainSalve
+    {
+        timedAction = MixingBowl,
+        time = 280,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 5 [Base.Plantain] flags[ItemCount;AllowRottenItem],
+            item 1 [Base.DIY_PlantWax;Base.DIY_InsectFat;Base.DIY_CrudeGlycerin],
+            item 2 [Base.RippedSheets] flags[ItemCount],
+        }
+        outputs
+        {
+            item 2 Base.DIY_PlantainSalve,
+        }
+    }
+
+    /* Gate derriere le bocal d'alcool : sans la chaine de distillation
+       du mod, pas de teinture. C'est ce qui l'empeche de tourner en
+       boucle et de devaloriser les antibiotiques. */
+    craftRecipe MakeGarlicTincture
+    {
+        timedAction = MixingBowl,
+        time = 360,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:15,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 8 [Base.WildGarlic2] flags[ItemCount;AllowRottenItem],
+            item 1 [Base.DIY_AlcoholJar] mode:destroy flags[IsFull],
+        }
+        outputs
+        {
+            item 2 Base.DIY_GarlicTincture,
+            item 1 Base.EmptyJar,
+        }
+    }
+
+    /* Le bocal d'alcool du mod devient enfin du desinfectant vanilla :
+       volume pour volume, aucune creation d'alcool. */
+    craftRecipe MakeHerbalAntiseptic
+    {
+        timedAction = MixingBowl,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 6 [Base.BlackSage;Base.Thyme;Base.Rosemary;Base.Sage] flags[ItemCount;AllowRottenItem],
+            item 1 [Base.DIY_AlcoholJar] mode:destroy flags[IsFull],
+            item 2 [Base.PopBottle;Base.WaterBottle] mode:destroy flags[ItemCount;IsEmpty],
+        }
+        outputs
+        {
+            item 2 Base.Disinfectant,
+            item 1 Base.EmptyJar,
+        }
+    }
+
+    /* Sirop de cynorrhodon : le supplement de l'Angleterre en guerre,
+       quand les agrumes ne passaient plus. Recolte d'automne, et il
+       faut deja savoir fouiller pour le trouver. */
+    craftRecipe MakeRosehipSyrup
+    {
+        timedAction = MixingBowl,
+        time = 340,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:15,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 8 [Base.Rosehips] flags[ItemCount;AllowRottenItem],
+            item 2 [Base.Sugar;Base.SugarBrown;Base.Honey] flags[ItemCount],
+            item 2 [Base.EmptyJar;Base.JarCrafted] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.DIY_RosehipSyrup,
+        }
+    }
+
+    /* Le sirop concentre puis seche redonne les comprimes du commerce. */
+    craftRecipe PressVitaminTablets
+    {
+        timedAction = MixingMortarPestle,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:15,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 3 [Base.DIY_RosehipSyrup] mode:destroy flags[ItemCount],
+            item 1 [Base.DIY_BoneMeal],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.PillsVitamins,
+        }
+    }
+
+    /* La mauve est la plante adoucissante classique ; en sirop elle
+       calme surtout la gorge et la tete. */
+    craftRecipe MakeMallowSyrup
+    {
+        timedAction = MixingBowl,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 6 [Base.CommonMallow] flags[ItemCount;AllowRottenItem],
+            item 1 [Base.Sugar;Base.SugarBrown;Base.Honey],
+            item 2 [Base.EmptyJar;Base.JarCrafted] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.DIY_MallowSyrup,
+        }
+    }
+
+    /* Racine de pissenlit torrefiee : l'ersatz de cafe le mieux
+       documente d'Amerique du Nord. */
+    craftRecipe RoastDandelionCoffee
+    {
+        timedAction = MakeCoffee,
+        time = 280,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 8 [Base.Dandelions] flags[ItemCount;AllowRottenItem],
+            item 2 [Base.EmptyJar;Base.JarCrafted] flags[ItemCount],
+        }
+        outputs
+        {
+            item 2 Base.DIY_ForageCoffee,
+        }
+    }
+
+    /* Meme ersatz a partir de glands torrefies, la voie du Sud pendant
+       la guerre de Secession. */
+    craftRecipe RoastAcornCoffee
+    {
+        timedAction = MakeCoffee,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 10 [Base.Acorn] flags[ItemCount;AllowRottenItem],
+            item 2 [Base.EmptyJar;Base.JarCrafted] flags[ItemCount],
+        }
+        outputs
+        {
+            item 2 Base.DIY_ForageCoffee,
+        }
+    }
+
+    /* Le gingembre sauvage a une chance de 1 dans toutes les zones de
+       fouille : c'est la racine la plus rare de la table. Le remede
+       contre la nausee qu'il donne est le plus fort du lot, et c'est
+       cette rarete qui le paie. */
+    craftRecipe MakeGingerTonic
+    {
+        timedAction = MixingBowl,
+        time = 320,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:20,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 2 [Base.GingerRoot] flags[ItemCount;AllowRottenItem],
+            item 1 [Base.Sugar;Base.SugarBrown;Base.Honey],
+            item 2 [Base.EmptyJar;Base.JarCrafted] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.DIY_GingerTonic,
+        }
+    }
+
+    /* Le ginseng d'Amerique est la plante de rente des Appalaches ; ici
+       il faut en plus lui donner un bocal d'alcool, donc toute la
+       chaine de distillation du mod. */
+    craftRecipe MakeGinsengTonic
+    {
+        timedAction = MixingBowl,
+        time = 400,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:20,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 8 [Base.Ginseng] flags[ItemCount;AllowRottenItem],
+            item 1 [Base.DIY_AlcoholJar] mode:destroy flags[IsFull],
+            item 2 [Base.EmptyJar;Base.JarCrafted] flags[ItemCount],
+        }
+        outputs
+        {
+            item 2 Base.DIY_GinsengTonic,
+        }
+    }
+
+    /* Citronnelle, camomille, lavande : les trois plantes apaisantes de
+       la table de fouille. Le stress qui tombe aide a dormir, mais
+       aucune de ces plantes n'endort — le jeu ne sait pas le faire
+       depuis un script. */
+    craftRecipe MakeCalmingDraught
+    {
+        timedAction = MixingBowl,
+        time = 260,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 6 [Base.LemonGrass;Base.Chamomile;Base.Lavender;Base.MintHerb;Base.Violets] flags[ItemCount;AllowRottenItem],
+            item 2 [Base.EmptyJar;Base.JarCrafted] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.DIY_CalmingDraught,
+        }
+    }
+
+    /* L'infusion la moins chere du lot : l'ortie pousse partout et
+       l'effet est a l'avenant. */
+    craftRecipe MakeNettleInfusion
+    {
+        timedAction = MakeCoffee,
+        time = 180,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:8,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 5 [Base.Nettles] flags[ItemCount;AllowRottenItem],
+            item 3 [Base.EmptyJar;Base.JarCrafted] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 3 Base.DIY_NettleInfusion,
+        }
+    }
+
+    /* Les feuilles sechees et ensachees se gardent, contrairement aux
+       plantes fraiches de la fouille. */
+    craftRecipe MakeMedicinalTeabags
+    {
+        timedAction = Making_Surface,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:8,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 6 [Base.LemonGrass;Base.Chamomile;Base.MintHerb;Base.BlackSage;Base.CommonMallow] flags[ItemCount;AllowRottenItem],
+            item 1 [Base.RippedSheets],
+            item 1 [Base.String;Base.Thread],
+        }
+        outputs
+        {
+            item 4 Base.Teabag2,
+        }
+    }
+
+    /* Ration de disette : tout ce qui rampe, sechee et reduite en
+       farine. Beaucoup de calories, zero plaisir — c'est le dernier
+       recours, pas le repas du soir. */
+    craftRecipe MakeProteinMeal
+    {
+        timedAction = MixingMortarPestle,
+        time = 320,
+        Tags = DIYChemBench,
+        category = DIYRemedies,
+        xpAward = Cooking:10,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:charcoal],
+            item 6 [Base.Cricket;Base.Grasshopper;Base.Worm;Base.Snail;Base.Slug;Base.Slug2;Base.Leech;Base.SawflyLarva;Base.Pillbug] flags[ItemCount;AllowRottenItem],
+        }
+        outputs
+        {
+            item 2 Base.DIY_ProteinMeal,
+        }
+    }
+}

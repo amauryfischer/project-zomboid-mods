@@ -1,0 +1,28 @@
+# Conservation de la viande (tools/gen_kf_preserve.py).
+ItemName|ItemName_Base.KF_DriedMeat|Dried Meat|Viande séchée
+Tooltip|Tooltip_item_KF_DriedMeat|Meat dried to leather on the rack. It keeps indefinitely and asks for water.|De la viande séchée jusqu'au cuir sur la claie. Elle se garde indéfiniment et donne soif.
+ItemName|ItemName_Base.KF_SmokedMeat|Smoked Meat|Viande fumée
+Tooltip|Tooltip_item_KF_SmokedMeat|Cold smoke and time. Richer than dried meat, and it keeps just as long.|De la fumée froide et du temps. Plus nourrissante que la viande séchée, et elle tient aussi longtemps.
+ItemName|ItemName_Base.KF_DriedFish|Dried Fish|Poisson séché
+Tooltip|Tooltip_item_KF_DriedFish|Split, salted lightly, hung until stiff. Ugly, and it will see you through winter.|Ouvert, légèrement salé, pendu jusqu'à durcir. C'est laid, et ça passe l'hiver.
+ItemName|ItemName_Base.KF_SmokedFish|Smoked Fish|Poisson fumé
+Tooltip|Tooltip_item_KF_SmokedFish|Fillets hung over embers until the flesh goes amber. Oily, salty, lasting.|Des filets pendus sur les braises jusqu'à l'ambre. Gras, salé, durable.
+ItemName|ItemName_Base.KF_SaltedMeat|Salted Meat|Viande en saumure
+Tooltip|Tooltip_item_KF_SaltedMeat|A month in the jar, salt doing the work. Rinse it before you cook it.|Un mois en bocal, le sel travaille tout seul. Rincez-la avant de la cuire.
+ItemName|ItemName_Base.KF_RockSalt|Rock Salt|Sel gemme
+Tooltip|Tooltip_item_KF_RockSalt|A block of halite straight from the seam. Grind it and it seasons, cures and preserves.|Un bloc de halite sorti du filon. Broyé, il assaisonne, saumure et conserve.
+IG_UI|IGUI_KF_DryingRack|Drying Rack|Claie de séchage
+Tooltip|Tooltip_craft_KF_DryingRack|Four branches and a length of cord. What hangs here dries in the open air, and rain slows it down.|Quatre branches et de la ficelle. Ce qui pend ici sèche à l'air libre, et la pluie ralentit tout.
+IG_UI|IGUI_KF_Smokehouse|Smokehouse|Fumoir
+Tooltip|Tooltip_craft_KF_Smokehouse|A drum, some stone and a slow fire. Load it, light it, come back tomorrow.|Un fût, de la pierre et un feu lent. On charge, on allume, on revient demain.
+Recipes|Recipe_KF_Grind_Salt|Grind Rock Salt|Broyer du sel gemme
+Recipes|Recipe_KF_Dry_Meat|Dry Meat|Sécher de la viande
+Recipes|Recipe_KF_Dry_Fish|Dry Fish|Sécher du poisson
+Recipes|Recipe_KF_Smoke_Meat|Smoke Meat|Fumer de la viande
+Recipes|Recipe_KF_Smoke_Fish|Smoke Fish|Fumer du poisson
+Recipes|Recipe_KF_Salt_Meat|Salt Meat|Mettre de la viande en saumure
+Tooltip|Tooltip_craft_KF_Salt|Grind a block of halite into table salt. Three measures per block, and it never spoils.|Broyer un bloc de halite en sel de table. Trois mesures par bloc, et ça ne s'abîme jamais.
+Tooltip|Tooltip_craft_KF_Dry|Hang it and wait. Rain and cold slow the rack down; a dry spell finishes it early.|Pendre et attendre. La pluie et le froid ralentissent la claie ; une période sèche l'achève plus tôt.
+Tooltip|Tooltip_craft_KF_Smoke|Cold smoke over embers. The smokehouse must be lit, and it eats charcoal.|De la fumée froide sur des braises. Le fumoir doit être allumé, et il consomme du charbon.
+Tooltip|Tooltip_craft_KF_Salted|Pack meat in salt inside a sealed jar. A month before it turns, against two days for the raw cut.|Emballer la viande dans le sel, en bocal fermé. Un mois avant qu'elle tourne, contre deux jours pour le morceau cru.
+IG_UI|IGUI_KF_SaltVein|Halite Seam|Filon de halite

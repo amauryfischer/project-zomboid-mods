@@ -1,0 +1,422 @@
+module Base
+{
+    /* ============================================================
+       ALCHIMIE DU VIVANT — matieres et preparations issues de la fouille
+       ------------------------------------------------------------
+       Tout ce fichier se branche sur la paillasse DIY_ChemBench et sur
+       les reactifs deja produits par recipes_diy_chemistry.txt
+       (DIY_CarbonPowder, DIY_CrudeGlycerin, DIY_AlcoholJar, DIY_AcidJar).
+       Rien ici ne redefinit d'item vanilla.
+       ============================================================ */
+
+    /* ------------------------------------------------------------
+       FIBRES ET TEXTILE
+       ------------------------------------------------------------ */
+
+    item DIY_PlantFiber
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = Cheesecloth,
+        WorldStaticModel = CheeseCloth_Ground,
+        Tags = base:diyplantfiber;base:isfiretinder,
+        FireFuelRatio = 0.2,
+    }
+
+    item DIY_RawSilk
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.05,
+        Icon = SinewThread,
+        WorldStaticModel = Thread_Sinew,
+        Tags = base:diyrawsilk,
+    }
+
+    /* Duvet de chardon : sert d'amadou, d'ou les tags de feu. */
+    item DIY_PlantDown
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.05,
+        Icon = Cheesecloth,
+        WorldStaticModel = CheeseCloth_Ground,
+        Tags = base:diyplantdown;base:isfiretinder;base:isfirefuel,
+        FireFuelRatio = 0.3,
+    }
+
+    /* ------------------------------------------------------------
+       CORPS GRAS ET CIRES
+       ------------------------------------------------------------ */
+
+    item DIY_PlantWax
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.2,
+        Icon = Candle,
+        WorldStaticModel = CandleGround,
+        Tags = base:diyplantwax;base:isfirefuel,
+        FireFuelRatio = 0.5,
+    }
+
+    item DIY_InsectFat
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.2,
+        Icon = OilVegetable,
+        WorldStaticModel = JarGlass_Ground,
+        Tags = base:diyinsectfat,
+    }
+
+    /* ------------------------------------------------------------
+       EXTRAITS
+       ------------------------------------------------------------ */
+
+    item DIY_TanninExtract
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = SpecimanJar_Full6,
+        WorldStaticModel = JarGlass_Ground,
+        Tags = base:diytannin,
+    }
+
+    item DIY_FormicExtract
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = SpecimanJar_Full4,
+        WorldStaticModel = JarGlass_Ground,
+        Tags = base:diyformic,
+    }
+
+    item DIY_CarmineExtract
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = CocoaPowder,
+        WorldStaticModel = CocoaPowder_Ground,
+        Tags = base:diycarmine,
+    }
+
+    item DIY_ChitinFlake
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = MilkPowder_Animal,
+        WorldStaticModel = MilkPowder_Sack,
+        Tags = base:diychitin,
+    }
+
+    item DIY_BoneMeal
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = Bones,
+        WorldStaticModel = Bones_Ground,
+        Tags = base:diybonemeal,
+    }
+
+    /* ------------------------------------------------------------
+       BOCAUX DE TEINTURE
+       ------------------------------------------------------------
+       Meme principe que les bocaux de recipes_diy_chemistry.txt : une
+       craftRecipe ne sort jamais un fluide, seulement un contenant deja
+       rempli. Contrairement a DIY_DyeJar, ces deux-la ont une couleur
+       fixe — une teinture tiree du carmin ou du fer ne peut pas sortir
+       bleue au hasard.
+       ------------------------------------------------------------ */
+
+    item DIY_CarmineJar
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = SpecimanJar_Full1,
+        WorldStaticModel = JarGlass_Ground,
+        FillFromDispenserSound = GetWaterFromDispenserGlass,
+        FillFromLakeSound = GetWaterFromLakeBottle,
+        FillFromTapSound = GetWaterFromTapGlass,
+        Tags = base:diychemjar,
+        component FluidContainer
+        {
+            ContainerName = Jar,
+            Capacity = 1.0,
+            TransferRate = 1.0,
+            Fluids
+            {
+                fluid = Dye:1.0:0.61:0.05:0.13,
+            }
+        }
+    }
+
+    item DIY_IronGallInk
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = SpecimanJar_Full8,
+        WorldStaticModel = JarGlass_Ground,
+        FillFromDispenserSound = GetWaterFromDispenserGlass,
+        FillFromLakeSound = GetWaterFromLakeBottle,
+        FillFromTapSound = GetWaterFromTapGlass,
+        Tags = base:diychemjar,
+        component FluidContainer
+        {
+            ContainerName = Jar,
+            Capacity = 1.0,
+            TransferRate = 1.0,
+            Fluids
+            {
+                fluid = Dye:1.0:0.06:0.06:0.09,
+            }
+        }
+    }
+
+    /* Teintures de cueillette : la couleur depend de ce qu'on a trouve,
+       d'ou le tirage au sort sur une palette de tons naturels. */
+    item DIY_ForageDyeJar
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = SpecimanJar_Full6,
+        WorldStaticModel = JarGlass_Ground,
+        FillFromDispenserSound = GetWaterFromDispenserGlass,
+        FillFromLakeSound = GetWaterFromLakeBottle,
+        FillFromTapSound = GetWaterFromTapGlass,
+        Tags = base:diychemjar,
+        component FluidContainer
+        {
+            ContainerName = Jar,
+            Capacity = 1.0,
+            TransferRate = 1.0,
+            PickRandomFluid = true,
+            Fluids
+            {
+                fluid = Dye:1.0:0.45:0.32:0.13,
+                fluid = Dye:1.0:0.58:0.47:0.16,
+                fluid = Dye:1.0:0.26:0.31:0.14,
+                fluid = Dye:1.0:0.36:0.22:0.30,
+                fluid = Dye:1.0:0.51:0.19:0.16,
+            }
+        }
+    }
+
+    /* ------------------------------------------------------------
+       PANSEMENTS ET BAUMES
+       ------------------------------------------------------------
+       Forme calquee sur item Bandage : base:normal + CanBandage, pas
+       base:food. Un cataplasme sale se jette comme un pansement sale.
+       ------------------------------------------------------------ */
+
+    item DIY_ComfreyPoultice
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = MashedHerbs,
+        WorldStaticModel = MedicinalHerbsLeafBundle,
+        BandagePower = 6.0,
+        CanBandage = true,
+        count = 1,
+        Medical = true,
+        ReplaceOnUse = Base.BandageDirty,
+        Tooltip = Tooltip_DIY_ComfreyPoultice,
+    }
+
+    item DIY_PlantainSalve
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = DriedHerbs_generic,
+        WorldStaticModel = MedicinalHerbsLeafBundleDried,
+        BandagePower = 9.0,
+        CanBandage = true,
+        count = 1,
+        Medical = true,
+        ReplaceOnUse = Base.BandageDirty,
+        Tooltip = Tooltip_DIY_PlantainSalve,
+    }
+
+    /* ------------------------------------------------------------
+       PREPARATIONS A AVALER
+       ------------------------------------------------------------
+       Forme calquee sur item Antibiotics (base:food + Medical + Take)
+       et sur item Coffee2 pour fatigueChange. Pas de DaysFresh : ce
+       sont des preparations stabilisees, elles ne pourrissent pas.
+       ------------------------------------------------------------ */
+
+    /* Volontairement tres en dessous des 50 de Base.Antibiotics : la
+       preparation depanne, elle ne remplace pas une vraie boite. */
+    item DIY_GarlicTincture
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:food,
+        Weight = 0.1,
+        Icon = SpecimanJar_Full3,
+        WorldStaticModel = JarGlass_Ground,
+        CantBeFrozen = true,
+        CustomContextMenu = Take,
+        Medical = true,
+        ReduceInfectionPower = 16.0,
+        UnhappyChange = 8,
+        Tooltip = Tooltip_DIY_GarlicTincture,
+    }
+
+    item DIY_RosehipSyrup
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = SimpleSyrup,
+        WorldStaticModel = MapleSyrup_Ground,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromBottleGlass,
+        Medical = true,
+        HungerChange = -8.0,
+        ThirstChange = -12.0,
+        Calories = 120.0,
+        Carbohydrates = 30.0,
+        UnhappyChange = -18,
+        StressChange = -8,
+        Tooltip = Tooltip_DIY_RosehipSyrup,
+    }
+
+    item DIY_MallowSyrup
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = Honeybottle,
+        WorldStaticModel = MapleSyrup_Ground,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromBottleGlass,
+        Medical = true,
+        HungerChange = -6.0,
+        ThirstChange = -14.0,
+        Calories = 90.0,
+        Carbohydrates = 22.0,
+        UnhappyChange = -10,
+        StressChange = -12,
+        Tooltip = Tooltip_DIY_MallowSyrup,
+    }
+
+    item DIY_ForageCoffee
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.15,
+        Icon = InstantCoffee,
+        WorldStaticModel = Coffee,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromBottleGlass,
+        ThirstChange = -15.0,
+        Calories = 15.0,
+        fatigueChange = -28.0,
+        UnhappyChange = -6,
+        Tooltip = Tooltip_DIY_ForageCoffee,
+    }
+
+    /* Racine rare (chance 1 dans toutes les zones de fouille) : c'est
+       elle qui paie l'effet, pas le procede. */
+    item DIY_GingerTonic
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = RootGinger,
+        WorldStaticModel = JarGlass_Ground,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromBottleGlass,
+        Medical = true,
+        ThirstChange = -12.0,
+        Calories = 40.0,
+        FoodSicknessChange = -35,
+        UnhappyChange = -12,
+        StressChange = -6,
+        Tooltip = Tooltip_DIY_GingerTonic,
+    }
+
+    item DIY_GinsengTonic
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = SpecimanJar_Full2,
+        WorldStaticModel = JarGlass_Ground,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromBottleGlass,
+        Medical = true,
+        Alcoholic = true,
+        AlcoholPower = 0.4,
+        ThirstChange = -8.0,
+        Calories = 60.0,
+        fatigueChange = -45.0,
+        StressChange = -10,
+        UnhappyChange = -5,
+        Tooltip = Tooltip_DIY_GinsengTonic,
+    }
+
+    item DIY_CalmingDraught
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = Teacup,
+        WorldStaticModel = Teacup_Ground,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromBottleGlass,
+        Medical = true,
+        ThirstChange = -18.0,
+        Calories = 10.0,
+        StressChange = -35,
+        UnhappyChange = -14,
+        BoredomChange = -8,
+        Tooltip = Tooltip_DIY_CalmingDraught,
+    }
+
+    item DIY_NettleInfusion
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = Teabag,
+        WorldStaticModel = TeaBag,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromBottleGlass,
+        ThirstChange = -20.0,
+        Calories = 12.0,
+        UnhappyChange = -5,
+        StressChange = -6,
+        Tooltip = Tooltip_DIY_NettleInfusion,
+    }
+
+    /* Ration de disette : beaucoup de calories, aucun plaisir. Le
+       UnhappyChange positif est l'arbitrage, pas un oubli. */
+    item DIY_ProteinMeal
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.3,
+        Icon = Flour,
+        WorldStaticModel = Cornflour,
+        HungerChange = -32.0,
+        Calories = 280.0,
+        Proteins = 32.0,
+        Lipids = 12.0,
+        Carbohydrates = 6.0,
+        UnhappyChange = 20,
+        BoredomChange = 12,
+        Tooltip = Tooltip_DIY_ProteinMeal,
+    }
+}

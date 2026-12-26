@@ -1,0 +1,409 @@
+module Base
+{
+    craftRecipe KF_Craft_BulletMold
+    {
+        time = 400,
+        SkillRequired = Blacksmith:4,
+        xpAward = Blacksmith:100,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeAmmo,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_item_KF_BulletMold,
+        inputs
+        {
+            item 1 tags[base:smithinghammer;base:hammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 2 tags[base:barstockhalf],
+            item 1 tags[base:charcoal],
+        }
+        outputs
+        {
+            item 1 Base.KF_BulletMold,
+        }
+    }
+
+    craftRecipe KF_Cast_LeadShot
+    {
+        time = 350,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        AllowBatchCraft = true,
+        Tags = KnoxForgeFurnace;PrimitiveFurnace,
+        category = KnoxForgeAmmo,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Cast,
+        inputs
+        {
+            item 1 [Base.KF_BulletMold] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 1 [Base.KF_LeadIngot;Base.KF_PewterIngot],
+            item 2 tags[base:charcoal],
+        }
+        outputs
+        {
+            item 40 Base.KF_LeadShot,
+        }
+    }
+
+    craftRecipe KF_Draw_CasePistol
+    {
+        time = 380,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        AllowBatchCraft = true,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeAmmo,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Case,
+        inputs
+        {
+            item 1 tags[base:smithinghammer;base:hammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[MayDegradeLight],
+            item 1 [Base.BrassIngot;Base.KF_CupronickelIngot],
+        }
+        outputs
+        {
+            item 30 Base.KF_CasePistol,
+        }
+    }
+
+    craftRecipe KF_Draw_CaseRifle
+    {
+        time = 420,
+        SkillRequired = Blacksmith:6,
+        xpAward = Blacksmith:140,
+        AllowBatchCraft = true,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeAmmo,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Case,
+        inputs
+        {
+            item 1 tags[base:smithinghammer;base:hammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[MayDegradeLight],
+            item 1 [Base.BrassIngot;Base.KF_CupronickelIngot],
+        }
+        outputs
+        {
+            item 18 Base.KF_CaseRifle,
+        }
+    }
+
+    craftRecipe KF_Draw_CaseShotgun
+    {
+        time = 380,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        AllowBatchCraft = true,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeAmmo,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Case,
+        inputs
+        {
+            item 1 tags[base:smithinghammer;base:hammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[MayDegradeLight],
+            item 1 [Base.BrassIngot;Base.KF_CupronickelIngot],
+            item 2 [Base.SheetPaper2],
+        }
+        outputs
+        {
+            item 16 Base.KF_CaseShotgun,
+        }
+    }
+
+    craftRecipe KF_Craft_Primer
+    {
+        time = 300,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        AllowBatchCraft = true,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeAmmo,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Primer,
+        inputs
+        {
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.CopperScrap;2:Base.CopperIngot],
+            item 2 [Base.GunPowder],
+        }
+        outputs
+        {
+            item 24 Base.KF_Primer,
+        }
+    }
+
+    craftRecipe KF_Load_9mm
+    {
+        time = 400,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeAmmo,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Load,
+        inputs
+        {
+            item 10 [Base.KF_CasePistol],
+            item 10 [Base.KF_Primer],
+            item 10 [Base.KF_LeadShot],
+            item 2 [Base.GunPowder],
+        }
+        outputs
+        {
+            item 10 Base.Bullets9mm,
+        }
+    }
+
+    craftRecipe KF_Load_45
+    {
+        time = 400,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeAmmo,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Load,
+        inputs
+        {
+            item 10 [Base.KF_CasePistol],
+            item 10 [Base.KF_Primer],
+            item 12 [Base.KF_LeadShot],
+            item 2 [Base.GunPowder],
+        }
+        outputs
+        {
+            item 10 Base.Bullets45,
+        }
+    }
+
+    craftRecipe KF_Load_38
+    {
+        time = 400,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeAmmo,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Load,
+        inputs
+        {
+            item 10 [Base.KF_CasePistol],
+            item 10 [Base.KF_Primer],
+            item 8 [Base.KF_LeadShot],
+            item 2 [Base.GunPowder],
+        }
+        outputs
+        {
+            item 10 Base.Bullets38,
+        }
+    }
+
+    craftRecipe KF_Load_357
+    {
+        time = 420,
+        SkillRequired = Blacksmith:6,
+        xpAward = Blacksmith:140,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeAmmo,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Load,
+        inputs
+        {
+            item 10 [Base.KF_CasePistol],
+            item 10 [Base.KF_Primer],
+            item 10 [Base.KF_LeadShot],
+            item 3 [Base.GunPowder],
+        }
+        outputs
+        {
+            item 10 Base.Bullets357,
+        }
+    }
+
+    craftRecipe KF_Load_44
+    {
+        time = 420,
+        SkillRequired = Blacksmith:6,
+        xpAward = Blacksmith:140,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeAmmo,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Load,
+        inputs
+        {
+            item 10 [Base.KF_CasePistol],
+            item 10 [Base.KF_Primer],
+            item 14 [Base.KF_LeadShot],
+            item 3 [Base.GunPowder],
+        }
+        outputs
+        {
+            item 10 Base.Bullets44,
+        }
+    }
+
+    craftRecipe KF_Load_308
+    {
+        time = 500,
+        SkillRequired = Blacksmith:7,
+        xpAward = Blacksmith:160,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeAmmo,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Load,
+        inputs
+        {
+            item 10 [Base.KF_CaseRifle],
+            item 10 [Base.KF_Primer],
+            item 18 [Base.KF_LeadShot],
+            item 4 [Base.GunPowder],
+        }
+        outputs
+        {
+            item 10 Base.308Bullets,
+        }
+    }
+
+    craftRecipe KF_Load_556
+    {
+        time = 500,
+        SkillRequired = Blacksmith:7,
+        xpAward = Blacksmith:160,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeAmmo,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Load,
+        inputs
+        {
+            item 10 [Base.KF_CaseRifle],
+            item 10 [Base.KF_Primer],
+            item 14 [Base.KF_LeadShot],
+            item 4 [Base.GunPowder],
+        }
+        outputs
+        {
+            item 10 Base.556Bullets,
+        }
+    }
+
+    craftRecipe KF_Load_3030
+    {
+        time = 500,
+        SkillRequired = Blacksmith:7,
+        xpAward = Blacksmith:160,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeAmmo,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Load,
+        inputs
+        {
+            item 10 [Base.KF_CaseRifle],
+            item 10 [Base.KF_Primer],
+            item 20 [Base.KF_LeadShot],
+            item 5 [Base.GunPowder],
+        }
+        outputs
+        {
+            item 10 Base.3030Bullets,
+        }
+    }
+
+    craftRecipe KF_Load_Shotgun
+    {
+        time = 450,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeAmmo,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Load,
+        inputs
+        {
+            item 10 [Base.KF_CaseShotgun],
+            item 10 [Base.KF_Primer],
+            item 24 [Base.KF_LeadShot],
+            item 5 [Base.GunPowder],
+        }
+        outputs
+        {
+            item 10 Base.ShotgunShells,
+        }
+    }
+
+    craftRecipe KF_Pull_Pistol
+    {
+        time = 250,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeAmmo,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Pull,
+        inputs
+        {
+            item 1 tags[base:metalworkingpliers;base:pliers;base:tongs] mode:keep flags[Prop1;MayDegradeLight],
+            item 10 [Base.Bullets9mm;Base.Bullets45;Base.Bullets38;Base.Bullets357;Base.Bullets44] mode:destroy,
+        }
+        outputs
+        {
+            item 8 Base.KF_CasePistol,
+            item 2 Base.GunPowder flags[HasOneUse],
+        }
+    }
+
+    craftRecipe KF_Pull_Rifle
+    {
+        time = 250,
+        SkillRequired = Blacksmith:4,
+        xpAward = Blacksmith:100,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeAmmo,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Pull,
+        inputs
+        {
+            item 1 tags[base:metalworkingpliers;base:pliers;base:tongs] mode:keep flags[Prop1;MayDegradeLight],
+            item 10 [Base.308Bullets;Base.556Bullets;Base.3030Bullets] mode:destroy,
+        }
+        outputs
+        {
+            item 8 Base.KF_CaseRifle,
+            item 4 Base.GunPowder flags[HasOneUse],
+        }
+    }
+
+    craftRecipe KF_Pull_Shotgun
+    {
+        time = 250,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeAmmo,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Pull,
+        inputs
+        {
+            item 1 tags[base:metalworkingpliers;base:pliers;base:tongs] mode:keep flags[Prop1;MayDegradeLight],
+            item 10 [Base.ShotgunShells] mode:destroy,
+        }
+        outputs
+        {
+            item 7 Base.KF_CaseShotgun,
+            item 4 Base.GunPowder flags[HasOneUse],
+        }
+    }
+}

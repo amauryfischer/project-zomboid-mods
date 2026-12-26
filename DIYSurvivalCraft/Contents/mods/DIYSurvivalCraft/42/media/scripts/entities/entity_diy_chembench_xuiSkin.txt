@@ -1,0 +1,12 @@
+module Base
+{
+    xuiSkin default
+    {
+        entity ES_DIY_ChemBench
+        {
+            LuaWindowClass      = ISEntityWindow,
+            DisplayName         = IGUI_DIY_ChemBench,
+            Icon                = Item_GlassJar,
+        }
+    }
+}

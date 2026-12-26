@@ -1,0 +1,18 @@
+module Base
+{
+    xuiSkin default
+    {
+        entity ES_KF_DryingRack
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_DryingRack,
+            Icon = Build_DryingFrameLarge,
+        }
+        entity ES_KF_Smokehouse
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_Smokehouse,
+            Icon = Build_BarrelOven,
+        }
+    }
+}

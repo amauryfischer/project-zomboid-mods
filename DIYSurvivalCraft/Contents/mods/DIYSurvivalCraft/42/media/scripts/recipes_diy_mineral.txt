@@ -1,0 +1,414 @@
+module Base
+{
+    /* ============================================================
+       CHIMIE MINERALE — du sol au produit fini
+       ------------------------------------------------------------
+       Cinq chaines : silex -> feu ; calcaire -> chaux -> mortier et
+       tannage ; cendres -> alcali -> savon et engrais ; sable ->
+       verre ; terres -> pigments -> peintures.
+
+       Repartition des tags, volontaire :
+         Knapping / AnySurfaceCraft  le silex se taille au sol
+         DIYChemBench                tout ce qui demande le rechaud
+         Furnace                     la fonte du verre
+       Les peintures vont dans DIYPaint, categorie deja ouverte par
+       le lot chimie ; le reste dans DIYMineral.
+
+       Deux constats verifies dans les scripts vanilla, qui expliquent
+       ce que ce fichier ne fait PAS :
+         - FlintNodule a deja MakeSharpFlintFlake (recipes_knapping),
+           le debitage n'est donc pas a refaire ; seul le feu manquait.
+         - Quicklime tient lieu de PlasterPowder dans le seul
+           consommateur de celui-ci (MakeBucketOfPlaster), un platre
+           de chaux n'ajouterait donc rien.
+       ============================================================ */
+
+    /* ============================================================
+       SILEX ET FEU — au sol, sans paillasse
+       ============================================================ */
+
+    /* Le silex et l'acier : la seule source de feu entierement
+       refabricable a partir de ce qu'on ramasse. Vanilla taille le
+       nodule (MakeSharpFlintFlake) mais ne l'allume jamais.
+       ISCampingMenu teste base:START_FIRE et getCurrentUses() > 0 :
+       une pierre usee cesse donc d'allumer jusqu'au regarnissage. */
+    craftRecipe KnapFlintStriker
+    {
+        timedAction = HammerStoneStanding,
+        time = 260,
+        Tags = AnySurfaceCraft,
+        category = Knapping,
+        SkillRequired = FlintKnapping:1,
+        xpAward = FlintKnapping:20,
+        inputs
+        {
+            item 1 tags[base:hammerstone;base:mallet;base:knappingtool] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.FlintNodule] flags[Prop2],
+            item 1 [Base.ScrapMetal],
+            item 1 tags[base:simpleweaponbinding;base:binding] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.DIY_Min_FireStriker,
+        }
+    }
+
+    /* La monture d'acier survit a la pierre : on remplace le silex. */
+    craftRecipe RefitFireStriker
+    {
+        timedAction = HammerStoneStanding,
+        time = 120,
+        Tags = AnySurfaceCraft,
+        category = Knapping,
+        xpAward = FlintKnapping:8,
+        inputs
+        {
+            item 1 tags[base:hammerstone;base:mallet;base:knappingtool] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.DIY_Min_FireStriker] mode:destroy flags[NotFull],
+            item 1 [Base.FlintNodule] flags[Prop2],
+        }
+        outputs
+        {
+            item 1 Base.DIY_Min_FireStriker,
+        }
+    }
+
+    /* ============================================================
+       CHAUX — le debouche qui manquait a la chaine vanilla
+       ============================================================ */
+
+    /* ConcretePowder n'a aucune recette dans tout le jeu : il ne se
+       trouve qu'en loot, alors qu'un seul objet le consomme
+       (MakeBucketOfConcrete). Chaux et sable lui donnent une source. */
+    craftRecipe MixLimeMortar
+    {
+        timedAction = MixingBucket,
+        time = 280,
+        Tags = DIYChemBench,
+        category = DIYMineral,
+        xpAward = Masonry:20,
+        inputs
+        {
+            item 2 [Base.Quicklime] flags[ItemCount],
+            item 1 [Base.Sandbag;Base.Gravelbag],
+            item 1 [*],
+            -fluid 1.0 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.ConcretePowder,
+        }
+    }
+
+    /* Le bain de chaux debourre la peau. Il remplit le meme role que
+       la cervelle dans TanLeather, d'ou le tag base:braintan porte par
+       le bocal : le tannage cesse de dependre du gibier. Le bol est
+       consomme parce que TanLeather en rend un. */
+    craftRecipe MakeLimeLiquor
+    {
+        timedAction = MixingBowl,
+        time = 240,
+        Tags = DIYChemBench,
+        category = DIYMineral,
+        xpAward = Tailoring:15,
+        inputs
+        {
+            item 2 [Base.Quicklime] flags[ItemCount],
+            item 1 [Base.Bowl] mode:destroy,
+            item 1 [*],
+            -fluid 0.3 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.DIY_Min_LimeLiquor,
+        }
+    }
+
+    /* ============================================================
+       CENDRES — l'alcali du survivant
+       ============================================================ */
+
+    craftRecipe BurnWoodIntoAsh
+    {
+        timedAction = MixingBowl,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYMineral,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 4 [Base.Twigs;Base.TreeBranch2;Base.Plank;Base.Log] flags[ItemCount],
+            item 1 tags[base:startfire],
+        }
+        outputs
+        {
+            item 2 Base.DIY_Min_WoodAsh,
+        }
+    }
+
+    craftRecipe LeachAshIntoPotash
+    {
+        timedAction = MixingBucket,
+        time = 320,
+        Tags = DIYChemBench,
+        category = DIYMineral,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 3 [Base.DIY_Min_WoodAsh] flags[ItemCount],
+            item 1 [*],
+            -fluid 1.0 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.DIY_Min_Potash,
+        }
+    }
+
+    /* Voie des cendres, distincte de MakeSoapFromGlycerin : celle-ci
+       part d'un corps gras brut et ne demande ni chaux ni glycerine. */
+    craftRecipe MakeSoapFromPotash
+    {
+        timedAction = MixingBowl,
+        time = 340,
+        Tags = DIYChemBench,
+        category = DIYMineral,
+        xpAward = Maintenance:18,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 1 [Base.DIY_Min_Potash],
+            item 2 [Base.Lard;Base.Butter] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 3 Base.Soap2,
+        }
+    }
+
+    /* Os broyes et cendres lessivees : l'engrais que les fermes
+       faisaient avant les sacs de NPK. Rend Fertilizer reproductible
+       une fois les magasins vides. */
+    craftRecipe MakeBoneMealFertilizer
+    {
+        timedAction = MixingMortarPestle,
+        time = 360,
+        Tags = DIYChemBench,
+        category = DIYMineral,
+        xpAward = Maintenance:15,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 4 [Base.AnimalBone] flags[ItemCount],
+            item 1 [Base.DIY_Min_Potash],
+            item 1 [Base.EmptySandbag] mode:destroy flags[IsEmpty],
+        }
+        outputs
+        {
+            item 1 Base.Fertilizer,
+        }
+    }
+
+    /* ============================================================
+       VERRE — sable, chaux et alcali au four
+       ------------------------------------------------------------
+       Vanilla ne sait faire du verre qu'en refondant des tessons
+       (MeltGlass). Ceci ouvre la verrerie a qui n'a plus de tessons :
+       le creuset repart ensuite dans recipes_glassmaking (vitres,
+       bouteilles, bocaux). Meme palier de four que MeltGlass : une
+       fonte de sable brut ne se fait pas plus bas qu'une refonte de
+       tessons. Pas de timedAction : les recettes de four n'en portent pas.
+       ============================================================ */
+    craftRecipe MeltSandIntoGlass
+    {
+        time = 40,
+        Tags = Furnace,
+        category = Glassmaking,
+        xpAward = Glassmaking:25,
+        inputs
+        {
+            item 1 [Base.CeramicCrucibleSmall] mode:destroy flags[ItemCount;IsEmpty],
+            item 1 tags[base:crudetongs;base:tongs] mode:keep flags[MayDegradeLight],
+            item 1 [Base.Sandbag],
+            item 1 [Base.Quicklime],
+            item 1 [Base.DIY_Min_Potash],
+            item 1 tags[base:startfire],
+            item 1 tags[base:charcoal],
+        }
+        outputs
+        {
+            item 1 Base.CeramicCrucibleWithGlass,
+        }
+    }
+
+    /* ============================================================
+       PIGMENTS — terres et metaux broyes
+       ============================================================ */
+
+    /* L'argile de fouille est la terre coloree la plus accessible. */
+    craftRecipe CalcineClayIntoOchre
+    {
+        timedAction = MixingMortarPestle,
+        time = 260,
+        Tags = DIYChemBench,
+        category = DIYMineral,
+        xpAward = Pottery:12,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:charcoal],
+            item 3 [Base.Clay] flags[ItemCount],
+        }
+        outputs
+        {
+            item 2 Base.DIY_Min_OchrePigment,
+        }
+    }
+
+    /* L'ocre passe au rouge en chauffant. L'hematite donne le meme
+       pigment sans cuisson, mais elle ne se trouve que sur les
+       affleurements de la carte : c'est l'entree de secours, pas la
+       voie normale. */
+    craftRecipe CalcineOchreIntoRedPigment
+    {
+        timedAction = MixingMortarPestle,
+        time = 260,
+        Tags = DIYChemBench,
+        category = DIYMineral,
+        xpAward = Pottery:12,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:charcoal],
+            item 2 [Base.DIY_Min_OchrePigment;Base.Hematite;Base.HematiteLarge] flags[ItemCount],
+        }
+        outputs
+        {
+            item 2 Base.DIY_Min_RedPigment,
+        }
+    }
+
+    /* Le depot vert du cuivre : le pigment des enlumineurs. Se branche
+       sur l'acide deja produit par la paillasse. La malachite fait le
+       meme vert quand on en croise. */
+    craftRecipe MakeVerdigrisPigment
+    {
+        timedAction = MixingBowl,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYMineral,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 2 [Base.CopperScrap;Base.BrassScrap;Base.Malachite;Base.MalachiteLarge] mode:destroy flags[ItemCount],
+            item 1 [*],
+            -fluid 0.3 [Acid],
+        }
+        outputs
+        {
+            item 2 Base.DIY_Min_GreenPigment,
+        }
+    }
+
+    /* ============================================================
+       PEINTURES — pigment + chaux, la detrempe la plus simple
+       ------------------------------------------------------------
+       La chaux tient lieu de liant, comme dans MakeWhitewashPaint
+       deja presente au lot chimie ; le pigment fait la couleur.
+       Rouge, jaune et vert seulement : le brun et le gris sont deja
+       couverts deux fois par les lots chimie et vivant, une troisieme
+       voie vers la meme couleur n'apporterait rien.
+       ============================================================ */
+
+    craftRecipe MakeRedPaintFromPigment
+    {
+        timedAction = MixingBucket,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 2 [Base.DIY_Min_RedPigment] flags[ItemCount],
+            item 1 [Base.Quicklime],
+            item 1 [Base.PaintbucketEmpty],
+            item 1 [*],
+            -fluid 1.0 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.PaintRed,
+        }
+    }
+
+    craftRecipe MakeYellowPaintFromOchre
+    {
+        timedAction = MixingBucket,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 2 [Base.DIY_Min_OchrePigment] flags[ItemCount],
+            item 1 [Base.Quicklime],
+            item 1 [Base.PaintbucketEmpty],
+            item 1 [*],
+            -fluid 1.0 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.PaintYellow,
+        }
+    }
+
+    craftRecipe MakeGreenPaintFromPigment
+    {
+        timedAction = MixingBucket,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 2 [Base.DIY_Min_GreenPigment] flags[ItemCount],
+            item 1 [Base.Quicklime],
+            item 1 [Base.PaintbucketEmpty],
+            item 1 [*],
+            -fluid 1.0 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.PaintGreen,
+        }
+    }
+
+    /* Passerelle vers la teinturerie du lot chimie : le bocal de
+       teinture alimente deja bombe, teinture capillaire et bidon
+       industriel. */
+    craftRecipe MakeMineralDye
+    {
+        timedAction = MixingBowl,
+        time = 180,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 2 tags[base:diypigment] flags[ItemCount],
+            item 1 [Base.DIY_CrudeGlycerin],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+            item 1 [*],
+            -fluid 0.3 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.DIY_DyeJar,
+        }
+    }
+}

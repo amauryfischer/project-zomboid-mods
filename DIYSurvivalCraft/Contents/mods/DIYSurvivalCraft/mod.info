@@ -1,0 +1,6 @@
+name=amo - DIY Survival Craft
+id=DIYSurvivalCraft
+description=DIY survival mod (310 recipes). FR + EN translations. v3.3: heavy salvage - strip car wrecks, cases and small hardware; the Chemistry Bench now sorts its work into four crafting categories and almost every bench recipe now plays a fitting animation and sound.
+require=KnoxForge
+poster=poster.png
+modversion=3.3.0

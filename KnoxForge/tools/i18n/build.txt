@@ -1,0 +1,8 @@
+IG_UI|IGUI_KF_IronCrate|Iron-Bound Crate|Caisse cerclée de fer
+IG_UI|IGUI_KF_SteelChest|Steel Chest|Coffre en acier
+IG_UI|IGUI_KF_TitaniumVault|Titanium Vault|Coffre blindé en titane
+IG_UI|IGUI_KF_StoneWall|Reinforced Stone Wall|Mur en pierre taillée renforcé
+IG_UI|IGUI_KF_MetalWall|Reinforced Metal Wall|Mur métallique renforcé
+IG_UI|IGUI_KF_MetalDoor|Reinforced Metal Door|Porte métallique renforcée
+IG_UI|IGUI_KF_ReinforcedWoodWall|Plated Wood Wall|Mur en bois bardé de métal
+Tooltip|Tooltip_craft_KF_ReinforcedWoodWall|Metal bars nailed flat over a plank wall. No frame, no torch: the cheapest wall the forge improves.|Des barres de métal clouées à plat sur un mur de planches. Ni ossature ni chalumeau : le mur le moins cher que la forge sache améliorer.

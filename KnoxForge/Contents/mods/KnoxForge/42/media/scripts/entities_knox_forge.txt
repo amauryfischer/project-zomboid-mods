@@ -1,0 +1,305 @@
+module Base
+{
+    entity KF_Workshop
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_Workshop,
+            uiEnabled = true,
+        }
+        component CraftBench
+        {
+            Recipes = AnySurfaceCraft;KnoxForgeWorkshop,
+        }
+        component SpriteConfig
+        {
+            health = 60,
+            skillBaseHealth = 10,
+            face S
+            {
+                layer
+                {
+                    row = crafted_04_96 crafted_04_97,
+                }
+            }
+            face E
+            {
+                layer
+                {
+                    row = crafted_04_99,
+                    row = crafted_04_98,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = crafted_04_100 crafted_04_101,
+                }
+            }
+            face W
+            {
+                layer
+                {
+                    row = crafted_04_103,
+                    row = crafted_04_102,
+                }
+            }
+        }
+        component CraftBenchSounds
+        {
+            StartCraft = BuildWoodenStructureSmall,
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildLowNoTool,
+            time = 40,
+            category = Ateliers,
+            xpAward = Woodwork:10,
+            Tooltip = Tooltip_craft_KF_Workshop,
+            inputs
+            {
+                item 2 [Base.TreeBranch2;Base.WoodenStick2],
+                item 2 [Base.Stone2],
+            }
+        }
+    }
+
+    entity KF_Forge
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_Forge,
+            uiEnabled = true,
+        }
+        component CraftBench
+        {
+            Recipes = KnoxForgeFurnace;PrimitiveFurnace,
+        }
+        component SpriteConfig
+        {
+            health = 150,
+            skillBaseHealth = 50,
+            face SINGLE
+            {
+                layer
+                {
+                    row = crafted_02_15 crafted_02_13,
+                    row = crafted_02_12 crafted_02_14,
+                }
+            }
+        }
+        component CraftBenchSounds
+        {
+            AddFuel = CampfireAddFuel,
+            LightFire = CampfireLight,
+            Running = CampfireRunning,
+            StartCraft = SmithingHammerHit,
+        }
+        component CraftRecipe
+        {
+            timedAction = Make_With_Brick_Low,
+            time = 50,
+            category = Ateliers,
+            xpAward = Masonry:15,
+            Tooltip = Tooltip_craft_KF_Forge,
+            inputs
+            {
+                item 8 [Base.Stone2],
+                item 4 [Base.Clay],
+            }
+        }
+    }
+
+    entity KF_Foundry
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_Foundry,
+            uiEnabled = true,
+        }
+        component CraftBench
+        {
+            Recipes = KnoxForgeFoundry;PrimitiveFurnace;Furnace,
+        }
+        component Resources
+        {
+            group craft_inputs
+            {
+                Item@Input@20,
+                Item@Input@20,
+            }
+            group craft_outputs
+            {
+                Item@Output@20@StackAny,
+            }
+        }
+        component CraftLogic
+        {
+            Recipes = KnoxForgeMelt,
+            StartMode = Manual,
+            inputGroup = craft_inputs,
+            outputGroup = craft_outputs,
+            actionAnim = Loot,
+        }
+        component SpriteConfig
+        {
+            health = 200,
+            skillBaseHealth = 60,
+            face S
+            {
+                layer
+                {
+                    row = crafted_02_31,
+                }
+            }
+            face E
+            {
+                layer
+                {
+                    row = crafted_02_28,
+                }
+            }
+        }
+        component SpriteOverlayConfig
+        {
+            style KFHeat
+            {
+                progress 0
+                {
+                    face S
+                    {
+                        layer
+                        {
+                            row = knoxforge_hearth_4,
+                        }
+                    }
+                    face E
+                    {
+                        layer
+                        {
+                            row = knoxforge_hearth_6,
+                        }
+                    }
+                }
+                progress 100
+                {
+                    face S
+                    {
+                        layer
+                        {
+                            row = knoxforge_hearth_5,
+                        }
+                    }
+                    face E
+                    {
+                        layer
+                        {
+                            row = knoxforge_hearth_7,
+                        }
+                    }
+                }
+            }
+            style KFMelt
+            {
+                progress 0
+                {
+                    face S
+                    {
+                        layer
+                        {
+                            row = knoxforge_hearth_8,
+                        }
+                    }
+                    face E
+                    {
+                        layer
+                        {
+                            row = knoxforge_hearth_9,
+                        }
+                    }
+                }
+            }
+        }
+        component CraftBenchSounds
+        {
+            AddFuel = FireplaceAddFuel,
+            LightFire = FireplaceLight,
+            Running = FireplaceRunning,
+            StartCraft = SmithingHammerHit,
+        }
+        component CraftRecipe
+        {
+            timedAction = Make_With_Brick_Low,
+            time = 80,
+            category = Ateliers,
+            SkillRequired = Masonry:2,
+            xpAward = Masonry:60,
+            Tooltip = Tooltip_craft_KF_Foundry,
+            inputs
+            {
+                item 1 tags[base:concrete] flags[DontRecordInput],
+                item 20 [Base.StoneBlock],
+                item 2 [Base.IronIngot],
+            }
+        }
+    }
+
+    entity KF_Anvil
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_Anvil,
+            uiEnabled = true,
+        }
+        component CraftBench
+        {
+            Recipes = KnoxForgeAnvil;PrimitiveForge,
+        }
+        component SpriteConfig
+        {
+            health = 180,
+            skillBaseHealth = 60,
+            face S
+            {
+                layer
+                {
+                    row = crafted_02_0 crafted_02_1,
+                }
+            }
+            face E
+            {
+                layer
+                {
+                    row = crafted_02_3,
+                    row = crafted_02_2,
+                }
+            }
+        }
+        component CraftBenchSounds
+        {
+            AddInput = MetalBarDrop,
+            RemoveInput = MetalBarDrop,
+            StartCraft = SmithingHammerHit,
+        }
+        component CraftRecipe
+        {
+            timedAction = Make_With_Brick_Low,
+            time = 70,
+            category = Ateliers,
+            SkillRequired = Masonry:1,
+            xpAward = Masonry:40,
+            Tooltip = Tooltip_craft_KF_Anvil,
+            inputs
+            {
+                item 6 [Base.Stone2],
+                item 1 [Base.LargeStone],
+                item 2 [Base.IronIngot],
+            }
+        }
+    }
+}

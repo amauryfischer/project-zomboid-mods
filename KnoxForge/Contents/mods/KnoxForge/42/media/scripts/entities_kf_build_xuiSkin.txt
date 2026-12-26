@@ -1,0 +1,114 @@
+module Base
+{
+    xuiSkin default
+    {
+        entity ES_KF_IronCrate
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_IronCrate,
+            Icon = Build_CrateMetal,
+        }
+        entity ES_KF_SteelChest
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_SteelChest,
+            Icon = Build_CrateMetal,
+        }
+        entity ES_KF_TitaniumVault
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_TitaniumVault,
+            Icon = Build_GunLocker,
+        }
+        entity ES_KF_ReinforcedWoodWall
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_ReinforcedWoodWall,
+            Icon = Build_WallWood,
+        }
+        entity ES_KF_DryStoneWall
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_DryStoneWall,
+            Icon = Build_WallStone,
+        }
+        entity ES_KF_DryStoneDoorFrame
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_DryStoneDoorFrame,
+            Icon = Build_WallStone,
+        }
+        entity ES_KF_DryStoneWindowFrame
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_DryStoneWindowFrame,
+            Icon = Build_WallStone,
+        }
+        entity ES_KF_StoneWall
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_StoneWall,
+            Icon = Build_WallStone,
+        }
+        entity ES_KF_MetalWall
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_MetalWall,
+            Icon = Build_WallMetal,
+        }
+        entity ES_KF_BronzeWall
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_BronzeWall,
+            Icon = Build_WallMetal,
+        }
+        entity ES_KF_TitaniumWall
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_TitaniumWall,
+            Icon = Build_WallMetal,
+        }
+        entity ES_KF_TungstenSteelWall
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_TungstenSteelWall,
+            Icon = Build_WallMetal,
+        }
+        entity ES_KF_StoneBarricade
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_StoneBarricade,
+            Icon = Build_BarricadeWindow_Sheet,
+        }
+        entity ES_KF_BronzeBarricade
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_BronzeBarricade,
+            Icon = Build_BarricadeWindow_Sheet,
+        }
+        entity ES_KF_TitaniumBarricade
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_TitaniumBarricade,
+            Icon = Build_BarricadeWindow_Sheet,
+        }
+        entity ES_KF_TungstenSteelBarricade
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_TungstenSteelBarricade,
+            Icon = Build_BarricadeWindow_Sheet,
+        }
+        entity ES_KF_DryStoneFloor
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_DryStoneFloor,
+            Icon = Build_FloorTilePorcelain,
+        }
+        entity ES_KF_MetalDoor
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_MetalDoor,
+            Icon = Build_DoorWeldedMetal,
+        }
+    }
+}

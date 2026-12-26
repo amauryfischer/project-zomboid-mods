@@ -1,0 +1,5 @@
+# Remise a neuf des outils : l'outil abime entre, un outil intact sort.
+Recipes|Recipe_KF_Reforge_MetalTool|Tool (Reforge)|Outil (reforge)
+Recipes|Recipe_KF_Reknap_StoneTool|Stone Tool (Reknap)|Outil de pierre (retaille)
+Tooltip|Tooltip_craft_KF_Reforge|Melt a worn Knox Forge tool back into shape at the anvil. Costs bar stock and charcoal, and returns it as new.|Remettre en forme un outil Knox Forge usé sur l'enclume. Coûte du stock de barre et du charbon, et le rend comme neuf.
+Tooltip|Tooltip_craft_KF_Reknap|Rework a worn stone tool with fresh stone. No forge needed.|Retravailler un outil de pierre usé avec de la pierre fraîche. Aucune forge nécessaire.

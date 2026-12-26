@@ -1,0 +1,59 @@
+# Traitements d'armes : enduits et forgeages (tools/gen_kf_treat.py).
+ItemName|ItemName_Base.KF_Coat_Fire|Incendiary Coating|Enduit incendiaire
+Recipes|Recipe_KF_Craft_Coat_Fire|Incendiary Coating|Enduit incendiaire
+Tooltip|Tooltip_item_KF_Coat_Fire|Sets struck zombies alight. Fire spreads: think before swinging indoors.|Embrase les zombies touchés. Le feu se propage : réfléchir avant de frapper à l'intérieur.
+IG_UI|IGUI_KF_Coat_Fire|Incendiary Coating|Enduit incendiaire
+ItemName|ItemName_Base.KF_Coat_Poison|Poison Coating|Enduit toxique
+Recipes|Recipe_KF_Craft_Coat_Poison|Poison Coating|Enduit toxique
+Tooltip|Tooltip_item_KF_Coat_Poison|Struck zombies keep losing ground long after the blow. Quiet, and it finishes stragglers.|Le zombie touché continue de s'affaiblir bien après le coup. Silencieux, et ça achève les traînards.
+IG_UI|IGUI_KF_Coat_Poison|Poison Coating|Enduit toxique
+ItemName|ItemName_Base.KF_Coat_Shock|Shock Coating|Enduit électrique
+Recipes|Recipe_KF_Craft_Coat_Shock|Shock Coating|Enduit électrique
+Tooltip|Tooltip_item_KF_Coat_Shock|Throws the target back, and sometimes off its feet entirely.|Repousse la cible, et la met parfois complètement au sol.
+IG_UI|IGUI_KF_Coat_Shock|Shock Coating|Enduit électrique
+ItemName|ItemName_Base.KF_Coat_Frost|Freezing Coating|Enduit givrant
+Recipes|Recipe_KF_Craft_Coat_Frost|Freezing Coating|Enduit givrant
+Tooltip|Tooltip_item_KF_Coat_Frost|Brittle legs give way: the target drops and crawls. The answer to sprinters.|Les jambes gelées cèdent : la cible s'effondre et rampe. La réponse aux sprinteurs.
+IG_UI|IGUI_KF_Coat_Frost|Freezing Coating|Enduit givrant
+ItemName|ItemName_Base.KF_Coat_Acid|Corrosive Coating|Enduit corrosif
+Recipes|Recipe_KF_Craft_Coat_Acid|Corrosive Coating|Enduit corrosif
+Tooltip|Tooltip_item_KF_Coat_Acid|Bites deeper than steel should, and eats your own blade doing it.|Mord plus profond que l'acier ne devrait, et ronge ta propre lame au passage.
+IG_UI|IGUI_KF_Coat_Acid|Corrosive Coating|Enduit corrosif
+IG_UI|IGUI_KF_Perm_Sharp|Honed|Affûtage
+IG_UI|IGUI_KF_PermTip_Sharp|Grinds the edge to a true bite: more critical hits.|Affûte le tranchant jusqu'au fil : plus de coups critiques.
+IG_UI|IGUI_KF_Perm_Sheath|Sheathed|Gainage
+IG_UI|IGUI_KF_PermTip_Sheath|A forged collar around the weak point: the weapon lasts far longer.|Une virole forgée autour du point faible : l'arme dure bien plus longtemps.
+IG_UI|IGUI_KF_Perm_Hush|Muffled|Feutrage
+IG_UI|IGUI_KF_PermTip_Hush|Leather and cloth swallow the impact. Kill without calling the street.|Le cuir et le tissu avalent l'impact. Tuer sans appeler toute la rue.
+IG_UI|IGUI_KF_Perm_Balance|Balanced|Équilibrage
+IG_UI|IGUI_KF_PermTip_Balance|Weight moved back toward the hand: faster swings, less fatigue.|La masse ramenée vers la main : frappes plus rapides, moins de fatigue.
+IG_UI|IGUI_KF_Perm_Reap|Reaping|Fauchage
+IG_UI|IGUI_KF_PermTip_Reap|A blade reworked to carry through: one swing reaches a second target.|Une lame retravaillée pour traverser : un balancement atteint une seconde cible.
+IG_UI|IGUI_KF_Perm_Ruby|Ruby-set|Serti de rubis
+IG_UI|IGUI_KF_PermTip_Ruby|A ruby bedded into the head, and the weapon bites deeper.|Un rubis serti dans la tête, et l'arme mord plus profond.
+IG_UI|IGUI_KF_Perm_Sapphire|Sapphire-set|Serti de saphir
+IG_UI|IGUI_KF_PermTip_Sapphire|A sapphire on the guard, cold against the wrist. The hand strays less.|Un saphir sur la garde, froid contre le poignet. La main s'égare moins.
+IG_UI|IGUI_KF_Perm_Emerald|Emerald-set|Serti d'émeraude
+IG_UI|IGUI_KF_PermTip_Emerald|An emerald at the pommel shifts the reach. You strike from a step further out.|Une émeraude au pommeau déplace l'allonge. On frappe d'un pas plus loin.
+IG_UI|IGUI_KF_Perm_Diamond|Diamond-set|Serti de diamant
+IG_UI|IGUI_KF_PermTip_Diamond|Diamond dust worked into the edge. The piece outlasts everything around it.|De la poudre de diamant travaillée dans le fil. La pièce survit à tout ce qui l'entoure.
+ContextMenu|ContextMenu_KF_Coat|Apply coating|Appliquer un enduit
+ContextMenu|ContextMenu_KF_Perm|Rework at the anvil|Retravailler à l'enclume
+ContextMenu|ContextMenu_KF_Gem|Set a gem at the anvil|Sertir une gemme à l'enclume
+IG_UI|IGUI_KF_Treat_Charges|%1: %2 hits left|%1 : %2 coups restants
+IG_UI|IGUI_KF_Treat_Slots|Slots used: %1 / %2|Emplacements : %1 / %2
+IG_UI|IGUI_KF_Treat_NoSlot|No slot left on this weapon|Plus d'emplacement libre sur cette arme
+IG_UI|IGUI_KF_Treat_Already|Already applied|Déjà appliqué
+IG_UI|IGUI_KF_Treat_NoCoat|You have no jar of this coating|Aucun pot de cet enduit
+IG_UI|IGUI_KF_Treat_Missing|Missing materials|Matériaux manquants
+IG_UI|IGUI_KF_Treat_Skill|Blacksmith %1 required|Forgeron %1 requis
+IG_UI|IGUI_KF_Treat_NotWeapon|Melee weapons only|Armes de mêlée uniquement
+IG_UI|IGUI_KF_Treat_Done|%1 applied|%1 appliqué
+IG_UI|IGUI_KF_Treat_Worn|The coating on %1 has run out|L'enduit de %1 est épuisé
+IG_UI|IGUI_KF_Treat_NeedAnvil|Requires a Knox Forge anvil|Nécessite une enclume Knox Forge
+IG_UI|IGUI_KF_Handbook_S11_Title|Treating a weapon|Traiter une arme
+IG_UI|IGUI_KF_Handbook_S11|Right-click any melee weapon. Coatings are jars you craft and spend: they last a set number of hits and stack with each other. Reworks are done at the anvil, cost one slot each, and never come off. A weapon has one to four slots depending on how solid it is. ⚠️ The incendiary coating sets zombies alight and fire spreads: never swing it inside your own walls.|Clic droit sur n'importe quelle arme de mêlée. Les enduits sont des pots qu'on fabrique et qu'on dépense : ils durent un nombre de coups donné et se cumulent entre eux. Les forgeages se font à l'enclume, coûtent un emplacement chacun et ne partent jamais. Une arme a de un à quatre emplacements selon sa solidité. ⚠️ L'enduit incendiaire embrase les zombies et le feu se propage : ne jamais s'en servir entre ses propres murs.
+Sandbox|Sandbox_KnoxForge_TreatmentsEnabled|Weapon treatments|Traitements d'armes
+Sandbox|Sandbox_KnoxForge_TreatmentsEnabled_tooltip|Coatings and anvil reworks that add effects to melee weapons. Turn off to leave weapons untouched.|Enduits et forgeages qui ajoutent des effets aux armes de mêlée. Désactivez pour laisser les armes intactes.
+Sandbox|Sandbox_KnoxForge_FireOnHitPercent|Incendiary coating: ignition chance|Enduit incendiaire : chance d'embrasement
+Sandbox|Sandbox_KnoxForge_FireOnHitPercent_tooltip|Chance per hit that a struck zombie catches fire. Fire spreads to floors, walls and to you: raising this is a real risk, not just more damage.|Chance par coup qu'un zombie touché s'embrase. Le feu se propage aux sols, aux murs et à vous : augmenter cette valeur est un vrai risque, pas seulement plus de dégâts.

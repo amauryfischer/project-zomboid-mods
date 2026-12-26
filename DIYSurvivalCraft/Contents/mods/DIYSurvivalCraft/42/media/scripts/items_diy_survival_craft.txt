@@ -1,0 +1,934 @@
+module Base
+{
+    /* ============================================================
+       FLUID OVERRIDE — Perfume becomes drinkable
+       ------------------------------------------------------------
+       Vanilla: alcohol=0.8 + Poison{Medium} but no ThirstChange,
+       so the "Drink" option never appears on the bottle.
+       We add a small ThirstChange so the option shows up. The
+       vanilla poison + alcohol effects fire automatically.
+       ============================================================ */
+    fluid Perfume
+    {
+        ColorReference = LightPink,
+        Categories
+        {
+            Poisons,
+            Industrial,
+        }
+        Properties
+        {
+            alcohol = 0.8,
+            ThirstChange = -10.0,
+        }
+        Poison
+        {
+            maxEffect = Medium,
+            minAmount = 0.2,
+            diluteRatio = 0.1,
+        }
+        BlendWhiteList
+        {
+            whitelist = true,
+            categories
+            {
+            }
+        }
+    }
+
+    /* Seul ajout au vanilla : Tags, car String n'en porte aucun et les recettes de liage exigent base:simpleweaponbinding. */
+    item String
+    {
+        DisplayCategory = Material,
+        Weight = 0.2,
+        ItemType = base:normal,
+        Icon = String,
+        WorldStaticModel = String,
+        Tooltip = Tooltip_item_String,
+        Tags = base:binding;base:simpleweaponbinding;base:string,
+    }
+
+    /* Seul ajout au vanilla : base:binding;base:simpleweaponbinding, car base:rope seul ne satisfait pas les recettes de liage. */
+    item Rope
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.8,
+        Icon = Rope2,
+        SurvivalGear = true,
+        WorldStaticModel = Rope_Looped,
+        Tags = base:rope;base:binding;base:simpleweaponbinding,
+    }
+
+    /* Seul ajout au vanilla : Tags base:write;base:redpen, qui ouvrent l'option d'écriture d'ISInventoryPaneContextMenu ; le graffiti mural vient du Lua du mod. */
+    item Lipstick
+    {
+        DisplayCategory = Appearance,
+        Weight = 0.2,
+        ItemType = base:drainable,
+        UseWhileEquipped = false,
+        UseDelta = 0.2,
+        Icon = Lipstick,
+        IconColorMask = Lipstick_Mask,
+        MetalValue = 1.0,
+        MakeUpType = Lips,
+        WorldStaticModel = Lipstick,
+        OnCreate = ItemCodeOnCreate.onCreateLipstick,
+        Tags = base:write;base:redpen,
+    }
+
+    /* ============================================================
+       NEW ITEM — Hairspray Flamer
+       ------------------------------------------------------------
+       Improvised flamethrower built from an aerosol hairspray + a
+       lighter taped to the nozzle. Modelled on Molotov but:
+         - UseSelf=false        → not consumed per shot
+         - ConditionMax=5       → 5 spray bursts before broken
+         - MaxRange=3           → very short range (close-quarters)
+       The lighter is consumed at craft time (taped to the nozzle) so
+       no off-hand lighter is required to fire — the device is self-igniting.
+       User-supplied texture goes in media/textures/Item_HairsprayFlamer.png
+       ============================================================ */
+    item Hairspray_Flamer
+    {
+        DisplayCategory = WeaponCrafted,
+        ItemType = base:weapon,
+        Weight = 0.8,
+        Icon = HairsprayFlamer,
+        WorldStaticModel = HairSpray,
+        WeaponSprite = HairSpray,
+        Categories = base:smallblunt,
+        SubCategory = Swinging,
+        Tags = base:hasmetal;base:aerosol,
+
+        MinAngle = 0.65,
+        WeaponLength = 0.3,
+
+        FireStartingEnergy = 30,
+        FireStartingChance = 60,
+
+        MaxRange = 1.4,
+        MinRange = 0.6,
+        MaxDamage = 0.4,
+        MinDamage = 0.2,
+        MaxHitcount = 1,
+        DoorDamage = 0,
+        SplatNumber = 1,
+        KnockBackOnNoDeath = false,
+        PushBackMod = 0.4,
+        BaseSpeed = 1.0,
+
+        MinimumSwingtime = 1.8,
+        Swingtime = 1.8,
+        SwingAmountBeforeImpact = 0.05,
+        SwingAnim = Bat,
+        IdleAnim = Idle_Weapon2,
+        RunAnim = Run_Weapon2,
+
+        EquipSound = MolotovCocktailEquip,
+        SwingSound = HammerSwing,
+        HitSound = HammerHit,
+        HitFloorSound = HammerHit,
+        DoorHitSound = HammerHit,
+        BreakSound = HammerBreak,
+        ImpactSound = null,
+
+        UseSelf = false,
+        ConditionMax = 5,
+        ConditionLowerChanceOneIn = 1,
+        ConsolidateOption = ContextMenu_Merge,
+    }
+
+    /* ============================================================
+       NEW ITEM — Newspaper Torch
+       ------------------------------------------------------------
+       Newspapers rolled tight + tape + lighter (consumed at craft)
+       = improvised burning torch. Light source AND close-quarters
+       fire weapon. ConditionMax=8 (8 swings before burned out).
+       ============================================================ */
+    item NewspaperTorch
+    {
+        DisplayCategory = WeaponCrafted,
+        ItemType = base:weapon,
+        Weight = 0.5,
+        Icon = NewspaperTorch,
+        WorldStaticModel = Newspaper_Ground,
+        WeaponSprite = Newspaper_Ground,
+        Categories = base:improvised,
+        SubCategory = Swinging,
+        Tags = base:hasmetal,
+
+        IsAimedHandWeapon = true,
+        MinAngle = 0.65,
+        AimingMod = 0.7,
+        WeaponLength = 0.4,
+
+        LightDistance = 10,
+        LightStrength = 1.2,
+        ActivatedItem = true,
+
+        EquipSound = MolotovCocktailEquip,
+
+        FireStartingEnergy = 20,
+        FireStartingChance = 40,
+        FireRange = 1,
+
+        MaxRange = 1.2,
+        MinRange = 0.6,
+        MaxDamage = 0.4,
+        MinDamage = 0.2,
+        MaxHitcount = 1,
+        DoorDamage = 1,
+        SplatNumber = 1,
+        KnockBackOnNoDeath = true,
+
+        MinimumSwingtime = 1.5,
+        Swingtime = 1.5,
+        SwingAmountBeforeImpact = 0.05,
+        SwingAnim = Bat,
+        IdleAnim = Idle_Weapon2,
+        RunAnim = Run_Weapon2,
+
+        SwingSound = BaseballBatSwing,
+        HitSound = BaseballBatHit,
+        HitFloorSound = BaseballBatHit,
+        DoorHitSound = BaseballBatHit,
+        BreakSound = BaseballBatBreak,
+        ImpactSound = null,
+
+        UseSelf = false,
+        ConditionMax = 8,
+        ConditionLowerChanceOneIn = 1,
+    }
+
+    /* ============================================================
+       NEW ITEM — Padded Shirt (Magazine Armor)
+       ------------------------------------------------------------
+       Real-world prison armor: magazines/comics/books/newspapers
+       stuffed under a shirt + duct tape. Provides solid defense
+       against scratches and bites at the cost of weight + heat.
+       Reuses vanilla HoodieDOWN_WhiteTINT visual on the character.
+       ============================================================ */
+    item PaddedShirt
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        Icon = PaddedShirt,
+        Weight = 2.5,
+        BodyLocation = base:sweater,
+        BloodLocation = Jumper,
+        ClothingItem = PaddedShirt,
+        FabricType = Cotton,
+
+        BiteDefense = 25,
+        ScratchDefense = 60,
+
+        Insulation = 0.7,
+        WindResistance = 0.4,
+        WaterResistance = 0.1,
+        RunSpeedModifier = 0.96,
+        CombatSpeedModifier = 0.95,
+
+        WorldStaticModel = TShirt_Ground,
+        Tags = base:improvised,
+    }
+
+    /* ============================================================
+       NEW ITEM — Sock Bludgeon (Sock-of-Soap)
+       ------------------------------------------------------------
+       Classic prison weapon: heavy bar of soap (or canned food)
+       in a sock + tape grip. Low damage, decent knockdown chance.
+       Cheap to craft, breaks fast (ConditionMax=4).
+       ============================================================ */
+    item SockBludgeon
+    {
+        DisplayCategory = WeaponCrafted,
+        ItemType = base:weapon,
+        Weight = 0.7,
+        Icon = SockBludgeon,
+        WorldStaticModel = Sock_Ankle_Ground,
+        WeaponSprite = Sock_Ankle_Ground,
+        Categories = base:improvised,
+        SubCategory = Swinging,
+        Tags = base:improvised,
+
+        IsAimedHandWeapon = true,
+        MinAngle = 0.65,
+        AimingMod = 0.8,
+        WeaponLength = 0.3,
+
+        MaxRange = 1.0,
+        MinRange = 0.61,
+        MaxDamage = 0.6,
+        MinDamage = 0.3,
+        MaxHitcount = 2,
+
+        KnockdownMod = 1,
+        PushBackMod = 0.8,
+        EnduranceMod = 0.5,
+        DoorDamage = 1,
+        TreeDamage = 0,
+        SplatNumber = 1,
+        SplatBloodOnNoDeath = true,
+        KnockBackOnNoDeath = true,
+
+        MinimumSwingtime = 1.8,
+        Swingtime = 1.8,
+        SwingAmountBeforeImpact = 0.05,
+        SwingAnim = Bat,
+        IdleAnim = Idle_Weapon2,
+        RunAnim = Run_Weapon2,
+
+        SwingSound = BaseballBatSwing,
+        HitSound = BaseballBatHit,
+        HitFloorSound = BaseballBatHit,
+        DoorHitSound = BaseballBatHit,
+        BreakSound = BaseballBatBreak,
+        ImpactSound = null,
+
+        UseSelf = false,
+        ConditionMax = 4,
+        ConditionLowerChanceOneIn = 1,
+    }
+
+    /* ============================================================
+       NEW ITEM — Lightbulb Firebomb
+       ------------------------------------------------------------
+       Lightbulb filled with petrol + rag wick. Cheap Molotov
+       alternative — glass is more fragile so higher ignition
+       chance. Single-use (UseSelf=true), thrown like Molotov.
+       ============================================================ */
+    item LightbulbFirebomb
+    {
+        DisplayCategory = Explosives,
+        ItemType = base:weapon,
+        Weight = 0.5,
+        Icon = LightbulbFirebomb,
+        WorldStaticModel = LightBulb,
+        WeaponSprite = LightBulb,
+        Categories = base:improvised,
+        SubCategory = Throwing,
+        Tags = base:hasmetal,
+
+        EquipSound = MolotovCocktailEquip,
+        ExplosionSound = MolotovCocktailExplode,
+        SwingSound = MolotovCocktailThrow,
+
+        FireStartingEnergy = 25,
+        FireStartingChance = 80,
+        FireRange = 3,
+
+        MaxRange = 8.0,
+        MinRange = 0.6,
+        MaxDamage = 0.0,
+        MinDamage = 0.0,
+        MaxHitcount = 0,
+
+        MinimumSwingtime = 1.5,
+        Swingtime = 1.5,
+        SwingAmountBeforeImpact = 0.1,
+        SwingAnim = Throw,
+
+        OtherHandRequire = base:lighter,
+        OtherHandUse = true,
+        UseSelf = true,
+        ConditionMax = 1,
+    }
+    /* ============================================================
+       NEW ITEM — Spiked Pipe (Tuyau cloute)
+       ------------------------------------------------------------
+       Tube metallique avec clous scotches autour. Arme contondante
+       2 mains avec degats decents et knockdown eleve.
+       ============================================================ */
+    item DIY_CanAlarm
+    {
+        DisplayCategory = Household,
+        ItemType = base:normal,
+        Weight = 0.7,
+        Icon = TinCanEmpty,
+        WorldStaticModel = TinCanEmpty,
+        Tooltip = Tooltip_DIY_CanAlarm,
+    }
+
+    item SpikedPipe
+    {
+        DisplayCategory = WeaponCrafted,
+        ItemType = base:weapon,
+        Weight = 2.5,
+        Icon = SpikedPipe,
+        WorldStaticModel = SpikePipe,
+        WeaponSprite = SpikePipe,
+        Categories = base:improvised,
+        SubCategory = Swinging,
+        Tags = base:hasmetal,
+
+        MaxRange = 1.5,
+        MinRange = 0.6,
+        MaxDamage = 1.4,
+        MinDamage = 0.7,
+        MaxHitcount = 2,
+
+        KnockdownMod = 2,
+        PushBackMod = 1,
+        EnduranceMod = 0.7,
+        DoorDamage = 4,
+        TreeDamage = 1,
+
+        MinimumSwingtime = 2.4,
+        Swingtime = 2.4,
+        SwingAmountBeforeImpact = 0.05,
+        SwingAnim = Bat,
+
+        IsAimedHandWeapon = true,
+        TwoHandWeapon = true,
+        UseSelf = false,
+        ConditionMax = 10,
+        ConditionLowerChanceOneIn = 5,
+    }
+    /* ============================================================
+       CIGARETTES — SEPT PALIERS DE RARETE
+       ------------------------------------------------------------
+       Une cigarette et un paquet par palier. Aucun effet negatif : la
+       seule contrepartie est la dependance, geree avec les effets Lua
+       (douleur, fatigue, panique, endurance) par diySmokeTier<N> dans
+       lua/client/DIYSurvivalCraft_Addiction.lua. Stress et malheur
+       restent des champs d'item. Loot : lua/server/CigaretteVariantsLoot.lua.
+       ============================================================ */
+
+    /* === 1. LIGHT — commune === */
+    item CigaretteLight
+    {
+        DisplayCategory = Junk,
+        ItemType = base:food,
+        Weight = 0.01,
+        Icon = CigaretteLight,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Cigarettes,
+        HungerChange = 0.0,
+        OnEat = RecipeCodeOnEat.diySmokeTier1,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        StressChange = -5,
+        StaticModel = Cigarette_Lit,
+        WorldStaticModel = Cigarette2,
+        CustomEatSound = ,
+        Tags = base:useall;base:smokable,
+        Eattime = 460,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigaretteLight,
+    }
+
+    item CigaretteLightPack
+    {
+        DisplayCategory = Junk,
+        Weight = 0.2,
+        UseDelta = 0.05,
+        ItemType = base:drainable,
+        UseWhileEquipped = false,
+        KeepOnDeplete = false,
+        Icon = CigaretteLightPack,
+        WorldStaticModel = CigarettePack_Closed,
+        Tags = base:packed;base:lessfull;base:consumable;base:smokable,
+        EatType = Cigarettes,
+        OnEat = RecipeCodeOnEat.diySmokeTier1,
+        StressChange = -5,
+        CustomEatSound = ,
+        Eattime = 460,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        CustomContextMenu = Smoke,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigaretteLightPack,
+    }
+
+    /* === 2. MENTHOL — peu commune === */
+    item CigaretteMenthol
+    {
+        DisplayCategory = Junk,
+        ItemType = base:food,
+        Weight = 0.01,
+        Icon = CigaretteMenthol,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Cigarettes,
+        HungerChange = 0.0,
+        OnEat = RecipeCodeOnEat.diySmokeTier2,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        StressChange = -6,
+        UnhappyChange = -5,
+        StaticModel = Cigarette_Lit,
+        WorldStaticModel = Cigarette2,
+        CustomEatSound = ,
+        Tags = base:useall;base:smokable,
+        Eattime = 460,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigaretteMenthol,
+    }
+
+    item CigaretteMentholPack
+    {
+        DisplayCategory = Junk,
+        Weight = 0.2,
+        UseDelta = 0.05,
+        ItemType = base:drainable,
+        UseWhileEquipped = false,
+        KeepOnDeplete = false,
+        Icon = CigaretteMentholPack,
+        WorldStaticModel = CigarettePack_Closed,
+        Tags = base:packed;base:lessfull;base:consumable;base:smokable,
+        EatType = Cigarettes,
+        OnEat = RecipeCodeOnEat.diySmokeTier2,
+        StressChange = -6,
+        UnhappyChange = -5,
+        CustomEatSound = ,
+        Eattime = 460,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        CustomContextMenu = Smoke,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigaretteMentholPack,
+    }
+
+    /* === 3. GOLD — rare === */
+    item CigaretteGold
+    {
+        DisplayCategory = Junk,
+        ItemType = base:food,
+        Weight = 0.01,
+        Icon = CigaretteGold,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Cigarettes,
+        HungerChange = 0.0,
+        OnEat = RecipeCodeOnEat.diySmokeTier3,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        StressChange = -8,
+        UnhappyChange = -10,
+        StaticModel = Cigarette_Lit,
+        WorldStaticModel = Cigarette2,
+        CustomEatSound = ,
+        Tags = base:useall;base:smokable,
+        Eattime = 460,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigaretteGold,
+    }
+
+    item CigaretteGoldPack
+    {
+        DisplayCategory = Junk,
+        Weight = 0.2,
+        UseDelta = 0.05,
+        ItemType = base:drainable,
+        UseWhileEquipped = false,
+        KeepOnDeplete = false,
+        Icon = CigaretteGoldPack,
+        WorldStaticModel = CigarettePack_Closed,
+        Tags = base:packed;base:lessfull;base:consumable;base:smokable,
+        EatType = Cigarettes,
+        OnEat = RecipeCodeOnEat.diySmokeTier3,
+        StressChange = -8,
+        UnhappyChange = -10,
+        CustomEatSound = ,
+        Eattime = 460,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        CustomContextMenu = Smoke,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigaretteGoldPack,
+    }
+
+    /* === 4. BLACK (Reserve noire) — epique === */
+    item CigaretteBlack
+    {
+        DisplayCategory = Junk,
+        ItemType = base:food,
+        Weight = 0.01,
+        Icon = CigaretteBlack,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Cigarettes,
+        HungerChange = 0.0,
+        OnEat = RecipeCodeOnEat.diySmokeTier4,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        StressChange = -12,
+        UnhappyChange = -15,
+        StaticModel = Cigarette_Lit,
+        WorldStaticModel = Cigarette2,
+        CustomEatSound = ,
+        Tags = base:useall;base:smokable,
+        Eattime = 460,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigaretteBlack,
+    }
+
+    item CigaretteBlackPack
+    {
+        DisplayCategory = Junk,
+        Weight = 0.2,
+        UseDelta = 0.05,
+        ItemType = base:drainable,
+        UseWhileEquipped = false,
+        KeepOnDeplete = false,
+        Icon = CigaretteBlackPack,
+        WorldStaticModel = CigarettePack_Closed,
+        Tags = base:packed;base:lessfull;base:consumable;base:smokable,
+        EatType = Cigarettes,
+        OnEat = RecipeCodeOnEat.diySmokeTier4,
+        StressChange = -12,
+        UnhappyChange = -15,
+        CustomEatSound = ,
+        Eattime = 460,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        CustomContextMenu = Smoke,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigaretteBlackPack,
+    }
+
+    /* === 5. HAVANA (Havane) — legendaire === */
+    item CigaretteHavana
+    {
+        DisplayCategory = Junk,
+        ItemType = base:food,
+        Weight = 0.01,
+        Icon = CigaretteHavana,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Cigarettes,
+        HungerChange = 0.0,
+        OnEat = RecipeCodeOnEat.diySmokeTier5,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        StressChange = -12,
+        UnhappyChange = -15,
+        StaticModel = Cigarette_Lit,
+        WorldStaticModel = Cigarette2,
+        CustomEatSound = ,
+        Tags = base:useall;base:smokable,
+        Eattime = 460,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigaretteHavana,
+    }
+
+    item CigaretteHavanaPack
+    {
+        DisplayCategory = Junk,
+        Weight = 0.2,
+        UseDelta = 0.05,
+        ItemType = base:drainable,
+        UseWhileEquipped = false,
+        KeepOnDeplete = false,
+        Icon = CigaretteHavanaPack,
+        WorldStaticModel = CigarettePack_Closed,
+        Tags = base:packed;base:lessfull;base:consumable;base:smokable,
+        EatType = Cigarettes,
+        OnEat = RecipeCodeOnEat.diySmokeTier5,
+        StressChange = -12,
+        UnhappyChange = -15,
+        CustomEatSound = ,
+        Eattime = 460,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        CustomContextMenu = Smoke,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigaretteHavanaPack,
+    }
+
+    /* === 6. PRESIDENTIAL (Presidentielle) — mythique === */
+    item CigarettePresidential
+    {
+        DisplayCategory = Junk,
+        ItemType = base:food,
+        Weight = 0.01,
+        Icon = CigarettePresidential,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Cigarettes,
+        HungerChange = 0.0,
+        OnEat = RecipeCodeOnEat.diySmokeTier6,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        StressChange = -12,
+        UnhappyChange = -15,
+        StaticModel = Cigarette_Lit,
+        WorldStaticModel = Cigarette2,
+        CustomEatSound = ,
+        Tags = base:useall;base:smokable,
+        Eattime = 460,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigarettePresidential,
+    }
+
+    item CigarettePresidentialPack
+    {
+        DisplayCategory = Junk,
+        Weight = 0.2,
+        UseDelta = 0.05,
+        ItemType = base:drainable,
+        UseWhileEquipped = false,
+        KeepOnDeplete = false,
+        Icon = CigarettePresidentialPack,
+        WorldStaticModel = CigarettePack_Closed,
+        Tags = base:packed;base:lessfull;base:consumable;base:smokable,
+        EatType = Cigarettes,
+        OnEat = RecipeCodeOnEat.diySmokeTier6,
+        StressChange = -12,
+        UnhappyChange = -15,
+        CustomEatSound = ,
+        Eattime = 460,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        CustomContextMenu = Smoke,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigarettePresidentialPack,
+    }
+
+    /* === 7. LAST (Derniere cigarette du monde) — unique, paquet de 5 === */
+    item CigaretteLast
+    {
+        DisplayCategory = Junk,
+        ItemType = base:food,
+        Weight = 0.01,
+        Icon = CigaretteLast,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Cigarettes,
+        HungerChange = 0.0,
+        OnEat = RecipeCodeOnEat.diySmokeTier7,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        StressChange = -12,
+        UnhappyChange = -15,
+        StaticModel = Cigarette_Lit,
+        WorldStaticModel = Cigarette2,
+        CustomEatSound = ,
+        Tags = base:useall;base:smokable,
+        Eattime = 460,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigaretteLast,
+    }
+
+    item CigaretteLastPack
+    {
+        DisplayCategory = Junk,
+        Weight = 0.2,
+        UseDelta = 0.2,
+        ItemType = base:drainable,
+        UseWhileEquipped = false,
+        KeepOnDeplete = false,
+        Icon = CigaretteLastPack,
+        WorldStaticModel = CigarettePack_Closed,
+        Tags = base:packed;base:lessfull;base:consumable;base:smokable,
+        EatType = Cigarettes,
+        OnEat = RecipeCodeOnEat.diySmokeTier7,
+        StressChange = -12,
+        UnhappyChange = -15,
+        CustomEatSound = ,
+        Eattime = 460,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        CustomContextMenu = Smoke,
+        FoodSicknessChange = 0,
+        InverseCoughProbability = 1000,
+        InverseCoughProbabilitySmoker = 1000,
+        Tooltip = Tooltip_item_CigaretteLastPack,
+    }
+
+    /* ============================================================
+       v3.2 — CHIMIE DE FORTUNE
+       ------------------------------------------------------------
+       Une craftRecipe ne sait produire que des items, jamais un fluide :
+       les quatre bocaux ci-dessous portent donc un FluidContainer
+       pre-rempli, c'est le seul moyen de faire sortir de l'acide, du
+       solvant, de l'alcool ou de la teinture d'un procede.
+       Aucun tag base:jar / base:glass ici : ces bocaux ne doivent pas
+       etre avales par les recettes vanilla de conserves ou de verrerie.
+       ============================================================ */
+
+    item DIY_ChemGlassware
+    {
+        DisplayCategory = Tool,
+        ItemType = base:normal,
+        Weight = 1.2,
+        Icon = GlassJar,
+        WorldStaticModel = JarGlass_Ground,
+        Tags = base:diychemglassware,
+    }
+
+    item DIY_Condenser
+    {
+        DisplayCategory = Tool,
+        ItemType = base:normal,
+        Weight = 1.5,
+        Icon = MetalTube,
+        WorldStaticModel = LeadPipe,
+        MetalValue = 10.0,
+        Tags = base:hasmetal;base:diycondenser,
+    }
+
+    item DIY_AbrasivePaste
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = Toothpaste,
+        WorldStaticModel = Toothpaste,
+        Tags = base:diyabrasive,
+    }
+
+    item DIY_CrudeGlycerin
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.4,
+        Icon = OilVegetable,
+        WorldStaticModel = JarGlass_Ground,
+        Tags = base:diyglycerin,
+    }
+
+    item DIY_CarbonPowder
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = GunpowderJar,
+        WorldStaticModel = GunpowderJar,
+        Tags = base:diycarbon,
+    }
+
+    item DIY_ZincStrip
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.2,
+        Icon = MetalSheetSmall,
+        WorldStaticModel = MetalSheetSmall,
+        MetalValue = 5.0,
+        Tags = base:hasmetal;base:diyzinc,
+    }
+
+    item DIY_SolderFlux
+    {
+        DisplayCategory = Material,
+        ItemType = base:drainable,
+        Weight = 0.3,
+        UseDelta = 0.25,
+        UseWhileEquipped = false,
+        Icon = HairGel,
+        WorldStaticModel = Glue,
+        Tags = base:diyflux,
+    }
+
+    item DIY_AcidJar
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = SpecimanJar_Full5,
+        WorldStaticModel = JarGlass_Ground,
+        FillFromDispenserSound = GetWaterFromDispenserGlass,
+        FillFromLakeSound = GetWaterFromLakeBottle,
+        FillFromTapSound = GetWaterFromTapGlass,
+        Tags = base:diychemjar,
+        component FluidContainer
+        {
+            ContainerName = Jar,
+            Capacity = 1.0,
+            TransferRate = 1.0,
+            Fluids
+            {
+                fluid = Acid:1.0,
+            }
+        }
+    }
+
+    item DIY_SolventJar
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = SpecimanJar_Full2,
+        WorldStaticModel = JarGlass_Ground,
+        FillFromDispenserSound = GetWaterFromDispenserGlass,
+        FillFromLakeSound = GetWaterFromLakeBottle,
+        FillFromTapSound = GetWaterFromTapGlass,
+        Tags = base:diychemjar,
+        component FluidContainer
+        {
+            ContainerName = Jar,
+            Capacity = 1.0,
+            TransferRate = 1.0,
+            Fluids
+            {
+                fluid = CleaningLiquid:1.0,
+            }
+        }
+    }
+
+    item DIY_AlcoholJar
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = SpecimanJar_Full3,
+        WorldStaticModel = JarGlass_Ground,
+        FillFromDispenserSound = GetWaterFromDispenserGlass,
+        FillFromLakeSound = GetWaterFromLakeBottle,
+        FillFromTapSound = GetWaterFromTapGlass,
+        Tags = base:diychemjar,
+        component FluidContainer
+        {
+            ContainerName = Jar,
+            Capacity = 1.0,
+            TransferRate = 1.0,
+            Fluids
+            {
+                fluid = RubbingAlcohol:1.0,
+            }
+        }
+    }
+
+    item DIY_DyeJar
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = SpecimanJar_Full7,
+        WorldStaticModel = JarGlass_Ground,
+        FillFromDispenserSound = GetWaterFromDispenserGlass,
+        FillFromLakeSound = GetWaterFromLakeBottle,
+        FillFromTapSound = GetWaterFromTapGlass,
+        Tags = base:diychemjar,
+        component FluidContainer
+        {
+            ContainerName = Jar,
+            Capacity = 1.0,
+            TransferRate = 1.0,
+            PickRandomFluid = true,
+            Fluids
+            {
+                fluid = Dye:1.0:0.69:0.08:0.11,
+                fluid = Dye:1.0:0.04:0.26:0.69,
+                fluid = Dye:1.0:0.20:0.40:0.09,
+                fluid = Dye:1.0:0.11:0.09:0.04,
+                fluid = Dye:1.0:1.00:0.71:0.07,
+            }
+        }
+    }
+}

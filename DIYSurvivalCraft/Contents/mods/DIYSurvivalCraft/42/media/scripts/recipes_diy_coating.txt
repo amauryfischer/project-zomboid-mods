@@ -1,0 +1,125 @@
+module Base
+{
+    /* ============================================================
+       ENDUITS D'ARME — le pont avec Knox Forge
+       ------------------------------------------------------------
+       Knox Forge fabrique ces cinq pots au charbon et au soufre, a
+       l'enclume. Ici on les obtient a la paillasse, avec ce que la
+       chimie de fortune sait produire : un chimiste n'a pas besoin
+       de savoir forger, et un forgeron n'a pas besoin de paillasse.
+       Les deux chaines menent au meme pot.
+
+       ⚠️ Ces recettes produisent des items Base.KF_Coat_* : sans le
+       mod Knox Forge actif, elles restent sans effet. C'est le seul
+       endroit de DIY qui depend de l'autre mod, et il est volontaire.
+       ============================================================ */
+
+    craftRecipe DIY_Coat_Fire
+    {
+        timedAction = Making,
+        time = 250,
+        Tags = DIYChemBench,
+        category = DIYCoating,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:20,
+        Tooltip = Tooltip_DIY_Coat_Fire,
+        inputs
+        {
+            item 1 [Base.DIY_AlcoholJar],
+            item 2 [Base.DIY_InsectFat],
+            item 1 [Base.DIY_PlantWax],
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+        }
+        outputs
+        {
+            item 1 Base.KF_Coat_Fire,
+        }
+    }
+
+    craftRecipe DIY_Coat_Poison
+    {
+        timedAction = Making,
+        time = 250,
+        Tags = DIYChemBench,
+        category = DIYCoating,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:20,
+        Tooltip = Tooltip_DIY_Coat_Poison,
+        inputs
+        {
+            item 3 [Base.DIY_ChitinFlake],
+            item 1 [Base.DIY_TanninExtract],
+            item 1 [Base.DIY_PlantWax],
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+        }
+        outputs
+        {
+            item 1 Base.KF_Coat_Poison,
+        }
+    }
+
+    craftRecipe DIY_Coat_Shock
+    {
+        timedAction = Making,
+        time = 250,
+        Tags = DIYChemBench,
+        category = DIYCoating,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:40,
+        Tooltip = Tooltip_DIY_Coat_Shock,
+        inputs
+        {
+            item 2 [Base.DIY_ZincStrip],
+            item 1 [Base.DIY_AcidJar],
+            item 1 [Base.ElectricWire],
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+        }
+        outputs
+        {
+            item 1 Base.KF_Coat_Shock,
+        }
+    }
+
+    craftRecipe DIY_Coat_Frost
+    {
+        timedAction = Making,
+        time = 250,
+        Tags = DIYChemBench,
+        category = DIYCoating,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:40,
+        Tooltip = Tooltip_DIY_Coat_Frost,
+        inputs
+        {
+            item 2 [Base.DIY_Min_Potash],
+            item 1 [Base.DIY_Min_LimeLiquor],
+            item 1 [Base.DIY_PlantWax],
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+        }
+        outputs
+        {
+            item 1 Base.KF_Coat_Frost,
+        }
+    }
+
+    craftRecipe DIY_Coat_Acid
+    {
+        timedAction = Making,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYCoating,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:60,
+        Tooltip = Tooltip_DIY_Coat_Acid,
+        inputs
+        {
+            item 2 [Base.DIY_AcidJar],
+            item 1 [Base.DIY_FormicExtract],
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+        }
+        outputs
+        {
+            item 1 Base.KF_Coat_Acid,
+        }
+    }
+}

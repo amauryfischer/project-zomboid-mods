@@ -1,0 +1,9 @@
+VERSION = 1,
+
+option KnoxCombat.Enabled
+{
+	type = boolean,
+	default = true,
+	page = KnoxCombat,
+	translation = KnoxCombat_Enabled,
+}

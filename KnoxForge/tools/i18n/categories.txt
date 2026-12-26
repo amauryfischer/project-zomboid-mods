@@ -1,0 +1,8 @@
+# Categories d'artisanat propres au mod (tools/kf_category.py).
+IG_UI|IGUI_CraftingCategories_KnoxForgeMetal|Knox Forge - Metals|Knox Forge - Métaux
+IG_UI|IGUI_CraftingCategories_KnoxForgeWeapons|Knox Forge - Weapons|Knox Forge - Armes
+IG_UI|IGUI_CraftingCategories_KnoxForgeArmor|Knox Forge - Armor|Knox Forge - Armures
+IG_UI|IGUI_CraftingCategories_KnoxForgeBuild|Knox Forge - Construction|Knox Forge - Construction
+IG_UI|IGUI_CraftingCategories_KnoxForgeTools|Knox Forge - Tools|Knox Forge - Outils
+IG_UI|IGUI_CraftingCategories_KnoxForgeAmmo|Knox Forge - Ammunition|Knox Forge - Munitions
+IG_UI|IGUI_CraftingCategories_KnoxForgeFood|Knox Forge - Preserving|Knox Forge - Conservation

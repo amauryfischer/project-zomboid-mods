@@ -1,0 +1,8 @@
+# Usure d'un gisement affichee au clic droit : un rocher tient des dizaines de coups.
+ContextMenu|ContextMenu_KF_Mine_Wear|Mine %1 (%2)|Miner %1 (%2)
+IG_UI|IGUI_KF_Wear_Intact|untouched|intact
+IG_UI|IGUI_KF_Wear_Worked|worked|entamé
+IG_UI|IGUI_KF_Wear_Deep|running low|bien entamé
+IG_UI|IGUI_KF_Wear_Spent|spent|épuisé
+IG_UI|IGUI_KF_Wear_Remaining|%1 of %2 swings left.|Il reste %1 coups sur %2.
+IG_UI|IGUI_KF_Reachable|Your pickaxe can bring up: %1.|Ta pioche peut en tirer : %1.

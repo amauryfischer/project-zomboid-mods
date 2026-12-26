@@ -1,0 +1,7 @@
+version=1
+title=amo - DIY Survival Craft
+description=DIY survival recipes that turn underused vanilla items into a complete crafting loop: loot clothing, break it down into fibers, twist them into a full cordage chain (rags -> string -> twine -> rope), and craft improvised weapons, armor and tools.
+description=
+description=Compatible with Build 42.17 and above. Single-player and multiplayer safe.
+tags=Build 42;Items;Misc;Balance;
+visibility=public

@@ -1,0 +1,1078 @@
+module Base
+{
+    craftRecipe KF_Forge_BronzeHuntingKnifeBlade
+    {
+        time = 500,
+        SkillRequired = Blacksmith:0,
+        xpAward = Blacksmith:20,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 4 tags[base:charcoal],
+            item 1 [Base.KF_BronzeBarQuarter],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeHuntingKnifeBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeShortSwordBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:0,
+        xpAward = Blacksmith:30,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_BronzeBarHalf],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeShortSwordBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeSwordBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_BronzeBar],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeSwordBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeMacheteBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_BronzeBar],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeMacheteBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeKatanaBlade
+    {
+        time = 1400,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 12 tags[base:charcoal],
+            item 1 [Base.KF_BronzeBar],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeKatanaBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessHuntingKnifeBlade
+    {
+        time = 500,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 4 tags[base:charcoal],
+            item 1 [Base.KF_StainlessBarQuarter],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessHuntingKnifeBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessShortSwordBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_StainlessBarHalf],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessShortSwordBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessSwordBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_StainlessBar],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessSwordBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessMacheteBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_StainlessBar],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessMacheteBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessKatanaBlade
+    {
+        time = 1400,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 12 tags[base:charcoal],
+            item 1 [Base.KF_StainlessBar],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessKatanaBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumHuntingKnifeBlade
+    {
+        time = 500,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 4 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBarQuarter],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumHuntingKnifeBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumShortSwordBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:4,
+        xpAward = Blacksmith:100,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBarHalf],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumShortSwordBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumSwordBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:6,
+        xpAward = Blacksmith:140,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBar],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumSwordBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumMacheteBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:6,
+        xpAward = Blacksmith:140,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBar],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumMacheteBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumKatanaBlade
+    {
+        time = 1400,
+        SkillRequired = Blacksmith:6,
+        xpAward = Blacksmith:140,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 12 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBar],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumKatanaBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_DamascusHuntingKnifeBlade
+    {
+        time = 500,
+        SkillRequired = Blacksmith:4,
+        xpAward = Blacksmith:100,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 4 tags[base:charcoal],
+            item 1 [Base.KF_DamascusBarQuarter],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_DamascusHuntingKnifeBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_DamascusShortSwordBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:6,
+        xpAward = Blacksmith:140,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_DamascusBarHalf],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_DamascusShortSwordBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_DamascusSwordBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:8,
+        xpAward = Blacksmith:180,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_DamascusBar],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_DamascusSwordBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_DamascusMacheteBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:8,
+        xpAward = Blacksmith:180,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_DamascusBar],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_DamascusMacheteBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_DamascusKatanaBlade
+    {
+        time = 1400,
+        SkillRequired = Blacksmith:8,
+        xpAward = Blacksmith:180,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 12 tags[base:charcoal],
+            item 1 [Base.KF_DamascusBar],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_DamascusKatanaBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelHuntingKnifeBlade
+    {
+        time = 500,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 4 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelBarQuarter],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelHuntingKnifeBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelShortSwordBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:7,
+        xpAward = Blacksmith:160,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelBarHalf],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelShortSwordBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelSwordBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:9,
+        xpAward = Blacksmith:200,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelBar],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelSwordBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelMacheteBlade
+    {
+        time = 900,
+        SkillRequired = Blacksmith:9,
+        xpAward = Blacksmith:200,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 8 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelBar],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelMacheteBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenSteelKatanaBlade
+    {
+        time = 1400,
+        SkillRequired = Blacksmith:9,
+        xpAward = Blacksmith:200,
+        Tags = KnoxForgeAnvil;AdvancedForge,
+        category = KnoxForgeWeapons,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Blade,
+        inputs
+        {
+            item 12 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelBar],
+            item 1 tags[base:smithinghammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelKatanaBlade flags[IsBlunt],
+        }
+    }
+
+    craftRecipe KF_Assemble_BronzeHuntingKnife
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_BronzeHuntingKnifeBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeHuntingKnifeForged,
+        }
+    }
+
+    craftRecipe KF_Assemble_BronzeShortSword
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_BronzeShortSwordBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeShortSword,
+        }
+    }
+
+    craftRecipe KF_Assemble_BronzeSword
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_BronzeSwordBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeSword,
+        }
+    }
+
+    craftRecipe KF_Assemble_BronzeMachete
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_BronzeMacheteBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeMacheteForged,
+        }
+    }
+
+    craftRecipe KF_Assemble_BronzeKatana
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_BronzeKatanaBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeKatana,
+        }
+    }
+
+    craftRecipe KF_Assemble_StainlessHuntingKnife
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_StainlessHuntingKnifeBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessHuntingKnifeForged,
+        }
+    }
+
+    craftRecipe KF_Assemble_StainlessShortSword
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_StainlessShortSwordBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessShortSword,
+        }
+    }
+
+    craftRecipe KF_Assemble_StainlessSword
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_StainlessSwordBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessSword,
+        }
+    }
+
+    craftRecipe KF_Assemble_StainlessMachete
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_StainlessMacheteBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessMacheteForged,
+        }
+    }
+
+    craftRecipe KF_Assemble_StainlessKatana
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_StainlessKatanaBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_StainlessKatana,
+        }
+    }
+
+    craftRecipe KF_Assemble_TitaniumHuntingKnife
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_TitaniumHuntingKnifeBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumHuntingKnifeForged,
+        }
+    }
+
+    craftRecipe KF_Assemble_TitaniumShortSword
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_TitaniumShortSwordBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumShortSword,
+        }
+    }
+
+    craftRecipe KF_Assemble_TitaniumSword
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_TitaniumSwordBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumSword,
+        }
+    }
+
+    craftRecipe KF_Assemble_TitaniumMachete
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_TitaniumMacheteBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumMacheteForged,
+        }
+    }
+
+    craftRecipe KF_Assemble_TitaniumKatana
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_TitaniumKatanaBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumKatana,
+        }
+    }
+
+    craftRecipe KF_Assemble_DamascusHuntingKnife
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_DamascusHuntingKnifeBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_DamascusHuntingKnifeForged,
+        }
+    }
+
+    craftRecipe KF_Assemble_DamascusShortSword
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_DamascusShortSwordBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_DamascusShortSword,
+        }
+    }
+
+    craftRecipe KF_Assemble_DamascusSword
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_DamascusSwordBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_DamascusSword,
+        }
+    }
+
+    craftRecipe KF_Assemble_DamascusMachete
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_DamascusMacheteBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_DamascusMacheteForged,
+        }
+    }
+
+    craftRecipe KF_Assemble_DamascusKatana
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_DamascusKatanaBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_DamascusKatana,
+        }
+    }
+
+    craftRecipe KF_Assemble_TungstenSteelHuntingKnife
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_TungstenSteelHuntingKnifeBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelHuntingKnifeForged,
+        }
+    }
+
+    craftRecipe KF_Assemble_TungstenSteelShortSword
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_TungstenSteelShortSwordBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelShortSword,
+        }
+    }
+
+    craftRecipe KF_Assemble_TungstenSteelSword
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_TungstenSteelSwordBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelSword,
+        }
+    }
+
+    craftRecipe KF_Assemble_TungstenSteelMachete
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_TungstenSteelMacheteBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelMacheteForged,
+        }
+    }
+
+    craftRecipe KF_Assemble_TungstenSteelKatana
+    {
+        time = 100,
+        category = KnoxForgeWeapons,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Maintenance:1,
+        timedAction = CraftWeapon1H,
+        xpAward = Maintenance:40,
+        Tooltip = Tooltip_craft_KF_AssembleBlade,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_TungstenSteelKatanaBlade] flags[Prop2;InheritCondition;InheritSharpness],
+            item 1 [Base.SmallHandle],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenSteelKatana,
+        }
+    }
+
+}

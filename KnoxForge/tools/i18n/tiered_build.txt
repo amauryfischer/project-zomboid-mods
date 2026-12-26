@@ -1,0 +1,15 @@
+# Paliers de blindage d'ouverture et de mur allie, au-dessus du fer et de l'acier vanilla.
+IG_UI|IGUI_KF_StoneBarricade|Stone Slab Barricade|Blindage en dalles de pierre
+IG_UI|IGUI_KF_BronzeBarricade|Bronze Barricade|Blindage en bronze
+IG_UI|IGUI_KF_TitaniumBarricade|Titanium Barricade|Blindage en titane
+IG_UI|IGUI_KF_TungstenSteelBarricade|Tungsten Steel Barricade|Blindage en acier au tungstène
+Tooltip|Tooltip_craft_KF_StoneBarricade|Cut blocks wedged into the opening. Crude and heavy, but it needs nothing the quarry cannot give.|Des blocs taillés calés dans l'ouverture. Grossier et lourd, mais rien qui sorte d'ailleurs que de la carrière.
+Tooltip|Tooltip_craft_KF_BronzeBarricade|A welded bronze plate over the opening. Softer than steel, available long before it.|Une plaque de bronze soudée sur l'ouverture. Plus tendre que l'acier, disponible bien avant lui.
+Tooltip|Tooltip_craft_KF_TitaniumBarricade|A titanium plate over the opening. Lighter than steel and far harder to breach.|Une plaque de titane sur l'ouverture. Plus légère que l'acier et bien plus dure à percer.
+Tooltip|Tooltip_craft_KF_TungstenSteelBarricade|Tungsten steel over the opening. Nothing on foot gets through this.|De l'acier au tungstène sur l'ouverture. Rien qui marche ne passe au travers.
+IG_UI|IGUI_KF_BronzeWall|Bronze Wall|Mur en bronze
+IG_UI|IGUI_KF_TitaniumWall|Titanium Wall|Mur en titane
+IG_UI|IGUI_KF_TungstenSteelWall|Tungsten Steel Wall|Mur en acier au tungstène
+Tooltip|Tooltip_craft_KF_BronzeWall|Welded bronze plate. The first metal wall the foundry can supply on its own.|Plaque de bronze soudée. Le premier mur métallique que la fonderie alimente toute seule.
+Tooltip|Tooltip_craft_KF_TitaniumWall|Welded titanium plate. Holds far longer than a steel wall for the same thickness.|Plaque de titane soudée. Tient bien plus longtemps qu'un mur en acier à épaisseur égale.
+Tooltip|Tooltip_craft_KF_TungstenSteelWall|Welded tungsten steel plate. The last wall the forge can produce.|Plaque d'acier au tungstène soudée. Le dernier mur que la forge sache produire.

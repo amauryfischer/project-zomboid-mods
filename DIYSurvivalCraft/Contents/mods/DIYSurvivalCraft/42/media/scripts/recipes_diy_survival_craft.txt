@@ -1,0 +1,3085 @@
+module Base
+{
+    /* ============================================================
+       PERFUME — alcool 0.8 + categorie Poisons (deja en vanilla)
+       ============================================================ */
+
+    /* Steriliser un bandage / strip propre avec du parfum. */
+    craftRecipe DisinfectRagWithPerfume
+    {
+        timedAction = ApplyAlcohol,
+        time = 40,
+        Tags = InHandCraft;Health,
+        category = DIY,
+        xpAward = Tailoring:3,
+        inputs
+        {
+            item 1 [Base.RippedSheets;Base.Bandage] mode:destroy flags[AllowFavorite;InheritFavorite] mappers[ragType],
+            item 1 [*],
+            -fluid 0.1 [Perfume],
+        }
+        outputs
+        {
+            item 1 mapper:ragType,
+        }
+        itemMapper ragType
+        {
+            Base.AlcoholRippedSheets = Base.RippedSheets,
+            Base.AlcoholBandage = Base.Bandage,
+        }
+    }
+
+    /* Nettoyer un tissu / strip sale a l eau (sans savon). Plus lent. */
+    craftRecipe CleanDirtyClothWithWater
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 80,
+        Tags = InHandCraft;Health,
+        category = DIY,
+        xpAward = Tailoring:3,
+        inputs
+        {
+            item 1 [Base.RippedSheetsDirty] mode:destroy flags[AllowFavorite;InheritFavorite],
+            item 1 [*],
+            -fluid 0.3 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.RippedSheets,
+        }
+    }
+
+    craftRecipe CleanDirtyDenimWithWater
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 80,
+        Tags = InHandCraft;Health,
+        category = DIY,
+        xpAward = Tailoring:3,
+        inputs
+        {
+            item 1 [Base.DenimStripsDirty] mode:destroy flags[AllowFavorite;InheritFavorite],
+            item 1 [*],
+            -fluid 0.3 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.DenimStrips,
+        }
+    }
+
+    craftRecipe CleanDirtyLeatherWithWater
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 80,
+        Tags = InHandCraft;Health,
+        category = DIY,
+        xpAward = Tailoring:3,
+        inputs
+        {
+            item 1 [Base.LeatherStripsDirty] mode:destroy flags[AllowFavorite;InheritFavorite],
+            item 1 [*],
+            -fluid 0.3 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.LeatherStrips,
+        }
+    }
+
+    craftRecipe CleanDirtyBandageWithWater
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 80,
+        Tags = InHandCraft;Health,
+        category = DIY,
+        xpAward = Tailoring:3,
+        inputs
+        {
+            item 1 [Base.BandageDirty] mode:destroy flags[AllowFavorite;InheritFavorite],
+            item 1 [*],
+            -fluid 0.3 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.Bandage,
+        }
+    }
+
+    /* Nettoyer un bandage / strip sale au parfum. Plus lent que le savon. */
+    craftRecipe CleanDirtyRagWithPerfume
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 80,
+        Tags = InHandCraft;Health,
+        category = DIY,
+        xpAward = Tailoring:3,
+        inputs
+        {
+            item 1 [Base.BandageDirty;Base.DenimStripsDirty;Base.LeatherStripsDirty;Base.RippedSheetsDirty] mode:destroy flags[AllowFavorite;InheritFavorite] mappers[dirtyRagType],
+            item 1 [*],
+            -fluid 0.2 [Perfume],
+        }
+        outputs
+        {
+            item 1 mapper:dirtyRagType,
+        }
+        itemMapper dirtyRagType
+        {
+            Base.Bandage = Base.BandageDirty,
+            Base.DenimStrips = Base.DenimStripsDirty,
+            Base.LeatherStrips = Base.LeatherStripsDirty,
+            Base.RippedSheets = Base.RippedSheetsDirty,
+        }
+    }
+
+    /* Imbiber des cotons avec du parfum (parallele vanilla DouseCottonInAlcohol). */
+    craftRecipe DouseCottonInPerfume
+    {
+        timedAction = ApplyAlcohol,
+        time = 20,
+        Tags = InHandCraft;Health,
+        category = DIY,
+        xpAward = Tailoring:2,
+        inputs
+        {
+            item 1 [Base.CottonBalls],
+            item 1 [*],
+            -fluid 0.1 [Perfume],
+        }
+        outputs
+        {
+            item 1 Base.AlcoholedCottonBalls,
+        }
+    }
+
+    /* ============================================================
+       FIL DENTAIRE — substitut de Thread quand on est a court
+       ============================================================ */
+
+    /* DentalFloss -> Thread. Pratique en cas de manque de chiffons. */
+    craftRecipe MakeThreadFromDentalFloss
+    {
+        timedAction = SewingCloth,
+        time = 50,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 1 [Base.DentalFloss] mode:destroy flags[Prop2;AllowDestroyedItem],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Thread,
+        }
+    }
+
+    /* ============================================================
+       EXTRACT COTTON — t-shirt coton + ciseaux -> coton + tissu
+       ------------------------------------------------------------
+       Comble le trou vanilla : aucune source de Balles de coton hors
+       loot medical. Avec ciseaux on coupe le tissu et recupere les
+       fibres internes.
+       ============================================================ */
+    craftRecipe ExtractCottonFromShirt
+    {
+        timedAction = SewingCloth,
+        time = 100,
+        Tags = AnySurfaceCraft;CanBeDoneInDark,
+        category = DIY,
+        xpAward = Tailoring:8,
+        inputs
+        {
+            item 1 tags[base:ripclothingcotton] mode:destroy flags[AllowDestroyedItem;IsNotWorn],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight;IsNotDull],
+        }
+        outputs
+        {
+            item 1 Base.CottonBalls,
+            item 1 Base.RippedSheets,
+        }
+    }
+
+    /* ============================================================
+       UNRAVEL WOOL SWEATER — pull tricot + aiguilles -> laine + tissu
+       ------------------------------------------------------------
+       Defaire les mailles d'un pull pour recuperer la laine. Vanilla
+       n'a pas de FabricType=Wool : on cible les Jumper_* specifiques
+       qui sont les pulls tricot du jeu. Sans Jumper_TankTopTINT : il se
+       tricote avec une seule pelote, le defaire en donnerait deux.
+       ============================================================ */
+    craftRecipe UnravelWoolSweater
+    {
+        timedAction = SewingCloth,
+        time = 250,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Tailoring:8,
+        inputs
+        {
+            item 1 [Base.Jumper_DiamondPatternTINT;Base.Jumper_PoloNeck;Base.Jumper_RoundNeck;Base.Jumper_TankTopDiamondTINT;Base.Jumper_VNeck] mode:destroy flags[IsNotWorn;AllowDestroyedItem],
+            item 1 [Base.KnittingNeedles] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Base.Yarn,
+            item 1 Base.RippedSheets,
+        }
+    }
+
+    /* ============================================================
+       CHAINE CORDAGE DIY — chiffons -> cordelette -> ficelle -> corde
+       ------------------------------------------------------------
+       Reproduit la technique IRL : on twiste plusieurs brins fins
+       pour faire un brin plus epais. Trois etages, chacun = 3-5 du
+       precedent. Total : 45 chiffons pour 1 corde.
+       ============================================================ */
+
+    /* Etage 1 : 5 chiffons -> 1 cordelette */
+    craftRecipe TwistRagsIntoString
+    {
+        timedAction = SewingCloth,
+        time = 150,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 3 [Base.RippedSheets;Base.RippedSheetsDirty;Base.DenimStrips;Base.DenimStripsDirty;Base.LeatherStrips;Base.LeatherStripsDirty] mode:destroy flags[ItemCount],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.String,
+        }
+    }
+
+    /* Etage 1bis : 1 fil dentaire -> 1 cordelette (le fil est deja solide) */
+    craftRecipe MakeStringFromDentalFloss
+    {
+        timedAction = SewingCloth,
+        time = 60,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 1 [Base.DentalFloss] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.String,
+        }
+    }
+
+    /* Etage 1ter : 1 pelote de laine -> 2 cordelettes (beaucoup de fibre) */
+    craftRecipe MakeStringFromYarn
+    {
+        timedAction = SewingCloth,
+        time = 80,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 1 [Base.Yarn] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.String,
+        }
+    }
+
+    /* Etage 2 : 3 cordelettes -> 1 ficelle */
+    craftRecipe TwistStringsIntoTwine
+    {
+        timedAction = SewingCloth,
+        time = 100,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Tailoring:8,
+        inputs
+        {
+            item 3 [Base.String] mode:destroy flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.Twine,
+        }
+    }
+
+    /* Etage 3 : 3 ficelles -> 1 corde */
+    craftRecipe TwistTwineIntoRope
+    {
+        timedAction = SewingCloth,
+        time = 120,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Tailoring:12,
+        inputs
+        {
+            item 3 [Base.Twine] mode:destroy flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.Rope,
+        }
+    }
+
+    /* ============================================================
+       OUTPUTS VANILLA via chaine cordage DIY
+       ------------------------------------------------------------
+       Alternatives aux recettes vanilla qui demandent du Wire (filet)
+       ou un pistolet de reference (holster). Toutes en pure cordage.
+       ============================================================ */
+
+    /* Filet de peche DIY : tisse 8 cordelettes en filet (vs vanilla 10 ficelles + 5 fils de fer) */
+    craftRecipe MakeFishingNetFromString
+    {
+        timedAction = SewingCloth,
+        time = 250,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        SkillRequired = Tailoring:2,
+        xpAward = Tailoring:15,
+        inputs
+        {
+            item 8 [Base.String] mode:destroy flags[ItemCount],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight;IsNotDull],
+        }
+        outputs
+        {
+            item 1 Base.FishingNet,
+        }
+    }
+
+    craftRecipe MakeCanAlarm
+    {
+        timedAction = Making,
+        time = 120,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:5,
+        inputs
+        {
+            item 3 [Base.TinCanEmpty] mode:destroy flags[ItemCount],
+            item 2 [Base.String] mode:destroy flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.DIY_CanAlarm,
+        }
+    }
+
+    /* Holster improvise : ceinture + cuir/jean + 2 binding. Pas besoin de scotch ni de pistolet. */
+    craftRecipe MakeImprovisedHolster
+    {
+        timedAction = Making,
+        time = 150,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        SkillRequired = Tailoring:1,
+        xpAward = Tailoring:10,
+        inputs
+        {
+            item 2 [Base.LeatherStrips;Base.DenimStrips] mode:destroy flags[ItemCount],
+            item 2 tags[base:simpleweaponbinding;base:tape] flags[ItemCount],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight;IsNotDull],
+        }
+        outputs
+        {
+            item 1 Base.Holster_DuctTape,
+        }
+    }
+
+    /* ============================================================
+       DEMANTELEMENT — items inutiles -> matiere premiere
+       ============================================================ */
+
+    /* Casser un miroir : tessons + cadre metal + risque de coupure (a discuter). */
+    craftRecipe BreakMirror
+    {
+        timedAction = SmashBottle,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:2,
+        inputs
+        {
+            item 1 [Base.Mirror] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.BrokenGlass,
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* Casser une assiette / un bol -> tessons (proxy ceramique via BrokenGlass). */
+    craftRecipe BreakCeramicTableware
+    {
+        timedAction = SmashBottle,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:2,
+        inputs
+        {
+            item 1 [Base.Bowl;Base.Plate] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.BrokenGlass,
+        }
+    }
+
+    /* Demonter un rasoir -> petite quantite de metal. */
+    craftRecipe DismantleRazor
+    {
+        timedAction = CraftWeapon1H,
+        time = 80,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:3,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Razor] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* Demonter une agrafeuse -> metal (le mecanisme + corps). */
+    craftRecipe DismantleStapler
+    {
+        timedAction = CraftWeapon1H,
+        time = 100,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:5,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Stapler] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ScrapMetal,
+        }
+    }
+
+    /* Demonter une spatule -> bois + petit metal. */
+    craftRecipe DismantleSpatula
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:3,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Spatula] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.UnusableWood,
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* Demonter une cuillere en bois -> bois recyclable. */
+    craftRecipe DismantleWoodenSpoon
+    {
+        timedAction = CraftWeapon1H,
+        time = 40,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:3,
+        inputs
+        {
+            item 1 tags[base:sharpknife;base:metalsaw;base:smallsaw] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.WoodenSpoon] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.UnusableWood,
+        }
+    }
+
+    /* Demanteler une peluche -> coton + fil. */
+    craftRecipe DismantleToyBear
+    {
+        timedAction = SewingCloth,
+        time = 80,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.ToyBear;Base.ToyBear_Crafted_Cotton;Base.ToyBear_Crafted_Burlap] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.CottonBalls,
+            item 1 Base.Thread,
+        }
+    }
+
+    /* ============================================================
+       HAIRSPRAY FLAMER — laque + briquet + scotch -> arme improvisee
+       Le briquet est scotche a la buse et fait partie du dispositif :
+       consomme ici, pas besoin de le tenir en main secondaire a l'usage.
+       ============================================================ */
+    craftRecipe MakeHairsprayFlamer
+    {
+        timedAction = CraftWeapon1H,
+        time = 100,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:8;MetalWelding:3,
+        inputs
+        {
+            item 1 [Base.Hairspray2;Base.InsectRepellent;Base.SprayPaint;Base.HairDyeCommon;Base.HairDyeUncommon;Base.HairDyeRare;Base.BBQStarterFluid;Base.Hairgel] mode:destroy flags[Prop2;NotEmpty],
+            item 1 tags[base:lighter] mode:destroy flags[NotEmpty],
+            item 1 tags[base:simpleweaponbinding;base:tape] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.Hairspray_Flamer,
+        }
+    }
+
+    /* ============================================================
+       NEWSPAPER TORCH — 3 journaux roules + scotch + briquet
+       ============================================================ */
+    craftRecipe MakeNewspaperTorch
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:5,
+        inputs
+        {
+            item 3 tags[base:newspaper;base:magazine;base:picturebook;base:hardcover] mode:destroy flags[ItemCount],
+            item 1 tags[base:lighter] mode:destroy flags[NotEmpty],
+            item 1 tags[base:simpleweaponbinding;base:tape] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.NewspaperTorch,
+        }
+    }
+
+    /* ============================================================
+       PADDED SHIRT — 3 lectures + scotch + 1 vetement coton
+       ------------------------------------------------------------
+       Inputs flexibles :
+         - "lecture" : Magazine, ComicBook, Book ou Newspaper
+           (via tags base:magazine, base:picturebook, base:hardcover,
+           base:newspaper)
+         - "vetement" : n'importe quel haut en coton via le tag
+           base:ripclothingcotton (T-shirt, sweater, hoodie, polo, etc.)
+       ============================================================ */
+    craftRecipe MakePaddedShirt
+    {
+        timedAction = SewingCloth,
+        time = 200,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Tailoring:15,
+        inputs
+        {
+            item 3 tags[base:magazine;base:picturebook;base:hardcover;base:newspaper] mode:destroy flags[ItemCount],
+            item 1 tags[base:simpleweaponbinding;base:tape] flags[DontReplace],
+            item 1 tags[base:ripclothingcotton] mode:destroy flags[IsNotWorn;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.PaddedShirt,
+        }
+    }
+
+    /* ============================================================
+       SOCK BLUDGEON — chaussette + savon (ou conserve) + scotch
+       ============================================================ */
+    craftRecipe MakeSockBludgeon
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5;Maintenance:3,
+        inputs
+        {
+            item 1 [Base.Socks_Ankle;Base.Socks_Ankle_White;Base.Socks_Ankle_Black;Base.Socks_Long;Base.Socks_Long_White;Base.Socks_Long_Black;Base.Socks_Heavy] mode:destroy flags[IsNotWorn;AllowDestroyedItem],
+            item 1 [Base.Soap2;Base.TinCanEmpty] mode:destroy flags[Prop2],
+            item 1 tags[base:simpleweaponbinding;base:tape] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.SockBludgeon,
+        }
+    }
+
+    /* ============================================================
+       LIGHTBULB FIREBOMB — ampoule + essence + chiffon
+       Pas de scotch (le chiffon est juste fourre dans l'ampoule).
+       ============================================================ */
+    craftRecipe MakeLightbulbFirebomb
+    {
+        timedAction = MakingElectrical,
+        time = 80,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = MetalWelding:5;Electricity:3,
+        inputs
+        {
+            item 1 [Base.LightBulb] mode:destroy flags[Prop2],
+            item 1 [*],
+            -fluid 0.1 [Petrol;RubbingAlcohol;Vodka;Whiskey],
+            item 1 [Base.RippedSheets;Base.RippedSheetsDirty;Base.DenimStrips;Base.DenimStripsDirty] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.LightbulbFirebomb,
+        }
+    }
+
+    /* ============================================================
+       REFILL LIGHTER DIY — recharge briquet avec sprays / inflammables
+       ------------------------------------------------------------
+       Vanilla RefillLighter ne prend que tags[base:lighterfluid].
+       Notre version accepte toute une categorie d'items inflammables
+       (aerosols, gels, dyes, BBQ starter) consommes integralement.
+       ============================================================ */
+    craftRecipe RefillLighterDIY
+    {
+        timedAction = Making,
+        time = 60,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Electricity:3,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 1 [Base.Hairspray2;Base.InsectRepellent;Base.SprayPaint;Base.HairDyeCommon;Base.HairDyeUncommon;Base.HairDyeRare;Base.BBQStarterFluid;Base.Hairgel;Base.Cologne;Base.Perfume] mode:destroy flags[NotEmpty],
+        }
+        outputs
+        {
+        }
+    }
+    /* ============================================================
+       v0.12 — LOW-TIER WINS
+       ------------------------------------------------------------
+       Recettes accessibles avec 1-2 items pour eviter d'avoir des
+       tissus inutilises en early game.
+       ============================================================ */
+
+    /* Bandage de fortune : 2 tissus + ciseaux/couteau -> 1 bandage vanilla */
+    craftRecipe MakeImprovisedBandage
+    {
+        timedAction = SewingCloth,
+        time = 50,
+        Tags = InHandCraft;Health;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 2 [Base.RippedSheets;Base.RippedSheetsDirty;Base.DenimStrips;Base.DenimStripsDirty;Base.LeatherStrips;Base.LeatherStripsDirty] mode:destroy flags[ItemCount],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Bandage,
+        }
+    }
+
+    /* ============================================================
+       v0.13 — CONTAINER CRAFT
+       ============================================================ */
+
+    /* Cocktail Molotov DIY : version moins coûteuse que vanilla,
+       moitié moins d'inflammable. */
+    craftRecipe MakeImprovisedMolotov
+    {
+        timedAction = MakingElectrical,
+        time = 60,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Maintenance:5,
+        inputs
+        {
+            item 1 tags[base:glassbottle] mode:destroy,
+            item 1 [Base.RippedSheets;Base.RippedSheetsDirty;Base.DenimStrips;Base.DenimStripsDirty] mode:destroy,
+            item 1 [*],
+            -fluid 0.5 [RubbingAlcohol;Petrol;Tequila;Vodka;Whiskey;Cologne;Perfume],
+        }
+        outputs
+        {
+            item 1 Base.Molotov,
+        }
+    }
+
+    /* ============================================================
+       v0.14 — ELECTRIC & SPARK
+       ============================================================ */
+
+    /* Allume-feu laine d'acier : SteelWool + Battery + briquet vide
+       -> recharge le briquet (utilise le hook vanilla refillLighter). */
+    craftRecipe SteelWoolLighterRefill
+    {
+        timedAction = Making,
+        time = 40,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Electricity:5,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 1 [Base.SteelWool] mode:destroy flags[NotEmpty],
+            item 1 [Base.Battery] mode:destroy flags[NotEmpty],
+        }
+        outputs
+        {
+        }
+    }
+
+    /* ============================================================
+       v0.15 — SHARP & BRUTAL
+       ============================================================ */
+
+    /* (MakeGlassShiv supprimee : vanilla a deja la recette
+       MakeGlassShiv qui produit Base.GlassShiv. Notre nom dupliquait
+       et causait "Duplicate Prop2"). */
+
+    /* Lance improvisee : branche + lame ou tessons + tape -> SpearCrude vanilla. */
+    craftRecipe MakeImprovisedSpear
+    {
+        timedAction = CraftWeapon2H,
+        time = 150,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:8;Woodwork:5,
+        inputs
+        {
+            item 1 [Base.TreeBranch2;Base.WoodenStick2;Base.Plank] mode:destroy flags[Prop2],
+            item 1 [Base.BrokenGlass;Base.CrudeKnife;Base.HuntingKnife;Base.KitchenKnife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:simpleweaponbinding;base:tape] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.SpearCrude,
+        }
+    }
+
+    /* Tuyau cloute : Pipe + 5 clous + tape -> arme contondante 2H. */
+    craftRecipe MakeSpikedPipe
+    {
+        timedAction = CraftWeapon2H,
+        time = 200,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:10,
+        inputs
+        {
+            item 1 [Base.Pipe] mode:destroy flags[Prop2],
+            item 5 [Base.Nails] mode:destroy flags[ItemCount],
+            item 1 tags[base:simpleweaponbinding;base:tape] flags[DontReplace],
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.SpikedPipe,
+        }
+    }
+    /* ============================================================
+       v1.1 — TINDER & ALLUME-FEU (recharge briquet)
+       ============================================================ */
+
+    /* Bourre de seche-linge : tinder excellent IRL, recharge briquet directement. */
+    craftRecipe TinderDryerLint
+    {
+        timedAction = Making,
+        time = 30,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Maintenance:1,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 1 [Base.DryerLint] mode:destroy,
+        }
+        outputs
+        {
+        }
+    }
+
+    /* Liasse de billets : papier monnaie brule tres bien. */
+    craftRecipe TinderMoneyBundle
+    {
+        timedAction = Making,
+        time = 40,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Maintenance:1,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 1 [Base.MoneyBundle] mode:destroy,
+        }
+        outputs
+        {
+        }
+    }
+
+    /* Liasse de billets x5. */
+    craftRecipe TinderMoneyStack
+    {
+        timedAction = Making,
+        time = 60,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Maintenance:1,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 5 [Base.Money] mode:destroy flags[ItemCount],
+        }
+        outputs
+        {
+        }
+    }
+
+    /* Sandwich de papier journal/serviettes/PQ : tinder bundle. */
+    craftRecipe TinderPaperBundle
+    {
+        timedAction = Making,
+        time = 50,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Maintenance:1,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 3 [Base.PaperNapkins2;Base.ToiletPaper;Base.Newspaper] mode:destroy flags[ItemCount],
+        }
+        outputs
+        {
+        }
+    }
+
+    /* ============================================================
+       v1.1 — DEMANTELEMENT ELECTRONIQUE
+       ============================================================ */
+
+    /* Calculator : pile + scrap electronique. */
+    craftRecipe DismantleCalculator
+    {
+        timedAction = CraftWeapon1H,
+        time = 80,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:8,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Calculator] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.Battery,
+            item 1 Base.ElectronicsScrap,
+        }
+    }
+
+    /* Telephone / pager : pile + scrap + cable. */
+    craftRecipe DismantlePhone
+    {
+        timedAction = CraftWeapon1H,
+        time = 100,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:10,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.CordlessPhone;Base.Pager] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.Battery,
+            item 1 Base.ElectronicsScrap,
+            item 1 Base.ElectricWire,
+        }
+    }
+
+    /* Enceintes / casques : scrap electronique + cables. */
+    craftRecipe DismantleAudioGear
+    {
+        timedAction = CraftWeapon1H,
+        time = 100,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:12,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Speaker;Base.Earbuds;Base.Headphones;Base.Amplifier;Base.RadioReceiver] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ElectronicsScrap,
+            item 2 Base.ElectricWire,
+        }
+    }
+
+    /* Box de piles : 4 piles. */
+    craftRecipe UnpackBatteryBox
+    {
+        timedAction = SewingCloth,
+        time = 30,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:3,
+        inputs
+        {
+            item 1 [Base.BatteryBox] mode:destroy flags[Prop2],
+        }
+        outputs
+        {
+            item 4 Base.Battery,
+        }
+    }
+
+    /* ============================================================
+       v1.1 — DEMANTELEMENT JUNK
+       ============================================================ */
+
+    /* Parapluie : tissu + metal + manche bois. */
+    craftRecipe DismantleUmbrella
+    {
+        timedAction = SewingCloth,
+        time = 80,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:3;Tailoring:3,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.UmbrellaBlack;Base.UmbrellaBlue;Base.UmbrellaRed;Base.UmbrellaTINTED;Base.UmbrellaWhite] mode:destroy flags[Prop2;AllowDestroyedItem;IsNotWorn],
+        }
+        outputs
+        {
+            item 2 Base.RippedSheets,
+            item 1 Base.ScrapMetal,
+            item 1 Base.WoodenStick2,
+        }
+    }
+
+    /* Ustensiles cuisine metal : 2-3 scraps. */
+    craftRecipe DismantleKitchenware
+    {
+        timedAction = CraftWeapon1H,
+        time = 100,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:8,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.BakingPan;Base.BakingTray;Base.Pot;Base.PotForged;Base.MuffinTray;Base.RoastingPan;Base.Kettle;Base.Kettle_Copper] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ScrapMetal,
+        }
+    }
+
+    /* Perforatrice. */
+    craftRecipe DismantleHolePuncher
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:5,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.HolePuncher] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ScrapMetal,
+        }
+    }
+
+    /* ============================================================
+       v1.1 — TABAC ROULE
+       ============================================================ */
+
+    craftRecipe MakeRolledCigarette
+    {
+        timedAction = Making,
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:1,
+        inputs
+        {
+            item 1 [Base.CigaretteRollingPapers] mode:destroy flags[NotEmpty],
+            item 1 [Base.TobaccoLoose] mode:destroy flags[NotEmpty],
+        }
+        outputs
+        {
+            item 1 Base.CigaretteRolled,
+        }
+    }
+
+    /* ============================================================
+       v1.1 — BOUTEILLES SODA POUR MOLOTOV
+       ============================================================ */
+
+    craftRecipe MakeMolotovFromSodaBottle
+    {
+        timedAction = MakingElectrical,
+        time = 60,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Maintenance:5,
+        inputs
+        {
+            item 1 [Base.PopEmpty;Base.Pop2Empty;Base.Pop3Empty;Base.WaterRationCanEmpty] mode:destroy,
+            item 1 [Base.RippedSheets;Base.RippedSheetsDirty;Base.DenimStrips;Base.DenimStripsDirty] mode:destroy,
+            item 1 [*],
+            -fluid 0.5 [RubbingAlcohol;Petrol;Tequila;Vodka;Whiskey;Cologne;Perfume],
+        }
+        outputs
+        {
+            item 1 Base.Molotov,
+        }
+    }
+    /* ============================================================
+       v1.3 — RECETTES BATTERIES (low-tier, 1-2 inputs)
+       ============================================================ */
+
+    /* Recharge briquet via court-circuit batterie + fil. Alternative
+       au SteelWoolLighterRefill quand on n'a pas de laine d'acier. */
+    craftRecipe BatteryWireLighterRefill
+    {
+        timedAction = Making,
+        time = 40,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Electricity:5,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 1 [Base.Battery] mode:destroy flags[NotEmpty],
+            item 1 [Base.Wire;Base.ElectricWire] mode:destroy flags[NotEmpty],
+        }
+        outputs
+        {
+        }
+    }
+
+    /* Empiler 12 piles pleines dans un boitier (reverse de UnpackBatteryBox) :
+       pratique pour stocker quand on a accumule beaucoup de piles. */
+    craftRecipe CombineBatteries
+    {
+        timedAction = SewingCloth,
+        time = 30,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:5,
+        inputs
+        {
+            item 12 [Base.Battery] mode:destroy flags[ItemCount;IsFull],
+            item 1 tags[base:simpleweaponbinding;base:tape] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.BatteryBox,
+        }
+    }
+    /* ============================================================
+       v1.4 — SINGLE-CLICK DIY (style "Rip Cloth")
+       ------------------------------------------------------------
+       Recettes a 1 input qui apparaissent dans le menu clic-droit
+       de l'item, sans surface de craft requise. Permet de casser
+       des objets en composants de base d'un seul geste.
+       ============================================================ */
+
+    /* Casser une pile pour recuperer le metal du boitier. */
+    craftRecipe BreakBatteryForScrap
+    {
+        timedAction = Making,
+        time = 40,
+        Tags = InHandCraft;CanBeDoneInDark;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:3,
+        inputs
+        {
+            item 1 [Base.Battery] mode:destroy flags[AllowDestroyedItem;ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* Casser une ampoule. */
+    craftRecipe BreakLightBulb
+    {
+        timedAction = SmashBottle,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:2,
+        inputs
+        {
+            item 1 [Base.LightBulb;Base.LightBulbBlue;Base.LightBulbCyan;Base.LightBulbGreen;Base.LightBulbMagenta;Base.LightBulbOrange;Base.LightBulbPink;Base.LightBulbPurple;Base.LightBulbRed;Base.LightBulbYellow] mode:destroy flags[AllowDestroyedItem;ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.BrokenGlass,
+        }
+    }
+
+    /* Aplatir/decouper une boite de conserve vide -> metal recyclable. */
+    craftRecipe DismantleEmptyCan
+    {
+        timedAction = Making,
+        time = 30,
+        Tags = InHandCraft;CanBeDoneInDark;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:2,
+        inputs
+        {
+            item 1 [Base.TinCanEmpty;Base.PopEmpty;Base.Pop2Empty;Base.Pop3Empty;Base.BeerCanEmpty;Base.WaterRationCanEmpty] mode:destroy flags[AllowDestroyedItem;ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+        }
+    }
+    /* ============================================================
+       v1.5 — CONVERSIONS INTER-COMPOSANTS
+       ------------------------------------------------------------
+       Permet aux composants de base (ScrapMetal, CottonBalls, Wire,
+       BrokenGlass) de devenir des ressources fongibles : si t'as
+       trop d'un, tu peux convertir vers un autre.
+       ============================================================ */
+
+    /* Filer du coton pour faire de la laine. */
+    craftRecipe SpinCottonIntoYarn
+    {
+        timedAction = SewingCloth,
+        time = 100,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:10,
+        inputs
+        {
+            item 3 [Base.CottonBalls] mode:destroy flags[ItemCount],
+            item 1 [Base.KnittingNeedles] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Yarn,
+        }
+    }
+
+    /* Etirer du metal recup en fil de fer. */
+    craftRecipe DrawWireFromScrap
+    {
+        timedAction = Making,
+        time = 80,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:5;MetalWelding:5,
+        inputs
+        {
+            item 2 [Base.ScrapMetal;Base.UnusableMetal] mode:destroy flags[ItemCount],
+            item 1 tags[base:pliers] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Wire,
+        }
+    }
+
+    /* Forger une petite tole avec plusieurs scraps + marteau. */
+    craftRecipe CompactScrapMetal
+    {
+        timedAction = MakingHammer_Surface,
+        time = 150,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:8,
+        inputs
+        {
+            item 5 [Base.ScrapMetal;Base.UnusableMetal] mode:destroy flags[ItemCount],
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.SmallSheetMetal,
+        }
+    }
+
+    /* Tresser du fil de fer en cordelette improvisee. */
+    craftRecipe TwistWireIntoString
+    {
+        timedAction = SewingCloth,
+        time = 80,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:3,
+        inputs
+        {
+            item 3 [Base.Wire] mode:destroy flags[ItemCount],
+            item 1 tags[base:pliers] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.String,
+        }
+    }
+    /* ============================================================
+       v1.6 — REMONTER DEPUIS COMPOSANTS DE BASE (script seul)
+       ------------------------------------------------------------
+       Recettes qui transforment des composants de base (ScrapMetal,
+       Wire, ElectricWire, Battery, UnusableWood) en items utiles
+       (vanilla outputs, pas de nouveau item). Style CDDA.
+       ============================================================ */
+
+    /* Couteau improvise depuis scraps de metal. */
+    craftRecipe MakeCrudeKnifeFromScrap
+    {
+        timedAction = CraftKnifeSpear,
+        time = 200,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:10,
+        inputs
+        {
+            item 3 [Base.ScrapMetal;Base.UnusableMetal] mode:destroy flags[ItemCount],
+            item 1 [Base.DenimStrips;Base.LeatherStrips;Base.RippedSheets] mode:destroy,
+            item 1 tags[base:simpleweaponbinding;base:tape] flags[DontReplace],
+            item 1 tags[base:whetstone;base:smallfiles;base:metalsaw] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.CrudeKnife,
+        }
+    }
+
+    /* Couteau improvise depuis tole. */
+    craftRecipe MakeCrudeKnifeFromSheet
+    {
+        timedAction = CraftKnifeSpear,
+        time = 150,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:8,
+        inputs
+        {
+            item 1 [Base.SmallSheetMetal] mode:destroy flags[Prop2],
+            item 1 [Base.DenimStrips;Base.LeatherStrips;Base.RippedSheets] mode:destroy,
+            item 1 tags[base:simpleweaponbinding;base:tape] flags[DontReplace],
+            item 1 tags[base:whetstone;base:smallfiles;base:metalsaw] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.CrudeKnife,
+        }
+    }
+
+    /* Recharge briquet par court-circuit electrique (Battery + ElectricWire). */
+    craftRecipe ElectricWireLighterRefill
+    {
+        timedAction = MakingElectrical,
+        time = 50,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Electricity:5,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 1 [Base.Battery] mode:destroy flags[NotEmpty],
+            item 1 [Base.ElectricWire] mode:destroy flags[NotEmpty],
+        }
+        outputs
+        {
+        }
+    }
+
+    /* Allume-feu par friction primitif (2 batons + chiffon + ciseaux). */
+    craftRecipe FrictionFireKit
+    {
+        timedAction = Making,
+        time = 200,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:5;Woodwork:3,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 2 [Base.WoodenStick2;Base.TreeBranch2] mode:destroy flags[ItemCount],
+            item 1 [Base.RippedSheets;Base.RippedSheetsDirty;Base.DenimStrips;Base.LeatherStrips] mode:destroy,
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+        }
+    }
+
+    /* Attelle improvisee depuis 2 morceaux de bois. */
+    craftRecipe MakeImprovisedSplint
+    {
+        timedAction = SewingCloth,
+        time = 60,
+        Tags = InHandCraft;Health;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:3,
+        inputs
+        {
+            item 2 [Base.UnusableWood;Base.Plank;Base.WoodenStick2] mode:destroy flags[ItemCount],
+            item 1 tags[base:simpleweaponbinding;base:tape] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.Splint,
+        }
+    }
+    /* ============================================================
+       v1.7 — BASE BUILDER HELPER
+       ------------------------------------------------------------
+       Substituts pour les bottlenecks classiques de la construction
+       de base : clous, planches, charnieres, tarp, marteau.
+       Tout output vanilla, accessible mid-game sans forge.
+       ============================================================ */
+
+    /* Forger des clous improvises avec marteau (cold-forging). */
+    craftRecipe ImprovisedNails
+    {
+        timedAction = MakingHammer_Surface,
+        time = 200,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        SkillRequired = MetalWelding:1,
+        xpAward = MetalWelding:5,
+        inputs
+        {
+            item 2 [Base.ScrapMetal;Base.UnusableMetal] mode:destroy flags[ItemCount],
+            item 1 tags[base:hammer;base:clubhammer;base:smithinghammer;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 5 Base.Nails,
+        }
+    }
+
+    /* Recuperer les clous d'une planche cassee. */
+    craftRecipe SalvageNailsFromPlank
+    {
+        timedAction = Making,
+        time = 60,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:3,
+        inputs
+        {
+            item 1 [Base.Plank_Broken_Nails] mode:destroy flags[Prop2],
+            item 1 tags[base:pliers] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 3 Base.Nails,
+            item 1 Base.UnusableWood,
+        }
+    }
+
+    /* Faire une planche en assemblant des baguettes/branches. */
+    craftRecipe MakePlankFromSticks
+    {
+        timedAction = MakingHammer_Surface,
+        time = 200,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:8,
+        inputs
+        {
+            item 4 [Base.WoodenStick2;Base.TreeBranch2] mode:destroy flags[ItemCount],
+            item 1 tags[base:simpleweaponbinding;base:tape] flags[DontReplace],
+            item 1 tags[base:saw;base:smallsaw;base:metalsaw] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Plank,
+        }
+    }
+
+    /* Charniere improvisee a partir de fil de fer + scrap. */
+    craftRecipe ImprovisedHinge
+    {
+        timedAction = MakingHammer_Surface,
+        time = 150,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        SkillRequired = MetalWelding:1,
+        xpAward = MetalWelding:5,
+        inputs
+        {
+            item 3 [Base.Wire;Base.ElectricWire] mode:destroy flags[ItemCount],
+            item 1 [Base.ScrapMetal] mode:destroy flags[Prop2],
+            item 1 tags[base:pliers] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Hinge,
+        }
+    }
+
+    /* Tarp DIY : assemblage de tissus avec scotch (epais coverage). */
+    craftRecipe TarpFromRippedSheets
+    {
+        timedAction = SewingCloth,
+        time = 300,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        SkillRequired = Tailoring:1,
+        xpAward = Tailoring:10,
+        inputs
+        {
+            item 6 [Base.RippedSheets;Base.RippedSheetsDirty;Base.DenimStrips;Base.DenimStripsDirty] mode:destroy flags[ItemCount],
+            item 4 tags[base:simpleweaponbinding;base:tape] flags[ItemCount],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Tarp,
+        }
+    }
+
+    /* Marteau improvise (low-condition fallback). */
+    craftRecipe ImprovisedHammer
+    {
+        timedAction = CraftWeapon1H,
+        time = 150,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:10;Woodwork:3,
+        inputs
+        {
+            item 3 [Base.ScrapMetal;Base.UnusableMetal] mode:destroy flags[ItemCount],
+            item 1 [Base.WoodenStick2;Base.TreeBranch2] mode:destroy flags[Prop2],
+            item 1 tags[base:simpleweaponbinding;base:tape] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.Hammer,
+        }
+    }
+    /* ============================================================
+       v1.8 — LOOT MAXIMIZATION (Mattress / Pillow / Doll / Sandbag)
+       ------------------------------------------------------------
+       Cible les items "rembourres" du loot quotidien pour les
+       transformer en composants utiles (CottonBalls, RippedSheets,
+       Yarn). Ferme aussi la boucle avec une recette inverse
+       (cotton -> Pillow).
+       ============================================================ */
+
+    /* Demanteler un matelas : la grosse mine de coton et de fibre. */
+    craftRecipe DismantleMattress
+    {
+        timedAction = SewingCloth,
+        time = 200,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:8,
+        inputs
+        {
+            item 1 [Base.Mattress] mode:destroy flags[Prop2;AllowDestroyedItem],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 6 Base.CottonBalls,
+            item 4 Base.RippedSheets,
+            item 2 Base.Yarn,
+        }
+    }
+
+    /* Demanteler un oreiller. */
+    craftRecipe DismantlePillow
+    {
+        timedAction = SewingCloth,
+        time = 80,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 1 [Base.Pillow;Base.Pillow_Crafted;Base.Pillow_Happyface;Base.Pillow_Heart;Base.Pillow_Star] mode:destroy flags[Prop2;AllowDestroyedItem],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 4 Base.CottonBalls,
+            item 1 Base.RippedSheets,
+        }
+    }
+
+    /* Demanteler une poupee. */
+    craftRecipe DismantleDoll
+    {
+        timedAction = SewingCloth,
+        time = 60,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 1 [Base.Doll] mode:destroy flags[Prop2;AllowDestroyedItem],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Base.CottonBalls,
+            item 1 Base.Thread,
+        }
+    }
+
+    /* Demanteler un sac de sable (vide ou plein, on garde juste le tissu). */
+    craftRecipe DismantleSandbag
+    {
+        timedAction = SewingCloth,
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 1 [Base.Sandbag] mode:destroy flags[Prop2;AllowDestroyedItem],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Base.RippedSheets,
+        }
+    }
+
+    /* Refaire un oreiller a partir de balles de coton (inverse : cotton -> Pillow). */
+    craftRecipe MakePillowFromCotton
+    {
+        timedAction = SewingCloth,
+        time = 100,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:10,
+        inputs
+        {
+            item 5 [Base.CottonBalls] mode:destroy flags[ItemCount],
+            item 1 [Base.RippedSheets;Base.DenimStrips] mode:destroy,
+            item 1 [Base.Thread] mode:keep flags[NotEmpty;MayDegrade],
+            item 1 tags[base:sewingneedle] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Pillow_Crafted,
+        }
+    }
+    /* ============================================================
+       v1.9 — DRAP & USTENSILES KITCHEN
+       ============================================================ */
+
+    /* Sheet -> 5 Bandages (alternative directe sans passer par RippedSheets). */
+    craftRecipe MakeBandagesFromSheet
+    {
+        timedAction = SewingCloth,
+        time = 100,
+        Tags = AnySurfaceCraft;Health,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 1 tags[base:sheet] mode:destroy flags[Prop2],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 5 Base.Bandage,
+        }
+    }
+
+    /* Sheet -> Tarp (alternative a la version RippedSheets). */
+    craftRecipe MakeTarpFromSheets
+    {
+        timedAction = SewingCloth,
+        time = 250,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        SkillRequired = Tailoring:1,
+        xpAward = Tailoring:10,
+        inputs
+        {
+            item 2 tags[base:sheet] mode:destroy flags[ItemCount],
+            item 4 tags[base:simpleweaponbinding;base:tape] flags[ItemCount],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Tarp,
+        }
+    }
+
+    /* Pillow depuis drap entier + cotton (plus propre que RippedSheets). */
+    craftRecipe MakePillowFromSheet
+    {
+        timedAction = SewingCloth,
+        time = 80,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:8,
+        inputs
+        {
+            item 1 tags[base:sheet] mode:destroy flags[Prop2],
+            item 5 [Base.CottonBalls] mode:destroy flags[ItemCount],
+            item 1 [Base.Thread] mode:keep flags[NotEmpty;MayDegrade],
+            item 1 tags[base:sewingneedle] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Pillow_Crafted,
+        }
+    }
+
+    /* ============================================================
+       USTENSILES CUISINE -> COMPOSANTS
+       ============================================================ */
+
+    craftRecipe DismantleCheeseGrater
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:5,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.CheeseGrater] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    craftRecipe DismantleWhisk
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:5,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Whisk] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    craftRecipe DismantleLadle
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:3,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Ladle] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    craftRecipe DismantleTongs
+    {
+        timedAction = CraftWeapon1H,
+        time = 80,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:3,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Tongs] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ScrapMetal,
+        }
+    }
+
+    craftRecipe DismantleRollingPin
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:5,
+        inputs
+        {
+            item 1 tags[base:saw;base:smallsaw;base:metalsaw;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.RollingPin] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.UnusableWood,
+        }
+    }
+    /* ============================================================
+       v2.0 — AUDIT DISMANTLE COMPLET (electronics, toys, brushes,
+       ceramic, towels, containers)
+       ============================================================ */
+
+    /* Console de jeu (Game Boy-style) -> electronique. */
+    craftRecipe DismantleVideoGame
+    {
+        timedAction = CraftWeapon1H,
+        time = 80,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:10,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.VideoGame] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ElectronicsScrap,
+            item 1 Base.Battery,
+        }
+    }
+
+    /* Reveil. */
+    craftRecipe DismantleAlarmClock
+    {
+        timedAction = CraftWeapon1H,
+        time = 80,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:8,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.AlarmClock2] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ElectronicsScrap,
+            item 1 Base.Battery,
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* Montre a gousset (engrenages metal). */
+    craftRecipe DismantlePocketwatch
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:10,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Pocketwatch] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ScrapMetal,
+            item 1 Base.ElectronicsScrap,
+        }
+    }
+
+    /* Telecommande. */
+    craftRecipe DismantleRemote
+    {
+        timedAction = CraftWeapon1H,
+        time = 50,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:8,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Remote] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ElectronicsScrap,
+            item 1 Base.ElectricWire,
+            item 1 Base.Battery,
+        }
+    }
+
+    /* Seche-cheveux. */
+    craftRecipe DismantleHairDryer
+    {
+        timedAction = CraftWeapon1H,
+        time = 100,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:10,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.HairDryer] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ScrapMetal,
+            item 1 Base.ElectricWire,
+        }
+    }
+
+    /* Alarme maison. */
+    craftRecipe DismantleHomeAlarm
+    {
+        timedAction = CraftWeapon1H,
+        time = 100,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:10,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.HomeAlarm] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ElectronicsScrap,
+            item 2 Base.ElectricWire,
+            item 1 Base.Battery,
+        }
+    }
+
+    /* Jeux et jouets bois. */
+    craftRecipe DismantleWoodenToys
+    {
+        timedAction = SewingCloth,
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:5,
+        inputs
+        {
+            item 1 tags[base:saw;base:smallsaw;base:metalsaw;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Dice;Base.Dice_Wood;Base.GamePieceBlack;Base.GamePieceRed;Base.GamePieceWhite;Base.ChessBlack;Base.ChessWhite;Base.Cork;Base.CocktailUmbrella] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.UnusableWood,
+        }
+    }
+
+    /* Cartes a jouer / poker chips -> tinder briquet. */
+    craftRecipe DismantleCardsAsTinder
+    {
+        timedAction = Making,
+        time = 30,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Maintenance:1,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 1 [Base.CardDeck;Base.PokerChips] mode:destroy,
+        }
+        outputs
+        {
+        }
+    }
+
+    /* Brosses (peinture, BBQ, dents, etc.). */
+    craftRecipe DismantleBrush
+    {
+        timedAction = SewingCloth,
+        time = 50,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:3,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Paintbrush;Base.PaintbrushCrafted;Base.BastingBrush;Base.ToiletBrush;Base.Brush] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.UnusableWood,
+        }
+    }
+
+    /* Brosse a barbecue (metal + bois). */
+    craftRecipe DismantleGrillBrush
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:3,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.GrillBrush] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+            item 1 Base.UnusableWood,
+        }
+    }
+
+    /* Verres / mugs / vases ceramique. */
+    craftRecipe BreakCeramicGlassware
+    {
+        timedAction = SmashBottle,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:2,
+        inputs
+        {
+            item 1 [Base.Mugl;Base.MugWhite;Base.Teacup;Base.TestMug] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.BrokenGlass,
+        }
+    }
+
+    /* Tissus de menage -> RippedSheets. */
+    craftRecipe DismantleHouseholdCloth
+    {
+        timedAction = SewingCloth,
+        time = 30,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.DishCloth;Base.DishClothWet;Base.Doily;Base.BathTowelWet] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.RippedSheets,
+        }
+    }
+
+    /* Portefeuille -> cuir + tissu. */
+    craftRecipe DismantleWallet
+    {
+        timedAction = SewingCloth,
+        time = 50,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Wallet] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.LeatherStrips,
+            item 1 Base.RippedSheets,
+        }
+    }
+
+    /* Sac a main -> 2 lanieres cuir. */
+    craftRecipe DismantlePurse
+    {
+        timedAction = SewingCloth,
+        time = 60,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:8,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Purse] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.LeatherStrips,
+        }
+    }
+
+    /* Cloche metal. */
+    craftRecipe DismantleBell
+    {
+        timedAction = CraftWeapon1H,
+        time = 40,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:5,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Bell] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+        }
+    }
+    /* ============================================================
+       v2.1 — DEUXIEME PASSE AUDIT (camera, instruments, tentes,
+       sleeping bag, cutting boards, jouets divers)
+       ============================================================ */
+
+    /* Cameras (digital ou jetable). */
+    craftRecipe DismantleCamera
+    {
+        timedAction = CraftWeapon1H,
+        time = 70,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:10,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Camera;Base.CameraDisposable] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ElectronicsScrap,
+            item 1 Base.Battery,
+        }
+    }
+
+    /* Tuyau metal en sifflet (CanPipe). */
+    craftRecipe DismantleCanPipe
+    {
+        timedAction = CraftWeapon1H,
+        time = 40,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:5,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.CanPipe] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* Crayons -> tinder. */
+    craftRecipe TinderCrayons
+    {
+        timedAction = Making,
+        time = 30,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Maintenance:1,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 1 [Base.Crayons] mode:destroy,
+        }
+        outputs
+        {
+        }
+    }
+
+    /* Plateaux de jeu en bois. */
+    craftRecipe DismantleBoardGames
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:3,
+        inputs
+        {
+            item 1 tags[base:saw;base:smallsaw;base:metalsaw;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.BackgammonBoard;Base.CheckerBoard] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.UnusableWood,
+        }
+    }
+
+    /* Tsquare (regle de dessin). */
+    craftRecipe DismantleTsquare
+    {
+        timedAction = CraftWeapon1H,
+        time = 40,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:5,
+        inputs
+        {
+            item 1 tags[base:saw;base:smallsaw;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Tsquare] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.UnusableWood,
+        }
+    }
+
+    /* ClayPlate (ceramique). */
+    craftRecipe BreakClayPlate
+    {
+        timedAction = SmashBottle,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:2,
+        inputs
+        {
+            item 1 [Base.ClayPlate] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.BrokenGlass,
+        }
+    }
+
+    /* Tag chien (dogtag). */
+    craftRecipe DismantleDogTag
+    {
+        timedAction = CraftWeapon1H,
+        time = 30,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:2,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.DogTag_Pet_Blank] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* Spork / chopsticks / P38 / corkscrew. */
+    craftRecipe DismantleKitchenSmallTools
+    {
+        timedAction = CraftWeapon1H,
+        time = 40,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:5,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Spork;Base.P38;Base.Corkscrew] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* Chopsticks bois. */
+    craftRecipe DismantleChopsticks
+    {
+        timedAction = SewingCloth,
+        time = 20,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:2,
+        inputs
+        {
+            item 1 [Base.Chopsticks] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.UnusableWood,
+        }
+    }
+
+    /* Cutting boards (bois ou plastique -> proxies). */
+    craftRecipe DismantleCuttingBoardWooden
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:5,
+        inputs
+        {
+            item 1 tags[base:saw;base:smallsaw;base:metalsaw;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.CuttingBoardWooden] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.UnusableWood,
+        }
+    }
+
+    /* Sleeping bag -> coton + tissu. */
+    craftRecipe DismantleSleepingBag
+    {
+        timedAction = SewingCloth,
+        time = 200,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:10,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.SleepingBag_RedPlaid_Packed] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 8 Base.CottonBalls,
+            item 6 Base.RippedSheets,
+        }
+    }
+
+    /* Tente packaged -> beaucoup de tissu. */
+    craftRecipe DismantleTentPacked
+    {
+        timedAction = SewingCloth,
+        time = 250,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:12,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.CampingTentKit2_Packed;Base.ImprovisedTentKit_Packed;Base.HideTent_Packed] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 8 Base.RippedSheets,
+            item 4 Base.WoodenStick2,
+            item 2 Base.String,
+        }
+    }
+
+    /* Instruments musique bois. */
+    craftRecipe DismantleWoodenInstrument
+    {
+        timedAction = CraftWeapon1H,
+        time = 100,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:10,
+        inputs
+        {
+            item 1 tags[base:saw;base:smallsaw;base:metalsaw] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Drumstick;Base.Violin;Base.Banjo;Base.Flute;Base.GuitarAcoustic;Base.GuitarPick] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.UnusableWood,
+            item 1 Base.String,
+        }
+    }
+
+    /* Instruments musique metal. */
+    craftRecipe DismantleMetalInstrument
+    {
+        timedAction = CraftWeapon1H,
+        time = 100,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:10,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Harmonica;Base.TuningFork;Base.Saxophone;Base.Trumpet] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ScrapMetal,
+        }
+    }
+
+    /* Instruments musique electric. */
+    craftRecipe DismantleElectricInstrument
+    {
+        timedAction = CraftWeapon1H,
+        time = 150,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:12,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.GuitarElectric;Base.GuitarElectricBass;Base.Keytar] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ElectronicsScrap,
+            item 2 Base.ElectricWire,
+            item 2 Base.UnusableWood,
+        }
+    }
+    /* ============================================================
+       v2.3 — TROISIEME PASSE : sport, deco, media, dice variants
+       ============================================================ */
+
+    /* Balles de sport (cuir / synthetique). */
+    craftRecipe DismantleSportBall
+    {
+        timedAction = SewingCloth,
+        time = 60,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5;MetalWelding:2,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Baseball;Base.Basketball;Base.Football;Base.SoccerBall;Base.PoolBall] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.LeatherStrips,
+        }
+    }
+
+    /* Petits objets sport (tennis ball, golf ball, dart, etc.). */
+    craftRecipe DismantleSmallSportItem
+    {
+        timedAction = SewingCloth,
+        time = 30,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:3,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.TennisBall;Base.GolfBall;Base.GolfTee;Base.Birdie;Base.BowlingPin] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.LeatherStrips,
+        }
+    }
+
+    /* Raquette badminton -> bois + cordelette. */
+    craftRecipe DismantleBadmintonRacket
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:5,
+        inputs
+        {
+            item 1 tags[base:saw;base:smallsaw;base:metalsaw;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.BadmintonRacket] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.UnusableWood,
+            item 1 Base.String,
+        }
+    }
+
+    /* Decorations de Noel (verre). */
+    craftRecipe BreakChristmasOrnament
+    {
+        timedAction = SmashBottle,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:2,
+        inputs
+        {
+            item 1 [Base.ChristmasOrnament_Gold1;Base.ChristmasOrnament_Gold2;Base.ChristmasOrnament_Gold3;Base.ChristmasOrnament_Green1;Base.ChristmasHanging] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.BrokenGlass,
+        }
+    }
+
+    /* VHS, CD, vinyles, jeux video boites -> tinder briquet (plastic burns). */
+    craftRecipe TinderMedia
+    {
+        timedAction = Making,
+        time = 30,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Maintenance:1,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 1 [Base.VHS_Retail;Base.VHS_Home;Base.Disc_Retail] mode:destroy,
+        }
+        outputs
+        {
+        }
+    }
+
+    /* Mug Spiffo (ceramique mascotte). */
+    craftRecipe BreakMugSpiffo
+    {
+        timedAction = SmashBottle,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:2,
+        inputs
+        {
+            item 1 [Base.MugSpiffo] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.BrokenGlass,
+        }
+    }
+
+    /* Lunchbox (boite a sandwich metal). */
+    craftRecipe DismantleLunchbox
+    {
+        timedAction = CraftWeapon1H,
+        time = 50,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:5,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Lunchbox;Base.Lunchbox2] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* Des de jeu de role (bois/os). */
+    craftRecipe DismantleDiceVariants
+    {
+        timedAction = SewingCloth,
+        time = 20,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:2,
+        inputs
+        {
+            item 1 tags[base:saw;base:smallsaw;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Dice_4;Base.Dice_6;Base.Dice_8;Base.Dice_10;Base.Dice_12;Base.Dice_20;Base.Dice_00] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.UnusableWood,
+        }
+    }
+
+    /* Lanternes hurricane vides -> metal. */
+    craftRecipe DismantleHurricaneLantern
+    {
+        timedAction = CraftWeapon1H,
+        time = 80,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:5;MetalWelding:3,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Lantern_Hurricane;Base.Lantern_Hurricane_Copper] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ScrapMetal,
+            item 1 Base.BrokenGlass,
+        }
+    }
+
+    /* Meteorite (metal lourd). */
+    craftRecipe BreakMeteorite
+    {
+        timedAction = MakingHammer_Surface,
+        time = 200,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:5,
+        SkillRequired = MetalWelding:1,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.LargeMeteorite] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 3 Base.ScrapMetal,
+        }
+    }
+    /* ============================================================
+       v2.4 — QUATRIEME PASSE : plastic, animal, electronics avances
+       ============================================================ */
+
+    /* Items plastique -> tinder (le plastique brule). */
+    craftRecipe TinderPlasticItem
+    {
+        timedAction = Making,
+        time = 30,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Maintenance:1,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 1 [Base.Plasticbag;Base.PlasticFork;Base.PlasticTray;Base.CuttingBoardPlastic] mode:destroy,
+        }
+        outputs
+        {
+        }
+    }
+
+    /* Sacs plastique avec contenu (clothing, bags) -> tissu proxy. */
+    craftRecipe DismantlePlasticbagLarge
+    {
+        timedAction = SewingCloth,
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:3,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Plasticbag_Clothing;Base.Plasticbag_Bags] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.RippedSheets,
+        }
+    }
+
+    /* Touffes de fourrure -> proxy coton (rembourrage). */
+    craftRecipe DismantleFurTuft
+    {
+        timedAction = SewingCloth,
+        time = 30,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:3,
+        inputs
+        {
+            item 1 [Base.FurTuft_Black;Base.FurTuft_Browndark;Base.FurTuft_Brownlight;Base.FurTuft_Grey;Base.FurTuft_White] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.CottonBalls,
+        }
+    }
+
+    /* Os animal -> petits eclats tranchants. */
+    craftRecipe BreakAnimalBone
+    {
+        timedAction = MakingHammer_Surface,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Maintenance:3,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.AnimalBone] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.SharpBoneFragment,
+        }
+    }
+
+    /* Radio transmetteur -> electronique. */
+    craftRecipe DismantleRadioTransmitter
+    {
+        timedAction = CraftWeapon1H,
+        time = 100,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Electricity:15,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.RadioTransmitter] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.ElectronicsScrap,
+            item 2 Base.ElectricWire,
+            item 1 Base.Battery,
+        }
+    }
+
+    /* Splinters / petites echardes -> tinder. */
+    craftRecipe TinderSplinters
+    {
+        timedAction = Making,
+        time = 25,
+        OnCreate = DIYSurvivalCraft_Recipes.refillLighter,
+        Tags = InHandCraft,
+        category = DIY,
+        xpAward = Maintenance:1;Woodwork:1,
+        inputs
+        {
+            item 1 tags[base:refillablelighter] mode:keep flags[NotFull;ItemCount],
+            item 3 [Base.Splinters] mode:destroy flags[ItemCount],
+        }
+        outputs
+        {
+        }
+    }
+
+    /* Cadre photo -> bois + verre. */
+    craftRecipe DismantlePhotoFrame
+    {
+        timedAction = CraftWeapon1H,
+        time = 60,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:5,
+        inputs
+        {
+            item 1 tags[base:saw;base:smallsaw;base:metalsaw;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Frame] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.UnusableWood,
+            item 1 Base.BrokenGlass,
+        }
+    }
+    /* ============================================================
+       v2.7 — AJOUTS UTILISATEUR (Yoyo, ToyPlane, MeasuringTape)
+       ============================================================ */
+
+    /* Yoyo : la ficelle est deja une cordelette tout faite. */
+    craftRecipe DismantleYoyo
+    {
+        timedAction = SewingCloth,
+        time = 30,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:3,
+        inputs
+        {
+            item 1 [Base.Yoyo] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.String,
+            item 1 Base.UnusableWood,
+        }
+    }
+
+    /* Avion en jouet (metal). */
+    craftRecipe DismantleToyPlane
+    {
+        timedAction = CraftWeapon1H,
+        time = 50,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Woodwork:5,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.ToyPlane] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* Metre ruban : la bande metallique fait un substitut de cordelette. */
+    craftRecipe DismantleMeasuringTape
+    {
+        timedAction = SewingCloth,
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:5,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.MeasuringTape] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.String,
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* Pizza cutter : roue metallique + manche bois. */
+    craftRecipe DismantlePizzaCutter
+    {
+        timedAction = CraftWeapon1H,
+        time = 40,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:3;Woodwork:3,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.PizzaCutter] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+            item 1 Base.UnusableWood,
+        }
+    }
+
+    /* Cuillere / Fourchette (variantes metal uniquement, hors versions Bone). */
+    craftRecipe DismantleCutlery
+    {
+        timedAction = CraftWeapon1H,
+        time = 30,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = MetalWelding:3,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Spoon;Base.Fork;Base.Spoon_Gold;Base.Spoon_Silver;Base.Fork_Gold;Base.Fork_Silver;Base.SpoonForged;Base.ForkForged] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* Ceinture en cuir : decoupe en lanieres. */
+    craftRecipe DismantleBelt
+    {
+        timedAction = SewingCloth,
+        time = 50,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Belt2] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.LeatherStrips,
+        }
+    }
+
+    /* Ceinture en corde : recuperation de la corde. */
+    craftRecipe DismantleRopeBelt
+    {
+        timedAction = SewingCloth,
+        time = 30,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        xpAward = Tailoring:5,
+        inputs
+        {
+            item 1 [Base.RopeBelt] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.Twine,
+        }
+    }
+
+    /* ============================================================
+       v2.8 — TAKE / ADD CIGARETTE par variante DIY
+       (Mirror du vanilla TakeACigarette + AddACigarette)
+       ============================================================ */
+
+    craftRecipe TakeACigaretteLight
+    {
+        timedAction = TakeCigarette,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigaretteLightPack] flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 1 Base.CigaretteLight,
+        }
+    }
+
+    craftRecipe AddACigaretteLight
+    {
+        timedAction = AddCigarette,
+        time = 25,
+        OnCreate = RecipeCodeOnCreate.addToPack,
+        OnTest = RecipeCodeOnTest.canAddToPack,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigaretteLight] flags[AllowFavorite;InheritFavorite],
+            item 1 [Base.CigaretteLightPack] mode:keep flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+        }
+    }
+
+    craftRecipe TakeACigaretteMenthol
+    {
+        timedAction = TakeCigarette,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigaretteMentholPack] flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 1 Base.CigaretteMenthol,
+        }
+    }
+
+    craftRecipe AddACigaretteMenthol
+    {
+        timedAction = AddCigarette,
+        time = 25,
+        OnCreate = RecipeCodeOnCreate.addToPack,
+        OnTest = RecipeCodeOnTest.canAddToPack,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigaretteMenthol] flags[AllowFavorite;InheritFavorite],
+            item 1 [Base.CigaretteMentholPack] mode:keep flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+        }
+    }
+
+    craftRecipe TakeACigaretteGold
+    {
+        timedAction = TakeCigarette,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigaretteGoldPack] flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 1 Base.CigaretteGold,
+        }
+    }
+
+    craftRecipe AddACigaretteGold
+    {
+        timedAction = AddCigarette,
+        time = 25,
+        OnCreate = RecipeCodeOnCreate.addToPack,
+        OnTest = RecipeCodeOnTest.canAddToPack,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigaretteGold] flags[AllowFavorite;InheritFavorite],
+            item 1 [Base.CigaretteGoldPack] mode:keep flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+        }
+    }
+
+    craftRecipe TakeACigaretteBlack
+    {
+        timedAction = TakeCigarette,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigaretteBlackPack] flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 1 Base.CigaretteBlack,
+        }
+    }
+
+    craftRecipe AddACigaretteBlack
+    {
+        timedAction = AddCigarette,
+        time = 25,
+        OnCreate = RecipeCodeOnCreate.addToPack,
+        OnTest = RecipeCodeOnTest.canAddToPack,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigaretteBlack] flags[AllowFavorite;InheritFavorite],
+            item 1 [Base.CigaretteBlackPack] mode:keep flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+        }
+    }
+
+    craftRecipe TakeACigaretteHavana
+    {
+        timedAction = TakeCigarette,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigaretteHavanaPack] flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 1 Base.CigaretteHavana,
+        }
+    }
+
+    craftRecipe AddACigaretteHavana
+    {
+        timedAction = AddCigarette,
+        time = 25,
+        OnCreate = RecipeCodeOnCreate.addToPack,
+        OnTest = RecipeCodeOnTest.canAddToPack,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigaretteHavana] flags[AllowFavorite;InheritFavorite],
+            item 1 [Base.CigaretteHavanaPack] mode:keep flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+        }
+    }
+
+    craftRecipe TakeACigarettePresidential
+    {
+        timedAction = TakeCigarette,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigarettePresidentialPack] flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 1 Base.CigarettePresidential,
+        }
+    }
+
+    craftRecipe AddACigarettePresidential
+    {
+        timedAction = AddCigarette,
+        time = 25,
+        OnCreate = RecipeCodeOnCreate.addToPack,
+        OnTest = RecipeCodeOnTest.canAddToPack,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigarettePresidential] flags[AllowFavorite;InheritFavorite],
+            item 1 [Base.CigarettePresidentialPack] mode:keep flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+        }
+    }
+
+    craftRecipe TakeACigaretteLast
+    {
+        timedAction = TakeCigarette,
+        time = 15,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigaretteLastPack] flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 1 Base.CigaretteLast,
+        }
+    }
+
+    craftRecipe AddACigaretteLast
+    {
+        timedAction = AddCigarette,
+        time = 25,
+        OnCreate = RecipeCodeOnCreate.addToPack,
+        OnTest = RecipeCodeOnTest.canAddToPack,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.CigaretteLast] flags[AllowFavorite;InheritFavorite],
+            item 1 [Base.CigaretteLastPack] mode:keep flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+        }
+    }
+    /* ============================================================
+       v3.0.2 — TAKE ALL CIGARETTES
+       ------------------------------------------------------------
+       Plus une recette : voir le menu contextuel "Prendre toutes les
+       cigarettes" en clic-droit sur un paquet dans l'inventaire
+       (DIYSurvivalCraft_TakeAllCigarettes.lua).
+       Cela permet de lire le nombre exact de cigarettes restantes,
+       chose impossible dans une craftRecipe (le pack serait deja
+       detruit avant le hook OnCreate).
+       ============================================================ */
+}

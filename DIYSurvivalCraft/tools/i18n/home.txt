@@ -1,0 +1,9 @@
+ItemName|Base.DIY_CanAlarm|Tin Can Alarm|Alarme à boîtes de conserve
+Recipes|MakeCanAlarm|Make a Tin Can Alarm|Fabriquer une alarme à boîtes de conserve
+Tooltip|Tooltip_DIY_CanAlarm|Right-click the ground to set it. It rattles and wakes you when a zombie comes near.|Clic droit au sol pour la tendre. Elle tinte et te réveille quand un zombie s'approche.
+Tooltip|Tooltip_DIY_ReinforceDoor|Boards and metal bracing. Your Carpentry makes it sturdier. The hammering is noisy.|Planches et renforts en métal. Ta Menuiserie la rend plus solide. Les coups de marteau font du bruit.
+Tooltip|Tooltip_DIY_DoorHealth|Sturdiness|Solidité
+ContextMenu|ContextMenu_DIY_SetAlarm|Set the tin can alarm here|Tendre l'alarme à boîtes ici
+ContextMenu|ContextMenu_DIY_RearmAlarm|Reset the tin can alarm|Retendre l'alarme à boîtes
+ContextMenu|ContextMenu_DIY_ReinforceDoor|Reinforce the door|Renforcer la porte
+IG_UI|IGUI_DIY_AlarmRang|Your cans are rattling!|Tes boîtes de conserve tintent !

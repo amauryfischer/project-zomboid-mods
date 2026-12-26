@@ -1,0 +1,15 @@
+{
+    "ContextMenu_KF_Coat": "Appliquer un enduit",
+    "ContextMenu_KF_Gem": "Sertir une gemme à l'enclume",
+    "ContextMenu_KF_Melt": "Fonte",
+    "ContextMenu_KF_Mine_Named": "Miner : %1",
+    "ContextMenu_KF_Mine_Wear": "Miner %1 (%2)",
+    "ContextMenu_KF_OpenStation": "Knox Forge",
+    "ContextMenu_KF_Perm": "Retravailler à l'enclume",
+    "ContextMenu_KF_Prospect": "Sonder le sol",
+    "ContextMenu_KF_Quench": "Tremper dans l'eau",
+    "ContextMenu_KF_QuenchMany": "Tremper les pièces chaudes (%1)",
+    "ContextMenu_KF_ReadHandbook": "Consulter le carnet",
+    "ContextMenu_KF_Stoke": "Alimenter en charbon",
+    "ContextMenu_KF_StokeMany": "Charger le foyer (%1 charbons)"
+}

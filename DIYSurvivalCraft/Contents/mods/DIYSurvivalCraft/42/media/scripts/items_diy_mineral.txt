@@ -1,0 +1,98 @@
+module Base
+{
+    /* ============================================================
+       CHIMIE MINERALE — matieres tirees du sol
+       ------------------------------------------------------------
+       Prefixe DIY_Min_ : deux autres lots (chimie de fortune,
+       chimie du vivant) ecrivent dans le meme module Base et
+       n'ont pas de prefixe reserve.
+       Toutes les icones et tous les modeles cites sont vanilla :
+       ce lot n'ajoute aucune texture.
+       ============================================================ */
+
+    /* Le residu du foyer. Sert d'alcali une fois lessive, et de
+       fondant a la fonte du verre. */
+    item DIY_Min_WoodAsh
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = Compost,
+        WorldStaticModel = CompostBag,
+        Tags = base:diymineral;base:diyash,
+    }
+
+    item DIY_Min_Potash
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = Salt,
+        WorldStaticModel = Salt,
+        Tags = base:diymineral;base:diyalkali,
+        Tooltip = Tooltip_DIY_Min_Potash,
+    }
+
+    /* Porte base:braintan : la recette vanilla TanLeather l'accepte
+       donc au meme titre que la cervelle, ce qui ouvre le tannage a
+       qui n'a pas de gibier sous la main. */
+    item DIY_Min_LimeLiquor
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = BrainTan,
+        StaticModel = BowlBrainTan,
+        WorldStaticModel = BowlBrainTan,
+        Tags = base:diymineral;base:braintan,
+        Tooltip = Tooltip_DIY_Min_LimeLiquor,
+    }
+
+    /* KeepOnDeplete : use la pierre, pas la monture — la recette
+       RefitFireStriker rend l'outil au lieu d'en refaire un. */
+    item DIY_Min_FireStriker
+    {
+        DisplayCategory = FireSource,
+        ItemType = base:drainable,
+        Weight = 0.2,
+        Icon = MagnesiumFirestarter,
+        WorldStaticModel = MagnesiumFirestarter,
+        UseDelta = 0.05,
+        UseWhileEquipped = false,
+        SurvivalGear = true,
+        KeepOnDeplete = true,
+        cantBeConsolided = true,
+        Tags = base:diymineral;base:startfire,
+        Tooltip = Tooltip_DIY_Min_FireStriker,
+    }
+
+    item DIY_Min_OchrePigment
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.2,
+        Icon = PowderedGarlic,
+        WorldStaticModel = PowderedGarlic,
+        Tags = base:diymineral;base:diypigment,
+    }
+
+    item DIY_Min_RedPigment
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.2,
+        Icon = IronOre,
+        WorldStaticModel = IronOre_Crushed,
+        Tags = base:diymineral;base:diypigment,
+    }
+
+    item DIY_Min_GreenPigment
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.2,
+        Icon = Guacamole,
+        WorldStaticModel = Guacamole_Ground,
+        Tags = base:diymineral;base:diypigment,
+    }
+}

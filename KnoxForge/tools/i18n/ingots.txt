@@ -1,0 +1,25 @@
+# Lingots Knox Forge (tools/gen_crucible.py, depuis kf_metals.py).
+ItemName|ItemName_Base.KF_TinIngot|Tin Ingot|Lingot d'étain
+ItemName|ItemName_Base.KF_ZincIngot|Zinc Ingot|Lingot de zinc
+ItemName|ItemName_Base.KF_LeadIngot|Lead Ingot|Lingot de plomb
+ItemName|ItemName_Base.KF_NickelIngot|Nickel Ingot|Lingot de nickel
+ItemName|ItemName_Base.KF_SilverIngot|Silver Ingot|Lingot d'argent
+ItemName|ItemName_Base.KF_GoldIngot|Gold Ingot|Lingot d'or
+ItemName|ItemName_Base.KF_AluminumIngot|Aluminum Ingot|Lingot d'aluminium
+ItemName|ItemName_Base.KF_TitaniumIngot|Titanium Ingot|Lingot de titane
+ItemName|ItemName_Base.KF_TungstenIngot|Tungsten Ingot|Lingot de tungstène
+ItemName|ItemName_Base.KF_BronzeIngot|Bronze Ingot|Lingot de bronze
+ItemName|ItemName_Base.KF_PewterIngot|Pewter Ingot|Lingot d'étain-plomb
+ItemName|ItemName_Base.KF_CupronickelIngot|Cupronickel Ingot|Lingot de cupronickel
+ItemName|ItemName_Base.KF_ElectrumIngot|Electrum Ingot|Lingot d'électrum
+ItemName|ItemName_Base.KF_NickelSilverIngot|Nickel Silver Ingot|Lingot de maillechort
+ItemName|ItemName_Base.KF_StainlessIngot|Stainless Steel Ingot|Lingot d'inox
+ItemName|ItemName_Base.KF_DamascusIngot|Damascus Steel Ingot|Lingot d'acier de Damas
+ItemName|ItemName_Base.KF_TungstenSteelIngot|Tungsten Steel Ingot|Lingot d'acier au tungstène
+ItemName|ItemName_Base.KF_CastIronIngot|Cast Iron Ingot|Lingot de fonte
+ItemName|ItemName_Base.KF_AluminumBronzeIngot|Aluminum Bronze Ingot|Lingot de bronze d'aluminium
+ItemName|ItemName_Base.KF_ZamakIngot|Zamak Ingot|Lingot de zamak
+ItemName|ItemName_Base.KF_SterlingIngot|Sterling Silver Ingot|Lingot d'argent sterling
+ItemName|ItemName_Base.KF_RoseGoldIngot|Rose Gold Ingot|Lingot d'or rose
+ItemName|ItemName_Base.KF_DuraluminIngot|Duralumin Ingot|Lingot de duralumin
+ItemName|ItemName_Base.KF_MonelIngot|Monel Ingot|Lingot de monel

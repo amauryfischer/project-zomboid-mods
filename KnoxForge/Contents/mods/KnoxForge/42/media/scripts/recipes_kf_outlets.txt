@@ -1,0 +1,563 @@
+module Base
+{
+    craftRecipe KF_Cast_AluminumCanteen
+    {
+        time = 400,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_AluminumIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Canteen,
+        }
+    }
+
+    craftRecipe KF_Cast_AluminumSaucepan
+    {
+        time = 350,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_AluminumIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Saucepan,
+        }
+    }
+
+    craftRecipe KF_Cast_AluminumBakingPan
+    {
+        time = 350,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_AluminumIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.BakingPan,
+        }
+    }
+
+    craftRecipe KF_Cast_AluminumBucket
+    {
+        time = 600,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 2 [Base.KF_AluminumIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Bucket,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessKnives
+    {
+        time = 450,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_StainlessIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 4 Base.ButterKnife,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessKettle
+    {
+        time = 550,
+        SkillRequired = Blacksmith:4,
+        xpAward = Blacksmith:100,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_StainlessIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Kettle,
+        }
+    }
+
+    craftRecipe KF_Forge_StainlessPot
+    {
+        time = 550,
+        SkillRequired = Blacksmith:4,
+        xpAward = Blacksmith:100,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_StainlessIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Pot,
+        }
+    }
+
+    craftRecipe KF_Forge_CupronickelGoblet
+    {
+        time = 400,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_CupronickelIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Goblet,
+        }
+    }
+
+    craftRecipe KF_Forge_CupronickelLadle
+    {
+        time = 400,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_CupronickelIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Base.Ladle,
+        }
+    }
+
+    craftRecipe KF_Forge_CupronickelWhisk
+    {
+        time = 400,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_CupronickelIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Base.Whisk,
+        }
+    }
+
+    craftRecipe KF_Forge_NickelSilverSpoons
+    {
+        time = 500,
+        SkillRequired = Blacksmith:4,
+        xpAward = Blacksmith:100,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_NickelSilverIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 4 Base.Spoon_Silver,
+        }
+    }
+
+    craftRecipe KF_Forge_NickelSilverForks
+    {
+        time = 500,
+        SkillRequired = Blacksmith:4,
+        xpAward = Blacksmith:100,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_NickelSilverIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 4 Base.Fork_Silver,
+        }
+    }
+
+    craftRecipe KF_Forge_NickelSilverGoblet
+    {
+        time = 600,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_NickelSilverIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Goblet_Silver,
+        }
+    }
+
+    craftRecipe KF_Cast_PewterGoblet
+    {
+        time = 300,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_PewterIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Goblet,
+        }
+    }
+
+    craftRecipe KF_Cast_PewterPlates
+    {
+        time = 300,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_PewterIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Base.Plate,
+        }
+    }
+
+    craftRecipe KF_Cast_PewterBowls
+    {
+        time = 300,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Outlet,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_PewterIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Base.Bowl,
+        }
+    }
+
+    craftRecipe KF_Shape_Crucible
+    {
+        time = 300,
+        SkillRequired = Pottery:1,
+        xpAward = Pottery:40,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeBuild,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Crucible,
+        inputs
+        {
+            item 2 [Base.Clay],
+            item 1 [Base.Sandbag;Base.Gravelbag],
+        }
+        outputs
+        {
+            item 1 Base.CeramicCrucibleUnfired,
+        }
+    }
+
+    craftRecipe KF_Shape_CrucibleSmall
+    {
+        time = 300,
+        SkillRequired = Pottery:1,
+        xpAward = Pottery:40,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeBuild,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Crucible,
+        inputs
+        {
+            item 2 [Base.Clay],
+            item 1 [Base.Sandbag;Base.Gravelbag],
+        }
+        outputs
+        {
+            item 1 Base.CeramicCrucibleSmallUnfired,
+        }
+    }
+
+    craftRecipe KF_Fire_Crucible
+    {
+        time = 400,
+        xpAward = Pottery:20,
+        Tags = KnoxForgeFurnace;PrimitiveFurnace,
+        category = KnoxForgeBuild,
+        timedAction = Make_With_Brick_Low,
+        Tooltip = Tooltip_craft_KF_CrucibleFire,
+        inputs
+        {
+            item 1 [Base.CeramicCrucibleUnfired],
+            item 2 tags[base:charcoal],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.CeramicCrucible,
+        }
+    }
+
+    craftRecipe KF_Fire_CrucibleSmall
+    {
+        time = 400,
+        xpAward = Pottery:20,
+        Tags = KnoxForgeFurnace;PrimitiveFurnace,
+        category = KnoxForgeBuild,
+        timedAction = Make_With_Brick_Low,
+        Tooltip = Tooltip_craft_KF_CrucibleFire,
+        inputs
+        {
+            item 1 [Base.CeramicCrucibleSmallUnfired],
+            item 2 tags[base:charcoal],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.CeramicCrucibleSmall,
+        }
+    }
+
+    craftRecipe KF_Cut_IronChunks
+    {
+        time = 350,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Scrap,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.IronIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 3 Base.IronChunk,
+        }
+    }
+
+    craftRecipe KF_Cut_SteelChunks
+    {
+        time = 400,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Scrap,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.SteelIngot],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 3 Base.SteelChunk,
+        }
+    }
+
+    craftRecipe KF_Cut_CopperScrap
+    {
+        time = 300,
+        SkillRequired = Blacksmith:0,
+        xpAward = Blacksmith:20,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Scrap,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.CopperIngot],
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 4 Base.CopperScrap,
+        }
+    }
+
+    craftRecipe KF_Sew_SheetSack
+    {
+        time = 150,
+        xpAward = Tailoring:8,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeTools,
+        timedAction = SewingCloth,
+        AllowBatchCraft = true,
+        Tooltip = Tooltip_craft_KF_SheetSack,
+        inputs
+        {
+            item 1 tags[base:sewingneedle] mode:keep flags[Prop2],
+            item 1 [Base.Sheet],
+            item 1 tags[base:thread;base:twine],
+        }
+        outputs
+        {
+            item 1 Base.EmptySandbag,
+        }
+    }
+
+    craftRecipe KF_Grind_BlackPowder
+    {
+        time = 500,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeFurnace;PrimitiveFurnace,
+        category = KnoxForgeAmmo,
+        timedAction = Make_With_Brick_Low,
+        Tooltip = Tooltip_craft_KF_Powder,
+        inputs
+        {
+            item 2 [Base.KF_SulfurChunk],
+            item 2 tags[base:charcoal],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Base.GunPowder flags[HasOneUse],
+        }
+    }
+
+    craftRecipe KF_Craft_DiamondWhetstone
+    {
+        time = 300,
+        SkillRequired = Blacksmith:6,
+        xpAward = Blacksmith:140,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerStoneStanding,
+        Tooltip = Tooltip_item_KF_DiamondWhetstone,
+        inputs
+        {
+            item 1 tags[base:kfchisel] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.Diamond] flags[Prop2],
+            item 1 [Base.Whetstone;Base.CrudeWhetstone],
+        }
+        outputs
+        {
+            item 1 Base.KF_DiamondWhetstone,
+        }
+    }
+}

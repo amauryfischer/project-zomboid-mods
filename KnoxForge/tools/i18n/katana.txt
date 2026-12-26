@@ -1,0 +1,16 @@
+# Katanas d'alliage : lame forgee a l'enclume, puis assemblee sur un manche.
+ItemName|ItemName_Base.KF_BronzeKatanaBlade|Bronze Katana Blade|Lame de katana en bronze
+ItemName|ItemName_Base.KF_BronzeKatana|Bronze Katana|Katana en bronze
+Recipes|Recipe_KF_Forge_BronzeKatanaBlade|Katana Blade (Bronze)|Lame de katana (bronze)
+ItemName|ItemName_Base.KF_TitaniumKatanaBlade|Titanium Katana Blade|Lame de katana en titane
+ItemName|ItemName_Base.KF_TitaniumKatana|Titanium Katana|Katana en titane
+Recipes|Recipe_KF_Forge_TitaniumKatanaBlade|Katana Blade (Titanium)|Lame de katana (titane)
+ItemName|ItemName_Base.KF_DamascusKatanaBlade|Damascus Steel Katana Blade|Lame de katana en acier de Damas
+ItemName|ItemName_Base.KF_DamascusKatana|Damascus Steel Katana|Katana en acier de Damas
+Recipes|Recipe_KF_Forge_DamascusKatanaBlade|Katana Blade (Damascus Steel)|Lame de katana (acier de Damas)
+ItemName|ItemName_Base.KF_TungstenSteelKatanaBlade|Tungsten Steel Katana Blade|Lame de katana en acier au tungstène
+ItemName|ItemName_Base.KF_TungstenSteelKatana|Tungsten Steel Katana|Katana en acier au tungstène
+Recipes|Recipe_KF_Forge_TungstenSteelKatanaBlade|Katana Blade (Tungsten Steel)|Lame de katana (acier au tungstène)
+ItemName|ItemName_Base.KF_StainlessKatanaBlade|Stainless Steel Katana Blade|Lame de katana en inox
+ItemName|ItemName_Base.KF_StainlessKatana|Stainless Steel Katana|Katana en inox
+Recipes|Recipe_KF_Forge_StainlessKatanaBlade|Katana Blade (Stainless Steel)|Lame de katana (inox)

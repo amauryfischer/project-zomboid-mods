@@ -1,0 +1,75 @@
+module Base
+{
+    /* ============================================================
+       PAILLASSE DE CHIMIE — station de la famille "chimie de fortune"
+       ------------------------------------------------------------
+       Sprites : chariot d'outillage medical (location_community_medical_01
+       48/49/50/51). Verifie libre le 2026-09-04 contre
+       KnoxForge/tools/claimed_entity_sprites.txt, contre KnoxForge lui-meme
+       et contre Zomboid/mods : un sprite revendique deux fois fait echouer
+       IsoWorld.init et plante le chargement de partie.
+       ============================================================ */
+    entity DIY_ChemBench
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_DIY_ChemBench,
+            uiEnabled = true,
+        }
+        component CraftBench
+        {
+            Recipes = DIYChemBench,
+        }
+        component SpriteConfig
+        {
+            health = 100,
+            skillBaseHealth = 20,
+            face S
+            {
+                layer
+                {
+                    row = location_community_medical_01_49,
+                }
+            }
+            face E
+            {
+                layer
+                {
+                    row = location_community_medical_01_50,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = location_community_medical_01_51,
+                }
+            }
+            face W
+            {
+                layer
+                {
+                    row = location_community_medical_01_48,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildLowMetal,
+            time = 150,
+            category = Ateliers,
+            Tooltip = Tooltip_DIY_ChemBench,
+            inputs
+            {
+                item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+                item 2 [Base.Plank],
+                item 6 [Base.Nails],
+                item 2 [Base.SmallSheetMetal],
+                item 1 [Base.Pot;Base.Kettle;Base.Saucepan;Base.Pan],
+                item 2 [Base.EmptyJar;Base.JarCrafted],
+                item 1 [Base.Funnel;Base.RubberHose;Base.MetalPipe],
+            }
+        }
+    }
+}

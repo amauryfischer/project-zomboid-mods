@@ -1,0 +1,8 @@
+name=amo - Knox Forge
+id=KnoxForge
+description=Mine rocks for ore drops gated by pickaxe tier, smelt ore into ingots at the Knox Forge, alloy metals at the Foundry, and forge tiered tools plus stock bars at the Knox Anvil that feed vanilla weapon and armor recipes -- 5 tiers from stone to tungsten. FR + EN.
+poster=poster.png
+modversion=1.0.0
+pack=knoxforge_tiles
+tiledef=knoxforge_tiles 7742
+require=NeatUI_Framework

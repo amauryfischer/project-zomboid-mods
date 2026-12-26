@@ -1,0 +1,109 @@
+module Base
+{
+    craftRecipe KF_Grind_Salt
+    {
+        time = 120,
+        xpAward = Cooking:5,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeFood,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Salt,
+        inputs
+        {
+            item 1 tags[base:mortarpestle;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_RockSalt] flags[Prop2],
+        }
+        outputs
+        {
+            item 3 Base.Salt,
+        }
+    }
+
+    craftRecipe KF_Dry_Meat
+    {
+        time = 86400,
+        Tags = KnoxForgeDry,
+        category = KnoxForgeFood,
+        Tooltip = Tooltip_craft_KF_Dry,
+        inputs
+        {
+            item variable[1:12] [Base.Steak;Base.Venison;Base.Rabbitmeat;Base.Smallanimalmeat;Base.Smallbirdmeat;Base.MeatPatty;Base.MincedMeat] flags[ItemCount] mode:destroy,
+        }
+        outputs
+        {
+            item variable[1:12] Base.KF_DriedMeat,
+        }
+    }
+
+    craftRecipe KF_Dry_Fish
+    {
+        time = 64800,
+        Tags = KnoxForgeDry,
+        category = KnoxForgeFood,
+        Tooltip = Tooltip_craft_KF_Dry,
+        inputs
+        {
+            item variable[1:12] [Base.FishFillet;Base.Salmon] flags[ItemCount] mode:destroy,
+        }
+        outputs
+        {
+            item variable[1:12] Base.KF_DriedFish,
+        }
+    }
+
+    craftRecipe KF_Smoke_Meat
+    {
+        time = 43200,
+        Tags = KnoxForgeSmoke,
+        category = KnoxForgeFood,
+        Tooltip = Tooltip_craft_KF_Smoke,
+        inputs
+        {
+            item variable[1:10] [Base.Steak;Base.Venison;Base.Rabbitmeat;Base.Smallanimalmeat;Base.Smallbirdmeat;Base.MeatPatty;Base.MincedMeat] flags[ItemCount] mode:destroy,
+        }
+        outputs
+        {
+            item variable[1:10] Base.KF_SmokedMeat,
+        }
+    }
+
+    craftRecipe KF_Smoke_Fish
+    {
+        time = 32400,
+        Tags = KnoxForgeSmoke,
+        category = KnoxForgeFood,
+        Tooltip = Tooltip_craft_KF_Smoke,
+        inputs
+        {
+            item variable[1:10] [Base.FishFillet;Base.Salmon] flags[ItemCount] mode:destroy,
+        }
+        outputs
+        {
+            item variable[1:10] Base.KF_SmokedFish,
+        }
+    }
+
+    craftRecipe KF_Salt_Meat
+    {
+        time = 400,
+        SkillRequired = Cooking:2,
+        xpAward = Cooking:60,
+        AllowBatchCraft = true,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeFood,
+        timedAction = Making,
+        Tooltip = Tooltip_craft_KF_Salted,
+        inputs
+        {
+            item 2 [Base.Steak;Base.Venison;Base.Rabbitmeat;Base.Smallanimalmeat;Base.Smallbirdmeat;Base.MeatPatty;Base.MincedMeat] mode:destroy,
+            item 2 [Base.Salt;Base.SeasoningSalt],
+            item 1 tags[base:jar],
+            item 1 [Base.JarLid],
+        }
+        outputs
+        {
+            item 1 Base.KF_SaltedMeat,
+        }
+    }
+}

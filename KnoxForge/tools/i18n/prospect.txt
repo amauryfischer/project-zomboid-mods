@@ -1,0 +1,74 @@
+# Prospection : sondage du sol, marteaux de sondage, report sur la carte.
+ContextMenu|ContextMenu_KF_Prospect|Sound the ground|Sonder le sol
+ItemName|ItemName_Base.KF_StoneProspectorHammer|Stone Prospecting Hammer|Marteau de sondage en pierre
+ItemName|ItemName_Base.KF_IronProspectorHammer|Prospector's Hammer|Marteau de géologue
+Tooltip|Tooltip_item_KF_Prospect_T0|A sharpened stone lashed to a handle. Right-click bare ground to sound the sector for deposits.|Une pierre taillée liée à un manche. Clic droit sur de la terre nue pour sonder le secteur.
+Tooltip|Tooltip_item_KF_Prospect_T1|A forged prospector's hammer. It reads the ground two steps finer, and half again as far.|Un marteau de géologue forgé. Il lit le sol deux crans plus fin, et une fois et demie plus loin.
+Tooltip|Tooltip_craft_KF_Prospect|Knap a prospecting hammer: the tool that says what the ground holds before you dig.|Taille un marteau de sondage : l'outil qui dit ce que le sol contient avant de creuser.
+Recipes|Recipe_KF_CraftStoneProspectorHammer|Stone Prospecting Hammer|Marteau de sondage en pierre
+Recipes|Recipe_KF_Forge_ProspectorHammer|Prospector's Hammer|Marteau de géologue
+IG_UI|IGUI_KF_Prospect_Title|Sounding the sector|Sondage du secteur
+IG_UI|IGUI_KF_Prospect_Formula|Masonry %1 + %2 (%3): reading %4.|Maçonnerie %1 + %2 (%3) : lecture %4.
+IG_UI|IGUI_KF_Prospect_FormulaBare|Masonry %1, bare-handed (%2): reading %3.|Maçonnerie %1, à mains nues (%2) : lecture %3.
+IG_UI|IGUI_KF_Prospect_Next|Rank %1. Rank %3 opens at reading %2.|Rang %1. Le rang %3 s'ouvre à la lecture %2.
+IG_UI|IGUI_KF_Prospect_NextMax|Rank %1: the reading goes no further.|Rang %1 : la lecture ne va pas plus loin.
+IG_UI|IGUI_KF_Prospect_Radius|Radius sounded: %1 tiles.|Rayon sondé : %1 cases.
+IG_UI|IGUI_KF_Prospect_Partial|Part of the sector is not loaded: incomplete reading, sound again once you stand in it.|Une partie du secteur n'est pas chargée : lecture incomplète, resonde une fois sur place.
+IG_UI|IGUI_KF_Prospect_Sec_Ground|What the ground says|Ce que dit le sol
+IG_UI|IGUI_KF_Prospect_Sec_Zone|The land|Le terrain
+IG_UI|IGUI_KF_Prospect_Rank_Presence|Presence|Présence
+IG_UI|IGUI_KF_Prospect_Rank_Nature|Nature|Nature
+IG_UI|IGUI_KF_Prospect_Rank_Survey|Survey|Relevé
+IG_UI|IGUI_KF_Prospect_Rank_Full|Full survey|Relevé complet
+IG_UI|IGUI_KF_Prospect_Abund_None|Nothing catches. This ground gives up nothing.|Rien n'accroche. Ce secteur ne rend rien.
+IG_UI|IGUI_KF_Prospect_Abund_Trace|A few odd chips keep turning up: there is something here, not much.|Quelques éclats inhabituels reviennent : il y a quelque chose ici, sans plus.
+IG_UI|IGUI_KF_Prospect_Abund_Fair|Chips turn up often: this sector carries.|Les éclats reviennent souvent : le secteur porte.
+IG_UI|IGUI_KF_Prospect_Abund_Rich|The soil is full of it. A rich sector: weeks of work here.|Le sol en est plein. Secteur riche : il y a de quoi tenir des semaines.
+IG_UI|IGUI_KF_Prospect_Short_None|nothing|rien
+IG_UI|IGUI_KF_Prospect_Short_Trace|a few traces|quelques traces
+IG_UI|IGUI_KF_Prospect_Short_Fair|fair ground|secteur correct
+IG_UI|IGUI_KF_Prospect_Short_Rich|rich ground|secteur riche
+IG_UI|IGUI_KF_Prospect_Fam_Stone|Stone|Pierre
+IG_UI|IGUI_KF_Prospect_Fam_Fuel|Fuel|Combustible
+IG_UI|IGUI_KF_Prospect_Fam_Common|Common metal|Métal commun
+IG_UI|IGUI_KF_Prospect_Fam_Precious|Precious metal|Métal précieux
+IG_UI|IGUI_KF_Prospect_Fam_Rare|Rare metal|Métal rare
+IG_UI|IGUI_KF_Prospect_Fam_Gem|Gemstone|Pierre précieuse
+IG_UI|IGUI_KF_Prospect_FamLine|%1: %2|%1 : %2
+IG_UI|IGUI_KF_Prospect_Line3|%1 (x%2) — nearest one %3.|%1 (x%2) — le plus proche %3.
+IG_UI|IGUI_KF_Prospect_Line4|%1 (x%2) — nearest one %3 tiles away, %4|%1 (x%2) — le plus proche à %3 cases, %4
+IG_UI|IGUI_KF_Prospect_Wear|— %1.|— %1.
+IG_UI|IGUI_KF_Prospect_Dir_N|to the north|vers le nord
+IG_UI|IGUI_KF_Prospect_Dir_NE|to the north-east|vers le nord-est
+IG_UI|IGUI_KF_Prospect_Dir_E|to the east|vers l'est
+IG_UI|IGUI_KF_Prospect_Dir_SE|to the south-east|vers le sud-est
+IG_UI|IGUI_KF_Prospect_Dir_S|to the south|vers le sud
+IG_UI|IGUI_KF_Prospect_Dir_SW|to the south-west|vers le sud-ouest
+IG_UI|IGUI_KF_Prospect_Dir_W|to the west|vers l'ouest
+IG_UI|IGUI_KF_Prospect_Dir_NW|to the north-west|vers le nord-ouest
+IG_UI|IGUI_KF_Prospect_Dir_Here|right under your feet|sous tes pieds
+IG_UI|IGUI_KF_Prospect_Zone_0|Town outskirts|Abords d'une ville
+IG_UI|IGUI_KF_Prospect_Zone_1|Open country|Campagne
+IG_UI|IGUI_KF_Prospect_Zone_2|Woods|Bois
+IG_UI|IGUI_KF_Prospect_Zone_3|Deep forest|Forêt profonde
+IG_UI|IGUI_KF_Prospect_ZoneLine|%1. This ground can hold: %2.|%1. Ce terrain peut porter : %2.
+IG_UI|IGUI_KF_Prospect_ZoneMissing|Never here: %1. Those want distance from the towns, and deep woods.|Jamais ici : %1. Ceux-là demandent de s'éloigner des villes et de s'enfoncer dans les bois.
+IG_UI|IGUI_KF_Prospect_ZoneUnknown|This land has not shown its character yet: walk it a while, then sound again.|Ce terrain n'a pas encore montré son caractère : parcours-le un peu, puis resonde.
+IG_UI|IGUI_KF_Prospect_ZoneOff|Ore geography is switched off in this game: any deposit can turn up anywhere.|La géographie des minerais est désactivée dans cette partie : n'importe quel gisement peut sortir n'importe où.
+IG_UI|IGUI_KF_Prospect_More|%1 and %2 more|%1 et %2 autres
+IG_UI|IGUI_KF_Prospect_MapSector|The sounding is marked on the world map.|Le sondage est reporté sur la carte du monde.
+IG_UI|IGUI_KF_Prospect_MapSpots|%1 deposit(s) from this sector are on the world map, %2 of them new.|%1 gisement(s) de ce secteur sont sur la carte du monde, dont %2 nouveau(x).
+IG_UI|IGUI_KF_Prospect_Map_Sample|Sounding: %1|Sondage : %1
+IG_UI|IGUI_KF_Prospect_Halo|Sounding: %1|Sondage : %1
+IG_UI|IGUI_KF_Prospect_TT_Reading|Reading %1 — rank %2, radius %3 tiles.|Lecture %1 — rang %2, rayon %3 cases.
+IG_UI|IGUI_KF_Prospect_TT_Cost|Costs time, wind and thirst.|Coûte du temps, du souffle et de la soif.
+IG_UI|IGUI_KF_Prospect_TT_Bare|Bare-handed the reading drops three steps: knap a prospecting hammer.|À mains nues la lecture perd trois crans : taille un marteau de sondage.
+IG_UI|IGUI_KF_Prospect_TT_Again|Sector already sounded %1 h ago. Sounding again brings the record up to date.|Secteur déjà sondé il y a %1 h. Resonder met le relevé à jour.
+IG_UI|IGUI_KF_Prospect_TT_Hard|Hard ground: this needs bare earth, grass or mud.|Sol dur : il faut de la terre nue, de l'herbe ou de la boue.
+IG_UI|IGUI_KF_Prospect_TT_Tired|Too exhausted to sound: catch your breath first.|Trop épuisé pour sonder : reprends ton souffle.
+IG_UI|IGUI_KF_Handbook_S9_Title|9. Prospecting|9. Prospection
+IG_UI|IGUI_KF_Handbook_S9|A sharpened stone, a handle and two bindings make a prospecting hammer. Right-click bare earth, then Sound the ground: the report says what the sector holds and marks the world map. Masonry sharpens it — presence alone at first, then families of ore, then every vein with its bearing and its distance. The forged hammer is worth two levels of it.|Une pierre taillée, un manche et deux liens donnent un marteau de sondage. Clic droit sur la terre nue, puis Sonder le sol : le relevé dit ce que le secteur contient et se reporte sur la carte du monde. La Maçonnerie l'affine — d'abord la seule présence, puis les familles de minerai, puis chaque filon avec sa direction et sa distance. Le marteau forgé vaut deux niveaux.
+Sandbox|Sandbox_KnoxForge_ProspectEnabled|Prospecting|Prospection
+Sandbox|Sandbox_KnoxForge_ProspectEnabled_tooltip|Adds the Sound the ground action on bare earth: it reports what deposits the sector holds and marks them on the world map. Off removes the action entirely.|Ajoute l'action Sonder le sol sur la terre nue : elle indique les gisements du secteur et les reporte sur la carte du monde. Désactivée, l'action disparaît.
+Sandbox|Sandbox_KnoxForge_ProspectRadius|Prospecting radius (tiles)|Rayon de prospection (cases)
+Sandbox|Sandbox_KnoxForge_ProspectRadius_tooltip|How far one sounding reads, before the tool bonus. Past 60 tiles the ground around the player is no longer loaded and would read as empty.|Portée d'un sondage, avant le bonus d'outil. Au-delà de 60 cases le terrain n'est plus chargé et se lirait comme vide.

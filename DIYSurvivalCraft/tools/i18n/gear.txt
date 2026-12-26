@@ -1,0 +1,55 @@
+ContextMenu|ContextMenu_DIY_Gear|Upgrade|Améliorer
+ContextMenu|ContextMenu_DIY_Gear_SteelToes|Steel toe caps|Bouts ferrés
+ContextMenu|ContextMenu_DIY_Gear_Padding|Bite-proof padding|Renforts anti-morsure
+ContextMenu|ContextMenu_DIY_Gear_Gloves|Armoured backs|Dos de main blindé
+ContextMenu|ContextMenu_DIY_Gear_Fitted|Combat fit|Coupe de combat
+ContextMenu|ContextMenu_DIY_Gear_Waxed|Wax against rain|Cirer contre la pluie
+ContextMenu|ContextMenu_DIY_Gear_ChinStrap|Chin strap|Jugulaire
+IG_UI|IGUI_DIY_Gear_SteelToes_Short|steel toes|bouts ferrés
+IG_UI|IGUI_DIY_Gear_Padding_Short|padded|renforcé
+IG_UI|IGUI_DIY_Gear_Gloves_Short|armoured|dos blindé
+IG_UI|IGUI_DIY_Gear_Fitted_Short|combat fit|coupe de combat
+IG_UI|IGUI_DIY_Gear_Waxed_Short|waxed|ciré
+IG_UI|IGUI_DIY_Gear_ChinStrap_Short|chin strap|jugulaire
+Tooltip|Tooltip_DIY_Gear_SteelToes|Stomps hit half again as hard. Slightly slower attacks.|Tes coups de pied au sol frappent moitié plus fort. Attaques légèrement plus lentes.
+Tooltip|Tooltip_DIY_Gear_Padding|Bite defense +15, scratch defense +25. Slower attacks.|Protection morsure +15, griffure +25. Attaques plus lentes.
+Tooltip|Tooltip_DIY_Gear_Gloves|Hands: bite defense +20, scratch defense +25. Slightly slower attacks.|Mains : protection morsure +20, griffure +25. Attaques un peu plus lentes.
+Tooltip|Tooltip_DIY_Gear_Fitted|Faster attacks. Bite and scratch defense -10.|Attaques plus rapides. Protection morsure et griffure -10.
+Tooltip|Tooltip_DIY_Gear_Waxed|Keeps out most rain and some wind. Warmer to wear in summer.|Arrête une bonne partie de la pluie et un peu le vent. Tient plus chaud en été.
+Tooltip|Tooltip_DIY_Gear_ChinStrap|Your headgear no longer falls off. Very slightly slower attacks.|Ton couvre-chef ne tombe plus. Attaques très légèrement plus lentes.
+Tooltip|Tooltip_DIY_Gear_Tool_hammer|Hammer|Marteau
+Tooltip|Tooltip_DIY_Gear_Tool_needle|Needle and thread|Aiguille et fil
+Tooltip|Tooltip_DIY_Gear_Replace|Replaces the current upgrade and loses its materials. Remove it first to recover some.|Remplace l'amélioration actuelle et perd ses matériaux. Retire-la d'abord pour en récupérer une partie.
+Tooltip|Tooltip_DIY_Gear_Level_Tailoring|Tailoring|Couture
+Tooltip|Tooltip_DIY_Gear_Level_Maintenance|Maintenance|Entretien
+Tooltip|Tooltip_DIY_Gear_Quality0|Basic work.|Travail simple.
+Tooltip|Tooltip_DIY_Gear_Quality1|Careful work (+): benefits a quarter stronger.|Travail soigné (+) : bénéfices un quart plus forts.
+Tooltip|Tooltip_DIY_Gear_Quality2|Master work (++): benefits half again as strong.|Travail de maître (++) : bénéfices moitié plus forts.
+ContextMenu|ContextMenu_DIY_Gear_Remove|Remove upgrade (recover half)|Retirer l'amélioration (récupère la moitié)
+ContextMenu|ContextMenu_DIY_Gear_Pockets|Sewn-on pockets|Poches cousues
+ContextMenu|ContextMenu_DIY_Gear_Frame|Carrying frame|Armature de portage
+IG_UI|IGUI_DIY_Gear_Pockets_Short|extra pockets|poches cousues
+IG_UI|IGUI_DIY_Gear_Frame_Short|framed|armature
+Tooltip|Tooltip_DIY_Gear_Pockets|Holds a fifth more. The load feels a little heavier.|Contient un cinquième de plus. La charge pèse un peu plus lourd.
+Tooltip|Tooltip_DIY_Gear_Frame|The load feels lighter. Holds 2 less.|La charge pèse moins lourd. Contient 2 de moins.
+Tooltip|Tooltip_DIY_Gear_Forged|Already forged: do this before the forge work.|Arme déjà forgée : à faire avant le travail de forge.
+ContextMenu|ContextMenu_DIY_Gear_Grip|Wrapped grip|Manche enveloppé
+ContextMenu|ContextMenu_DIY_Gear_Weighted|Weighted head|Tête lestée
+ContextMenu|ContextMenu_DIY_Gear_Serrated|Serrated edge|Lame dentelée
+IG_UI|IGUI_DIY_Gear_Grip_Short|wrapped|manche enveloppé
+IG_UI|IGUI_DIY_Gear_Weighted_Short|weighted|lestée
+IG_UI|IGUI_DIY_Gear_Serrated_Short|serrated|dentelée
+Tooltip|Tooltip_DIY_Gear_Grip|Faster swings. Pushes zombies back less.|Frappe plus vite. Repousse un peu moins les zombies.
+Tooltip|Tooltip_DIY_Gear_Weighted|Hits harder and pushes back much more. Slower and more tiring.|Frappe plus fort et repousse nettement plus. Plus lente et plus fatigante.
+Tooltip|Tooltip_DIY_Gear_Serrated|Cuts much deeper. Wears out faster.|Coupe nettement plus fort. S'use plus vite.
+ContextMenu|ContextMenu_DIY_Repair|Makeshift repair|Rafistoler
+Tooltip|Tooltip_DIY_Repair_Recovered|Wear removed|Usure effacée
+Tooltip|Tooltip_DIY_Repair_Risk|Risk of damaging it|Risque de l'abîmer
+IG_UI|IGUI_DIY_Repair_Done|It should hold.|Ça devrait tenir.
+IG_UI|IGUI_DIY_Repair_Failed|Botched. It is a bit more damaged.|Raté. C'est un peu plus abîmé.
+ContextMenu|ContextMenu_DIY_Gear_Treads|Grippy treads|Semelles crantées
+ContextMenu|ContextMenu_DIY_Gear_KneePads|Padded knees|Genouillères cousues
+IG_UI|IGUI_DIY_Gear_Treads_Short|grippy|crantées
+IG_UI|IGUI_DIY_Gear_KneePads_Short|padded knees|genouillères
+Tooltip|Tooltip_DIY_Gear_Treads|Parkour moves are 15% less tiring. Stomps hit a quarter weaker.|Les mouvements de parkour fatiguent 15 % de moins. Tes coups de pied au sol frappent un quart moins fort.
+Tooltip|Tooltip_DIY_Gear_KneePads|Falls hit 10% slower, and a landing roll hurts 40% less. Slightly slower attacks.|Tu touches le sol 10 % moins vite en tombant, et une roulade de réception blesse 40 % de moins. Attaques un peu plus lentes.

@@ -1,0 +1,23 @@
+# Creuset (KnoxForge_StationUI/KFUI_CruciblePanel.lua, ISKFMeltAction).
+ContextMenu|ContextMenu_KF_Melt|Melting|Fonte
+IG_UI|IGUI_KF_UI_TabCrucible|CRUCIBLE|CREUSET
+IG_UI|IGUI_KF_UI_CrucibleMelt|To melt|À fondre
+IG_UI|IGUI_KF_UI_CrucibleBath|Bath|Bain
+IG_UI|IGUI_KF_UI_CrucibleFuse|Alloys|Fusions
+IG_UI|IGUI_KF_UI_CrucibleMoulds|Moulds|Moules
+IG_UI|IGUI_KF_UI_CrucibleMeltOne|+1|+1
+IG_UI|IGUI_KF_UI_CrucibleMeltAll|+all|+tout
+IG_UI|IGUI_KF_UI_CrucibleMeltLine|x%1, %2 ingot each|×%1, %2 lingot chacun
+IG_UI|IGUI_KF_UI_CrucibleBathFull|bath full|bain plein
+IG_UI|IGUI_KF_UI_CrucibleNothingToMelt|Nothing meltable on you.|Rien à fondre sur vous.
+IG_UI|IGUI_KF_UI_CrucibleBathTotal|%1 / %2 ingots|%1 / %2 lingots
+IG_UI|IGUI_KF_UI_CrucibleBathEmpty|Bath empty.|Bain vide.
+IG_UI|IGUI_KF_UI_CrucibleAllIngots|All to ingots|Tout en lingots
+IG_UI|IGUI_KF_UI_CrucibleFuseOne|×1|×1
+IG_UI|IGUI_KF_UI_CrucibleFuseMax|×max (%1)|×max (%1)
+IG_UI|IGUI_KF_UI_CrucibleGives|%1 gives %2|%1 donne %2
+IG_UI|IGUI_KF_UI_CrucibleLvl|lvl %1|niv. %1
+IG_UI|IGUI_KF_UI_CrucibleCast|Cast|Couler
+IG_UI|IGUI_KF_UI_CrucibleCastCost|%1 ingot|%1 lingot
+IG_UI|IGUI_KF_UI_CrucibleWith|with %1|avec %1
+IG_UI|IGUI_KF_UI_CrucibleNoMould|Melt a metal to see its moulds.|Fondez un métal pour voir ses moules.

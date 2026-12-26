@@ -1,0 +1,117 @@
+module Base
+{
+    craftRecipe KF_Craft_Coat_Fire
+    {
+        time = 250,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = Making,
+        AllowBatchCraft = true,
+        Tooltip = Tooltip_item_KF_Coat_Fire,
+        inputs
+        {
+            item 2 [Base.KF_SulfurChunk],
+            item 2 tags[base:charcoal],
+            item 2 [Base.Twine],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_Coat_Fire,
+        }
+    }
+
+    craftRecipe KF_Craft_Coat_Poison
+    {
+        time = 200,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = Making,
+        AllowBatchCraft = true,
+        Tooltip = Tooltip_item_KF_Coat_Poison,
+        inputs
+        {
+            item 2 [Base.RatPoison],
+            item 1 [Base.KF_SulfurChunk],
+            item 1 [Base.Twine],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_Coat_Poison,
+        }
+    }
+
+    craftRecipe KF_Craft_Coat_Shock
+    {
+        time = 250,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = Making,
+        AllowBatchCraft = true,
+        Tooltip = Tooltip_item_KF_Coat_Shock,
+        inputs
+        {
+            item 1 [Base.Battery],
+            item 2 [Base.ElectricWire],
+            item 2 [Base.CopperScrap],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_Coat_Shock,
+        }
+    }
+
+    craftRecipe KF_Craft_Coat_Frost
+    {
+        time = 250,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = Making,
+        AllowBatchCraft = true,
+        Tooltip = Tooltip_item_KF_Coat_Frost,
+        inputs
+        {
+            item 3 [Base.Salt],
+            item 1 [Base.KF_ZincIngot],
+            item 1 [Base.Twine],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_Coat_Frost,
+        }
+    }
+
+    craftRecipe KF_Craft_Coat_Acid
+    {
+        time = 300,
+        SkillRequired = Blacksmith:4,
+        xpAward = Blacksmith:100,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = Making,
+        AllowBatchCraft = true,
+        Tooltip = Tooltip_item_KF_Coat_Acid,
+        inputs
+        {
+            item 3 [Base.KF_SulfurChunk],
+            item 1 [Base.Bleach],
+            item 1 [Base.Twine],
+            item 1 tags[base:metalworkingpliers;base:tongs] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_Coat_Acid,
+        }
+    }
+}

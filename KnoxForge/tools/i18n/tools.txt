@@ -1,0 +1,19 @@
+# Outils et barres ajoutes par metal (tools/gen_items.py, gen_recipes.py).
+ItemName|ItemName_Base.KF_TungstenAxe|Tungsten Axe|Hache en tungstène
+ItemName|ItemName_Base.KF_BronzeHammer|Bronze Hammer|Marteau en bronze
+ItemName|ItemName_Base.KF_TungstenHammer|Tungsten Smithing Hammer|Marteau de forge en tungstène
+ItemName|ItemName_Base.KF_BronzeChisel|Bronze Chisel|Burin en bronze
+ItemName|ItemName_Base.KF_TitaniumChisel|Titanium Chisel|Burin en titane
+ItemName|ItemName_Base.KF_TungstenChisel|Tungsten Chisel|Burin en tungstène
+ItemName|ItemName_Base.KF_StainlessBar|Stainless Steel Bar|Barre d'inox
+ItemName|ItemName_Base.KF_StainlessBarHalf|Stainless Steel Half Bar|Demi-barre d'inox
+ItemName|ItemName_Base.KF_StainlessBarQuarter|Stainless Steel Quarter Bar|Quart de barre d'inox
+Recipes|Recipe_KF_Forge_TungstenAxe|Axe (Tungsten)|Hache (tungstène)
+Recipes|Recipe_KF_Forge_BronzeHammer|Hammer (Bronze)|Marteau (bronze)
+Recipes|Recipe_KF_Forge_TungstenHammer|Smithing Hammer (Tungsten)|Marteau de forge (tungstène)
+Recipes|Recipe_KF_Forge_BronzeChisel|Chisel (Bronze)|Burin (bronze)
+Recipes|Recipe_KF_Forge_TitaniumChisel|Chisel (Titanium)|Burin (titane)
+Recipes|Recipe_KF_Forge_TungstenChisel|Chisel (Tungsten)|Burin (tungstène)
+Recipes|Recipe_KF_Bars_Stainless|Bar (Stainless Steel)|Barre (inox)
+Recipes|Recipe_KF_HalfBars_Stainless|Half Bar (Stainless Steel)|Demi-barre (inox)
+Recipes|Recipe_KF_QuarterBars_Stainless|Quarter Bar (Stainless Steel)|Quart de barre (inox)

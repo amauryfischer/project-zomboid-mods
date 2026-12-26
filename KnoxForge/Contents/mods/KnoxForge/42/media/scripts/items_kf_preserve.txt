@@ -1,0 +1,106 @@
+module Base
+{
+    item KF_RockSalt
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        DisplayName = Rock Salt,
+        Weight = 0.5,
+        Icon = Salt,
+        WorldStaticModel = Stone,
+        Tags = base:kfrocksalt,
+        Tooltip = Tooltip_item_KF_RockSalt,
+    }
+
+    item KF_DriedMeat
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        DisplayName = Dried Meat,
+        Weight = 0.15,
+        Icon = DehydratedMeatStick,
+        HungerChange = -18.0,
+        Calories = 290.0,
+        Proteins = 34.0,
+        Lipids = 7.0,
+        Carbohydrates = 0.0,
+        ThirstChange = 8,
+        FoodType = NoExplicit,
+        Tags = base:driedfood,
+        Tooltip = Tooltip_item_KF_DriedMeat,
+    }
+
+    item KF_SmokedMeat
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        DisplayName = Smoked Meat,
+        Weight = 0.2,
+        Icon = DehydratedMeatStick,
+        HungerChange = -26.0,
+        Calories = 380.0,
+        Proteins = 31.0,
+        Lipids = 18.0,
+        Carbohydrates = 0.0,
+        ThirstChange = 8,
+        FoodType = NoExplicit,
+        Tags = base:driedfood,
+        Tooltip = Tooltip_item_KF_SmokedMeat,
+    }
+
+    item KF_DriedFish
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        DisplayName = Dried Fish,
+        Weight = 0.12,
+        Icon = FishFillet,
+        HungerChange = -14.0,
+        Calories = 230.0,
+        Proteins = 38.0,
+        Lipids = 3.0,
+        Carbohydrates = 0.0,
+        ThirstChange = 8,
+        FoodType = NoExplicit,
+        Tags = base:driedfood,
+        Tooltip = Tooltip_item_KF_DriedFish,
+    }
+
+    item KF_SmokedFish
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        DisplayName = Smoked Fish,
+        Weight = 0.14,
+        Icon = FishFillet,
+        HungerChange = -20.0,
+        Calories = 300.0,
+        Proteins = 35.0,
+        Lipids = 11.0,
+        Carbohydrates = 0.0,
+        ThirstChange = 8,
+        FoodType = NoExplicit,
+        Tags = base:driedfood,
+        Tooltip = Tooltip_item_KF_SmokedFish,
+    }
+
+    item KF_SaltedMeat
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        DisplayName = Salted Meat,
+        Weight = 0.9,
+        Icon = Jar_Full,
+        HungerChange = -40.0,
+        Calories = 520.0,
+        Proteins = 42.0,
+        Lipids = 22.0,
+        Carbohydrates = 0.0,
+        ThirstChange = 8,
+        FoodType = NoExplicit,
+        DaysFresh = 30,
+        DaysTotallyRotten = 60,
+        Tags = base:preservedfood;base:driedfood,
+        Tooltip = Tooltip_item_KF_SaltedMeat,
+    }
+}

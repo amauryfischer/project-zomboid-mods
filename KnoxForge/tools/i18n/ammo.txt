@@ -1,0 +1,36 @@
+# Chaine de rechargement (tools/gen_kf_ammo.py).
+ItemName|ItemName_Base.KF_BulletMold|Bullet Mould|Moule à balles
+Tooltip|Tooltip_item_KF_BulletMold|Hinged iron mould. Pour lead in, tip the balls out, cast again.|Moule de fer à charnière. On y coule le plomb, on renverse, on recommence.
+ItemName|ItemName_Base.KF_CasePistol|Pistol Case|Douille de poing
+Tooltip|Tooltip_item_KF_CasePistol|Drawn brass, ready for a primer. Fits the five handgun calibres.|Laiton étiré, prêt à recevoir une amorce. Convient aux cinq calibres de poing.
+ItemName|ItemName_Base.KF_CaseRifle|Rifle Case|Douille de fusil
+Tooltip|Tooltip_item_KF_CaseRifle|A longer case with a thicker head: rifle pressures are not handgun pressures.|Une douille plus longue, à culot épais : la pression d'un fusil n'est pas celle d'un pistolet.
+ItemName|ItemName_Base.KF_CaseShotgun|Shotshell Hull|Douille de chasse
+Tooltip|Tooltip_item_KF_CaseShotgun|Brass head, paper body. Cheap, and it splits after a few reloads.|Culot de laiton, corps de papier. Peu cher, et ça se fend au bout de quelques recharges.
+ItemName|ItemName_Base.KF_Primer|Primer|Amorce
+Tooltip|Tooltip_item_KF_Primer|A copper cup with a pinch of powder. Without it the cartridge is inert.|Une coupelle de cuivre et une pincée de poudre. Sans elle la cartouche est inerte.
+ItemName|ItemName_Base.KF_LeadShot|Cast Shot|Plomb coulé
+Tooltip|Tooltip_item_KF_LeadShot|Lead balls straight from the mould, still warm.|Des balles de plomb sorties du moule, encore tièdes.
+Recipes|Recipe_KF_Craft_BulletMold|Bullet Mould|Moule à balles
+Recipes|Recipe_KF_Cast_LeadShot|Cast Shot|Couler du plomb
+Recipes|Recipe_KF_Draw_CasePistol|Draw Pistol Cases|Étirer des douilles de poing
+Recipes|Recipe_KF_Draw_CaseRifle|Draw Rifle Cases|Étirer des douilles de fusil
+Recipes|Recipe_KF_Draw_CaseShotgun|Roll Shotshell Hulls|Rouler des douilles de chasse
+Recipes|Recipe_KF_Craft_Primer|Primers|Amorces
+Recipes|Recipe_KF_Load_9mm|Load 9mm Rounds|Charger des cartouches 9 mm
+Recipes|Recipe_KF_Load_45|Load .45 Rounds|Charger des cartouches .45
+Recipes|Recipe_KF_Load_38|Load .38 Rounds|Charger des cartouches .38
+Recipes|Recipe_KF_Load_357|Load .357 Rounds|Charger des cartouches .357
+Recipes|Recipe_KF_Load_44|Load .44 Rounds|Charger des cartouches .44
+Recipes|Recipe_KF_Load_308|Load .308 Rounds|Charger des cartouches .308
+Recipes|Recipe_KF_Load_556|Load 5.56 Rounds|Charger des cartouches 5,56
+Recipes|Recipe_KF_Load_3030|Load .30-30 Rounds|Charger des cartouches .30-30
+Recipes|Recipe_KF_Load_Shotgun|Load Shotgun Shells|Charger des cartouches de chasse
+Recipes|Recipe_KF_Pull_Pistol|Pull Handgun Rounds|Démonter des cartouches de poing
+Recipes|Recipe_KF_Pull_Rifle|Pull Rifle Rounds|Démonter des cartouches de fusil
+Recipes|Recipe_KF_Pull_Shotgun|Pull Shotgun Shells|Démonter des cartouches de chasse
+Tooltip|Tooltip_craft_KF_Cast|Pour molten lead into the mould. One ingot is worth forty balls, and the mould survives the pour.|Couler du plomb fondu dans le moule. Un lingot vaut quarante balles, et le moule survit à la coulée.
+Tooltip|Tooltip_craft_KF_Case|Draw brass into cases over the horn. The alloy the foundry makes and nothing else uses.|Étirer du laiton en douilles sur la bigorne. L'alliage que la fonderie produit et que rien d'autre ne consomme.
+Tooltip|Tooltip_craft_KF_Primer|Copper cups charged with a pinch of powder. Handle them gently.|Des coupelles de cuivre chargées d'une pincée de poudre. À manipuler doucement.
+Tooltip|Tooltip_craft_KF_Load|Case, primer, shot and a measure of powder. The rounds come out identical to the ones the world drops, because they are the same rounds.|Douille, amorce, plomb et une mesure de poudre. Les cartouches sortent identiques à celles qu'on ramasse, parce que ce sont les mêmes.
+Tooltip|Tooltip_craft_KF_Pull|Take a cartridge apart instead of firing it: the case comes back whole, and the powder with it.|Démonter une cartouche plutôt que la tirer : la douille revient entière, et la poudre avec.

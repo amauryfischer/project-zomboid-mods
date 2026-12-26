@@ -1,0 +1,775 @@
+module Base
+{
+    craftRecipe KF_Vehicle_OldBrake1
+    {
+        time = 800,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.IronBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.OldBrake1,
+        }
+    }
+
+    craftRecipe KF_Vehicle_OldBrake2
+    {
+        time = 900,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.SteelBar;Base.KF_StainlessBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.OldBrake2,
+        }
+    }
+
+    craftRecipe KF_Vehicle_OldBrake3
+    {
+        time = 1000,
+        SkillRequired = Blacksmith:8,
+        xpAward = Blacksmith:180,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBar;Base.KF_TungstenSteelBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.OldBrake3,
+        }
+    }
+
+    craftRecipe KF_Vehicle_NormalBrake1
+    {
+        time = 800,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.IronBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.NormalBrake1,
+        }
+    }
+
+    craftRecipe KF_Vehicle_NormalBrake2
+    {
+        time = 900,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.SteelBar;Base.KF_StainlessBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.NormalBrake2,
+        }
+    }
+
+    craftRecipe KF_Vehicle_NormalBrake3
+    {
+        time = 1000,
+        SkillRequired = Blacksmith:8,
+        xpAward = Blacksmith:180,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBar;Base.KF_TungstenSteelBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.NormalBrake3,
+        }
+    }
+
+    craftRecipe KF_Vehicle_ModernBrake1
+    {
+        time = 900,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.IronBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.ModernBrake1,
+        }
+    }
+
+    craftRecipe KF_Vehicle_ModernBrake2
+    {
+        time = 1000,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.SteelBar;Base.KF_StainlessBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.ModernBrake2,
+        }
+    }
+
+    craftRecipe KF_Vehicle_ModernBrake3
+    {
+        time = 1100,
+        SkillRequired = Blacksmith:8,
+        xpAward = Blacksmith:180,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBar;Base.KF_TungstenSteelBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.ModernBrake3,
+        }
+    }
+
+    craftRecipe KF_Vehicle_NormalSuspension1
+    {
+        time = 900,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.IronBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.NormalSuspension1,
+        }
+    }
+
+    craftRecipe KF_Vehicle_NormalSuspension2
+    {
+        time = 1000,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.SteelBar;Base.KF_StainlessBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.NormalSuspension2,
+        }
+    }
+
+    craftRecipe KF_Vehicle_NormalSuspension3
+    {
+        time = 1100,
+        SkillRequired = Blacksmith:8,
+        xpAward = Blacksmith:180,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBar;Base.KF_TungstenSteelBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.NormalSuspension3,
+        }
+    }
+
+    craftRecipe KF_Vehicle_ModernSuspension1
+    {
+        time = 1000,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.IronBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.ModernSuspension1,
+        }
+    }
+
+    craftRecipe KF_Vehicle_ModernSuspension2
+    {
+        time = 1100,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.SteelBar;Base.KF_StainlessBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.ModernSuspension2,
+        }
+    }
+
+    craftRecipe KF_Vehicle_ModernSuspension3
+    {
+        time = 1200,
+        SkillRequired = Blacksmith:8,
+        xpAward = Blacksmith:180,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBar;Base.KF_TungstenSteelBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.ModernSuspension3,
+        }
+    }
+
+    craftRecipe KF_Vehicle_OldCarMuffler1
+    {
+        time = 700,
+        SkillRequired = MetalWelding:3,
+        xpAward = MetalWelding:80,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 2 [Base.SheetMetal],
+        }
+        outputs
+        {
+            item 1 Base.OldCarMuffler1,
+        }
+    }
+
+    craftRecipe KF_Vehicle_OldCarMuffler2
+    {
+        time = 800,
+        SkillRequired = MetalWelding:5,
+        xpAward = MetalWelding:120,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 3 [Base.SheetMetal],
+        }
+        outputs
+        {
+            item 1 Base.OldCarMuffler2,
+        }
+    }
+
+    craftRecipe KF_Vehicle_OldCarMuffler3
+    {
+        time = 900,
+        SkillRequired = MetalWelding:7,
+        xpAward = MetalWelding:160,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 2 [Base.KF_TitaniumSheet;Base.KF_StainlessSheet],
+        }
+        outputs
+        {
+            item 1 Base.OldCarMuffler3,
+        }
+    }
+
+    craftRecipe KF_Vehicle_NormalCarMuffler1
+    {
+        time = 700,
+        SkillRequired = MetalWelding:3,
+        xpAward = MetalWelding:80,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 2 [Base.SheetMetal],
+        }
+        outputs
+        {
+            item 1 Base.NormalCarMuffler1,
+        }
+    }
+
+    craftRecipe KF_Vehicle_NormalCarMuffler2
+    {
+        time = 800,
+        SkillRequired = MetalWelding:5,
+        xpAward = MetalWelding:120,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 3 [Base.SheetMetal],
+        }
+        outputs
+        {
+            item 1 Base.NormalCarMuffler2,
+        }
+    }
+
+    craftRecipe KF_Vehicle_NormalCarMuffler3
+    {
+        time = 900,
+        SkillRequired = MetalWelding:7,
+        xpAward = MetalWelding:160,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 2 [Base.KF_TitaniumSheet;Base.KF_StainlessSheet],
+        }
+        outputs
+        {
+            item 1 Base.NormalCarMuffler3,
+        }
+    }
+
+    craftRecipe KF_Vehicle_ModernCarMuffler1
+    {
+        time = 800,
+        SkillRequired = MetalWelding:3,
+        xpAward = MetalWelding:80,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 2 [Base.SheetMetal],
+        }
+        outputs
+        {
+            item 1 Base.ModernCarMuffler1,
+        }
+    }
+
+    craftRecipe KF_Vehicle_ModernCarMuffler2
+    {
+        time = 900,
+        SkillRequired = MetalWelding:5,
+        xpAward = MetalWelding:120,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 3 [Base.SheetMetal],
+        }
+        outputs
+        {
+            item 1 Base.ModernCarMuffler2,
+        }
+    }
+
+    craftRecipe KF_Vehicle_ModernCarMuffler3
+    {
+        time = 1000,
+        SkillRequired = MetalWelding:7,
+        xpAward = MetalWelding:160,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 2 [Base.KF_TitaniumSheet;Base.KF_StainlessSheet],
+        }
+        outputs
+        {
+            item 1 Base.ModernCarMuffler3,
+        }
+    }
+
+    craftRecipe KF_Vehicle_SmallGasTank1
+    {
+        time = 800,
+        SkillRequired = MetalWelding:3,
+        xpAward = MetalWelding:80,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 2 [Base.SheetMetal],
+        }
+        outputs
+        {
+            item 1 Base.SmallGasTank1,
+        }
+    }
+
+    craftRecipe KF_Vehicle_SmallGasTank2
+    {
+        time = 900,
+        SkillRequired = MetalWelding:5,
+        xpAward = MetalWelding:120,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 3 [Base.SheetMetal],
+        }
+        outputs
+        {
+            item 1 Base.SmallGasTank2,
+        }
+    }
+
+    craftRecipe KF_Vehicle_SmallGasTank3
+    {
+        time = 1000,
+        SkillRequired = MetalWelding:7,
+        xpAward = MetalWelding:160,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 2 [Base.KF_TitaniumSheet;Base.KF_StainlessSheet],
+        }
+        outputs
+        {
+            item 1 Base.SmallGasTank3,
+        }
+    }
+
+    craftRecipe KF_Vehicle_NormalGasTank1
+    {
+        time = 900,
+        SkillRequired = MetalWelding:3,
+        xpAward = MetalWelding:80,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 2 [Base.SheetMetal],
+        }
+        outputs
+        {
+            item 1 Base.NormalGasTank1,
+        }
+    }
+
+    craftRecipe KF_Vehicle_NormalGasTank2
+    {
+        time = 1000,
+        SkillRequired = MetalWelding:5,
+        xpAward = MetalWelding:120,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 3 [Base.SheetMetal],
+        }
+        outputs
+        {
+            item 1 Base.NormalGasTank2,
+        }
+    }
+
+    craftRecipe KF_Vehicle_NormalGasTank3
+    {
+        time = 1100,
+        SkillRequired = MetalWelding:7,
+        xpAward = MetalWelding:160,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 2 [Base.KF_TitaniumSheet;Base.KF_StainlessSheet],
+        }
+        outputs
+        {
+            item 1 Base.NormalGasTank3,
+        }
+    }
+
+    craftRecipe KF_Vehicle_BigGasTank1
+    {
+        time = 1000,
+        SkillRequired = MetalWelding:3,
+        xpAward = MetalWelding:80,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 2 [Base.SheetMetal],
+        }
+        outputs
+        {
+            item 1 Base.BigGasTank1,
+        }
+    }
+
+    craftRecipe KF_Vehicle_BigGasTank2
+    {
+        time = 1100,
+        SkillRequired = MetalWelding:5,
+        xpAward = MetalWelding:120,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 3 [Base.SheetMetal],
+        }
+        outputs
+        {
+            item 1 Base.BigGasTank2,
+        }
+    }
+
+    craftRecipe KF_Vehicle_BigGasTank3
+    {
+        time = 1200,
+        SkillRequired = MetalWelding:7,
+        xpAward = MetalWelding:160,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 2 [Base.KF_TitaniumSheet;Base.KF_StainlessSheet],
+        }
+        outputs
+        {
+            item 1 Base.BigGasTank3,
+        }
+    }
+
+    craftRecipe KF_Vehicle_Jack
+    {
+        time = 400,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.SteelBar;Base.KF_StainlessBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.Jack,
+        }
+    }
+
+    craftRecipe KF_Vehicle_LugWrench
+    {
+        time = 300,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = KnoxForgeAnvil;Forge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 6 tags[base:charcoal],
+            item 1 [Base.SteelBar;Base.KF_TitaniumBar],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.LugWrench,
+        }
+    }
+
+    craftRecipe KF_Vehicle_TirePump
+    {
+        time = 400,
+        SkillRequired = MetalWelding:4,
+        xpAward = MetalWelding:100,
+        Tags = AnySurfaceCraft,
+        category = KnoxForgeMetal,
+        timedAction = Welding_Surface,
+        Tooltip = Tooltip_craft_KF_VehiclePart,
+        inputs
+        {
+            item 1 [Base.BlowTorch] mode:keep flags[Prop1],
+            item 2 [Base.WeldingRods],
+            item 1 [Base.SheetMetal],
+        }
+        outputs
+        {
+            item 1 Base.TirePump,
+        }
+    }
+}

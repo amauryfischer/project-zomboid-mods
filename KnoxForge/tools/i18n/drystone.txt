@@ -1,0 +1,8 @@
+# Palier bas de construction en dur : alimente entierement par la chaine miniere.
+IG_UI|IGUI_KF_DryStoneWall|Dry Stone Wall|Mur en pierre sèche
+IG_UI|IGUI_KF_DryStoneDoorFrame|Dry Stone Door Frame|Cadre de porte en pierre sèche
+IG_UI|IGUI_KF_DryStoneWindowFrame|Dry Stone Window Frame|Cadre de fenêtre en pierre sèche
+Tooltip|Tooltip_craft_KF_DryStone|Stacked stone blocks, no mortar. Needs only a hammer, a chisel and blocks you cut yourself.|Des blocs de pierre empilés, sans mortier. Un marteau, un burin et des blocs que vous taillez vous-même suffisent.
+Tooltip|Tooltip_craft_KF_DryStoneFrame|A dry stone opening, ready for a vanilla wooden door or window.|Une ouverture en pierre sèche, prête à recevoir une porte ou une fenêtre en bois.
+IG_UI|IGUI_KF_DryStoneFloor|Dry Stone Floor|Sol en pierre sèche
+Tooltip|Tooltip_craft_KF_DryStoneFloor|Stone slabs laid flat. No kiln, no mortar: the floor that goes with the dry stone wall.|Des dalles de pierre posées à plat. Ni four ni mortier : le sol qui accompagne le mur en pierre sèche.

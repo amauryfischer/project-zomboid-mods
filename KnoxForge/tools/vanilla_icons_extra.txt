@@ -1,0 +1,10 @@
+# Icones du jeu de base que scan_vanilla_icons.sh ne voit pas.
+#
+# UI.pack est au format herite, sans nombre magique, et le parseur des paquets
+# le refuse ; une icone qui n'y figure que la, et qu'aucun objet vanilla ne
+# declare par Icon =, echappe aux deux balayages. Les quatre noms ci-dessous
+# sont dans ce cas. A verifier a l'oeil si l'un d'eux affiche un carre vide.
+Build_StickTable
+Coke
+Flint
+Hammer

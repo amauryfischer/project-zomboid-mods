@@ -1,0 +1,49 @@
+module Base
+{
+    xuiSkin default
+    {
+        entity ES_KF_Workshop
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_Workshop,
+            Icon = Build_StickTable,
+        }
+        entity ES_KF_Forge
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_Forge,
+            Icon = Build_PrimitiveFurnace,
+        }
+        entity ES_KF_Foundry
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_Foundry,
+            Icon = Build_SmeltingFurnace,
+            components
+            {
+                CraftBench
+                {
+                    LuaPanelClass = ISCraftBenchPanel,
+                    DisplayName = IGUI_KF_Tab_Bench,
+                    Icon = Build_SmeltingFurnace,
+                    Enabled = true,
+                    ListOrderZ = 1000,
+                }
+                CraftLogic
+                {
+                    LuaPanelClass = ISCraftLogicPanel,
+                    DisplayName = IGUI_KF_Tab_Melt,
+                    Icon = Build_FurnaceAdvanced,
+                    Enabled = true,
+                    ListOrderZ = 1100,
+                }
+            }
+        }
+        entity ES_KF_Anvil
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_KF_Anvil,
+            Icon = Build_ForgeAdvanced,
+        }
+    }
+}

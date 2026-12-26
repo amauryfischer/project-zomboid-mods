@@ -1,0 +1,67 @@
+module Base
+{
+    item KF_Coat_Fire
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        DisplayName = Incendiary Coating,
+        Weight = 0.4,
+        Icon = KF_Coat_Fire,
+        StaticModel = ClayJar,
+        WorldStaticModel = ClayJar,
+        Tags = base:kfcoat,
+        Tooltip = Tooltip_item_KF_Coat_Fire,
+    }
+
+    item KF_Coat_Poison
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        DisplayName = Poison Coating,
+        Weight = 0.4,
+        Icon = KF_Coat_Poison,
+        StaticModel = ClayJar,
+        WorldStaticModel = ClayJar,
+        Tags = base:kfcoat,
+        Tooltip = Tooltip_item_KF_Coat_Poison,
+    }
+
+    item KF_Coat_Shock
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        DisplayName = Shock Coating,
+        Weight = 0.4,
+        Icon = KF_Coat_Shock,
+        StaticModel = ClayJar,
+        WorldStaticModel = ClayJar,
+        Tags = base:kfcoat,
+        Tooltip = Tooltip_item_KF_Coat_Shock,
+    }
+
+    item KF_Coat_Frost
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        DisplayName = Freezing Coating,
+        Weight = 0.4,
+        Icon = KF_Coat_Frost,
+        StaticModel = ClayJar,
+        WorldStaticModel = ClayJar,
+        Tags = base:kfcoat,
+        Tooltip = Tooltip_item_KF_Coat_Frost,
+    }
+
+    item KF_Coat_Acid
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        DisplayName = Corrosive Coating,
+        Weight = 0.4,
+        Icon = KF_Coat_Acid,
+        StaticModel = ClayJar,
+        WorldStaticModel = ClayJar,
+        Tags = base:kfcoat,
+        Tooltip = Tooltip_item_KF_Coat_Acid,
+    }
+}

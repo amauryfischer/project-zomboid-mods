@@ -1,0 +1,12 @@
+# Palier cuivre : premier metal outille, entre la pierre et le bronze.
+ItemName|ItemName_Base.KF_CopperPickaxe|Copper Pickaxe|Pioche en cuivre
+ItemName|ItemName_Base.KF_CopperAxe|Copper Axe|Hache en cuivre
+ItemName|ItemName_Base.KF_CopperHammer|Copper Hammer|Marteau en cuivre
+ItemName|ItemName_Base.KF_CopperChisel|Copper Chisel|Burin en cuivre
+Recipes|Recipe_KF_Forge_CopperPickaxe|Pickaxe (Copper)|Pioche (cuivre)
+Recipes|Recipe_KF_Forge_CopperAxe|Axe (Copper)|Hache (cuivre)
+Recipes|Recipe_KF_Forge_CopperHammer|Hammer (Copper)|Marteau (cuivre)
+Recipes|Recipe_KF_Forge_CopperChisel|Chisel (Copper)|Burin (cuivre)
+Tooltip|Tooltip_item_KF_Pickaxe_Copper|Copper pickaxe. Reaches the same ore as stone and outlasts it. Copper is the first metal that can be hammered without tongs.|Pioche en cuivre. Atteint les mêmes minerais que la pierre et dure plus longtemps. Le cuivre est le premier métal qui se martèle sans pinces.
+Tooltip|Tooltip_item_KF_Axe_Copper|Copper axe. Fells trees faster than a stone axe; bronze cuts better still.|Hache en cuivre. Abat plus vite qu'une hache de pierre ; le bronze coupe encore mieux.
+Tooltip|Tooltip_item_KF_Hammer_Copper|Copper hammer. Does everything a stone hammer does at the anvil, and lasts far longer.|Marteau en cuivre. Fait tout ce qu'un marteau de pierre fait à l'enclume, et dure bien plus longtemps.

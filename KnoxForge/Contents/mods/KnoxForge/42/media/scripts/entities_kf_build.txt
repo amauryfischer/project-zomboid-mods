@@ -1,0 +1,831 @@
+module Base
+{
+    entity KF_IronCrate
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_IronCrate,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            health = 200,
+            skillBaseHealth = 20,
+            canBePadlocked = true,
+            face S
+            {
+                layer
+                {
+                    row = location_military_generic_01_0,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWoodenStructureMedium,
+            time = 50,
+            category = Furniture,
+            Tags = Carpentry,
+            NeedToBeLearn = true,
+            AutoLearnAll = Woodwork:2,
+            SkillRequired = Woodwork:2,
+            xpAward = Woodwork:60,
+            Tooltip = Tooltip_craft_crateDesc,
+            inputs
+            {
+                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
+                item 4 [Base.Plank],
+                item 4 [Base.Nails],
+                item 2 [Base.IronBar],
+            }
+        }
+    }
+
+    entity KF_SteelChest
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_SteelChest,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            health = 280,
+            skillBaseHealth = 30,
+            canBePadlocked = true,
+            face S
+            {
+                layer
+                {
+                    row = carpentry_02_104,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildMetalStructureMedium,
+            time = 50,
+            category = Furniture,
+            Tags = Welding,
+            NeedToBeLearn = true,
+            AutoLearnAll = MetalWelding:5,
+            SkillRequired = MetalWelding:5,
+            xpAward = MetalWelding:120,
+            Tooltip = Tooltip_craft_crateDesc,
+            inputs
+            {
+                item 4 [Base.BlowTorch] flags[DontRecordInput],
+                item 6 [Base.SteelBar],
+                item 4 [Base.WeldingRods] flags[DontRecordInput],
+            }
+        }
+    }
+
+    entity KF_TitaniumVault
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_TitaniumVault,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            health = 500,
+            skillBaseHealth = 60,
+            canBePadlocked = true,
+            face S
+            {
+                layer
+                {
+                    row = crafted_05_46,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildMetalStructureMedium,
+            time = 50,
+            category = Furniture,
+            Tags = Welding,
+            NeedToBeLearn = true,
+            AutoLearnAll = MetalWelding:8,
+            SkillRequired = MetalWelding:8,
+            xpAward = MetalWelding:180,
+            Tooltip = Tooltip_craft_crateDesc,
+            inputs
+            {
+                item 4 [Base.BlowTorch] flags[DontRecordInput],
+                item 8 [Base.KF_TitaniumBar],
+                item 4 [Base.WeldingRods] flags[DontRecordInput],
+            }
+        }
+    }
+
+    entity KF_ReinforcedWoodWall
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_ReinforcedWoodWall,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            LogicClass = WoodenWall,
+            health = 600,
+            skillBaseHealth = 30,
+            face W
+            {
+                layer
+                {
+                    row = walls_exterior_wooden_01_0,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = walls_exterior_wooden_01_1,
+                }
+            }
+            corner = walls_exterior_wooden_01_27,
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallHammer,
+            time = 200,
+            category = Carpentry,
+            SkillRequired = Woodwork:2,
+            xpAward = Woodwork:60,
+            Tooltip = Tooltip_craft_KF_ReinforcedWoodWall,
+            inputs
+            {
+                item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+                item 3 [Base.Plank],
+                item 4 [Base.Nails],
+                item 2 tags[base:barstock],
+            }
+        }
+    }
+
+    entity KF_DryStoneWall
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_DryStoneWall,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            LogicClass = WoodenWall,
+            health = 350,
+            skillBaseHealth = 60,
+            face W
+            {
+                layer
+                {
+                    row = walls_exterior_house_02_0,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = walls_exterior_house_02_1,
+                }
+            }
+            corner = walls_exterior_house_02_2,
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallHammer,
+            time = 200,
+            category = Masonry,
+            SkillRequired = Masonry:2,
+            xpAward = Masonry:60,
+            Tooltip = Tooltip_craft_KF_DryStone,
+            inputs
+            {
+                item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+                item 1 tags[base:crudechisel;base:masonschisel] mode:keep flags[Prop2;MayDegradeLight],
+                item 3 [Base.StoneBlock],
+            }
+        }
+    }
+
+    entity KF_DryStoneDoorFrame
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_DryStoneDoorFrame,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            LogicClass = WoodenWall,
+            health = 350,
+            skillBaseHealth = 60,
+            face W
+            {
+                layer
+                {
+                    row = walls_exterior_house_02_10,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = walls_exterior_house_02_11,
+                }
+            }
+            corner = walls_exterior_house_02_2,
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallHammer,
+            time = 200,
+            category = Masonry,
+            SkillRequired = Masonry:2,
+            xpAward = Masonry:60,
+            Tooltip = Tooltip_craft_KF_DryStoneFrame,
+            inputs
+            {
+                item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+                item 1 tags[base:crudechisel;base:masonschisel] mode:keep flags[Prop2;MayDegradeLight],
+                item 2 [Base.StoneBlock],
+            }
+        }
+    }
+
+    entity KF_DryStoneWindowFrame
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_DryStoneWindowFrame,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            LogicClass = WoodenWall,
+            health = 350,
+            skillBaseHealth = 60,
+            face W
+            {
+                layer
+                {
+                    row = walls_exterior_house_02_8,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = walls_exterior_house_02_9,
+                }
+            }
+            corner = walls_exterior_house_02_2,
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallHammer,
+            time = 200,
+            category = Masonry,
+            SkillRequired = Masonry:2,
+            xpAward = Masonry:60,
+            Tooltip = Tooltip_craft_KF_DryStoneFrame,
+            inputs
+            {
+                item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+                item 1 tags[base:crudechisel;base:masonschisel] mode:keep flags[Prop2;MayDegradeLight],
+                item 2 [Base.StoneBlock],
+            }
+        }
+    }
+
+    entity KF_StoneWall
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_StoneWall,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            LogicClass = WoodenWall,
+            health = 850,
+            skillBaseHealth = 100,
+            face W
+            {
+                layer
+                {
+                    row = walls_exterior_house_01_0,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = walls_exterior_house_01_1,
+                }
+            }
+            corner = walls_exterior_house_01_2,
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallNoTool,
+            time = 200,
+            category = Masonry,
+            SkillRequired = Masonry:6,
+            xpAward = Masonry:140,
+            Tooltip = Tooltip_craft_stoneWallDesc,
+            inputs
+            {
+                item 1 tags[base:masonstrowel] mode:keep flags[Prop1;MayDegradeLight],
+                item 1 tags[base:concrete] flags[DontRecordInput],
+                item 4 [Base.StoneBlock],
+            }
+        }
+    }
+
+    entity KF_MetalWall
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_MetalWall,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            LogicClass = WoodenWall,
+            health = 900,
+            skillBaseHealth = 30,
+            previousStage = WoodenWallFrame;MetalWallFrame;MetalWallLvl1;MetalWallLvl2,
+            face W
+            {
+                layer
+                {
+                    row = knoxforge_build_17,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = knoxforge_build_18,
+                }
+            }
+            corner = knoxforge_build_19,
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallMetal,
+            time = 200,
+            category = Welding,
+            NeedToBeLearn = true,
+            AutoLearnAll = MetalWelding:8,
+            SkillRequired = MetalWelding:8,
+            xpAward = MetalWelding:180,
+            Tooltip = Tooltip_craft_NeedsWallframeDesc,
+            inputs
+            {
+                item 2 [Base.BlowTorch] flags[DontRecordInput],
+                item 3 [Base.SteelBar],
+                item 2 [Base.WeldingRods] flags[DontRecordInput],
+            }
+        }
+    }
+
+    entity KF_BronzeWall
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_BronzeWall,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            LogicClass = WoodenWall,
+            health = 750,
+            skillBaseHealth = 25,
+            face W
+            {
+                layer
+                {
+                    row = knoxforge_build_4,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = knoxforge_build_5,
+                }
+            }
+            corner = knoxforge_build_6,
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallMetal,
+            time = 200,
+            category = Welding,
+            SkillRequired = MetalWelding:5,
+            xpAward = MetalWelding:120,
+            Tooltip = Tooltip_craft_KF_BronzeWall,
+            inputs
+            {
+                item 2 [Base.BlowTorch] flags[DontRecordInput],
+                item 2 [Base.KF_BronzeBar],
+                item 2 [Base.WeldingRods] flags[DontRecordInput],
+            }
+        }
+    }
+
+    entity KF_TitaniumWall
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_TitaniumWall,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            LogicClass = WoodenWall,
+            health = 1300,
+            skillBaseHealth = 45,
+            face W
+            {
+                layer
+                {
+                    row = knoxforge_build_9,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = knoxforge_build_10,
+                }
+            }
+            corner = knoxforge_build_11,
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallMetal,
+            time = 200,
+            category = Welding,
+            SkillRequired = MetalWelding:9,
+            xpAward = MetalWelding:200,
+            Tooltip = Tooltip_craft_KF_TitaniumWall,
+            inputs
+            {
+                item 2 [Base.BlowTorch] flags[DontRecordInput],
+                item 3 [Base.KF_TitaniumBar],
+                item 2 [Base.WeldingRods] flags[DontRecordInput],
+            }
+        }
+    }
+
+    entity KF_TungstenSteelWall
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_TungstenSteelWall,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            LogicClass = WoodenWall,
+            health = 1700,
+            skillBaseHealth = 60,
+            face W
+            {
+                layer
+                {
+                    row = knoxforge_build_14,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = knoxforge_build_15,
+                }
+            }
+            corner = knoxforge_build_16,
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallMetal,
+            time = 200,
+            category = Welding,
+            SkillRequired = MetalWelding:10,
+            xpAward = MetalWelding:220,
+            Tooltip = Tooltip_craft_KF_TungstenSteelWall,
+            inputs
+            {
+                item 3 [Base.BlowTorch] flags[DontRecordInput],
+                item 4 [Base.KF_TungstenSteelBar],
+                item 3 [Base.WeldingRods] flags[DontRecordInput],
+            }
+        }
+    }
+
+    entity KF_StoneBarricade
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_StoneBarricade,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            LogicClass = WoodenWall,
+            health = 2000,
+            skillBaseHealth = 50,
+            OnIsValid = BuildRecipeCode.barricade.OnIsValid,
+            TimedActionOnIsValid = BuildRecipeCode.barricade.TimedActionOnIsValid,
+            face W
+            {
+                layer
+                {
+                    row = knoxforge_build_0,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = knoxforge_build_1,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallHammer,
+            time = 200,
+            category = Barricades,
+            SkillRequired = Masonry:2,
+            xpAward = Masonry:60,
+            Tooltip = Tooltip_craft_KF_StoneBarricade,
+            inputs
+            {
+                item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+                item 1 tags[base:crudechisel;base:masonschisel] mode:keep flags[Prop2;MayDegradeLight],
+                item 2 [Base.StoneBlock],
+            }
+        }
+    }
+
+    entity KF_BronzeBarricade
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_BronzeBarricade,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            LogicClass = WoodenWall,
+            health = 3500,
+            skillBaseHealth = 90,
+            OnIsValid = BuildRecipeCode.barricade.OnIsValid,
+            TimedActionOnIsValid = BuildRecipeCode.barricade.TimedActionOnIsValid,
+            face W
+            {
+                layer
+                {
+                    row = knoxforge_build_2,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = knoxforge_build_3,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallMetal,
+            time = 200,
+            category = Barricades,
+            SkillRequired = MetalWelding:4,
+            xpAward = MetalWelding:100,
+            Tooltip = Tooltip_craft_KF_BronzeBarricade,
+            inputs
+            {
+                item 2 [Base.BlowTorch] flags[DontRecordInput],
+                item 3 [Base.KF_BronzeBar],
+                item 2 [Base.WeldingRods] flags[DontRecordInput],
+            }
+        }
+    }
+
+    entity KF_TitaniumBarricade
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_TitaniumBarricade,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            LogicClass = WoodenWall,
+            health = 7000,
+            skillBaseHealth = 175,
+            OnIsValid = BuildRecipeCode.barricade.OnIsValid,
+            TimedActionOnIsValid = BuildRecipeCode.barricade.TimedActionOnIsValid,
+            face W
+            {
+                layer
+                {
+                    row = knoxforge_build_7,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = knoxforge_build_8,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallMetal,
+            time = 200,
+            category = Barricades,
+            SkillRequired = MetalWelding:7,
+            xpAward = MetalWelding:160,
+            Tooltip = Tooltip_craft_KF_TitaniumBarricade,
+            inputs
+            {
+                item 3 [Base.BlowTorch] flags[DontRecordInput],
+                item 3 [Base.KF_TitaniumBar],
+                item 3 [Base.WeldingRods] flags[DontRecordInput],
+            }
+        }
+    }
+
+    entity KF_TungstenSteelBarricade
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_TungstenSteelBarricade,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            LogicClass = WoodenWall,
+            health = 9000,
+            skillBaseHealth = 225,
+            OnIsValid = BuildRecipeCode.barricade.OnIsValid,
+            TimedActionOnIsValid = BuildRecipeCode.barricade.TimedActionOnIsValid,
+            face W
+            {
+                layer
+                {
+                    row = knoxforge_build_12,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = knoxforge_build_13,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallMetal,
+            time = 200,
+            category = Barricades,
+            SkillRequired = MetalWelding:9,
+            xpAward = MetalWelding:200,
+            Tooltip = Tooltip_craft_KF_TungstenSteelBarricade,
+            inputs
+            {
+                item 4 [Base.BlowTorch] flags[DontRecordInput],
+                item 4 [Base.KF_TungstenSteelBar],
+                item 4 [Base.WeldingRods] flags[DontRecordInput],
+            }
+        }
+    }
+
+    entity KF_DryStoneFloor
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_DryStoneFloor,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            isThumpable = false,
+            OnIsValid = BuildRecipeCode.floor.OnIsValid,
+            OnCreate = BuildRecipeCode.floor.OnCreate,
+            face W
+            {
+                layer
+                {
+                    row = floors_exterior_tilesandstone_01_7,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildLowNoTool,
+            time = 150,
+            category = Masonry,
+            SkillRequired = Masonry:1,
+            xpAward = Masonry:40,
+            Tooltip = Tooltip_craft_KF_DryStoneFloor,
+            inputs
+            {
+                item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+                item 1 tags[base:crudechisel;base:masonschisel] mode:keep flags[Prop2;MayDegradeLight],
+                item 2 [Base.StoneBlock],
+            }
+        }
+    }
+
+    entity KF_MetalDoor
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_KF_MetalDoor,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            skillBaseHealth = 400,
+            BreakSound = BreakDoor,
+            face W
+            {
+                layer
+                {
+                    row = fixtures_doors_01_32,
+                }
+            }
+            face N
+            {
+                layer
+                {
+                    row = fixtures_doors_01_33,
+                }
+            }
+            face W_OPEN
+            {
+                layer
+                {
+                    row = fixtures_doors_01_34,
+                }
+            }
+            face N_OPEN
+            {
+                layer
+                {
+                    row = fixtures_doors_01_35,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWallMetal,
+            time = 200,
+            category = Welding,
+            SkillRequired = MetalWelding:8,
+            xpAward = MetalWelding:180,
+            Tooltip = Tooltip_craft_metalDoorDesc,
+            inputs
+            {
+                item 4 [Base.BlowTorch] flags[DontRecordInput],
+                item 5 [Base.SteelBar],
+                item 4 [Base.WeldingRods] flags[DontRecordInput],
+                item 2 [Base.Hinge],
+                item 1 [Base.Doorknob],
+            }
+        }
+    }
+}
+

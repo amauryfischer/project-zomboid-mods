@@ -1,0 +1,66 @@
+module Base
+{
+    item KF_BulletMold
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        DisplayName = Bullet Mould,
+        Weight = 1.2,
+        Icon = BulletMold,
+        ConditionMax = 80,
+        ConditionLowerChanceOneIn = 30,
+        WorldStaticModel = IronIngotMold,
+        Tags = base:kfbulletmold,
+        Tooltip = Tooltip_item_KF_BulletMold,
+    }
+
+    item KF_CasePistol
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        DisplayName = Pistol Case,
+        Weight = 0.004,
+        Icon = KF_CasePistol,
+        Tooltip = Tooltip_item_KF_CasePistol,
+    }
+
+    item KF_CaseRifle
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        DisplayName = Rifle Case,
+        Weight = 0.008,
+        Icon = KF_CaseRifle,
+        Tooltip = Tooltip_item_KF_CaseRifle,
+    }
+
+    item KF_CaseShotgun
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        DisplayName = Shotshell Hull,
+        Weight = 0.012,
+        Icon = KF_CaseShotgun,
+        Tooltip = Tooltip_item_KF_CaseShotgun,
+    }
+
+    item KF_Primer
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        DisplayName = Primer,
+        Weight = 0.001,
+        Icon = KF_Primer,
+        Tooltip = Tooltip_item_KF_Primer,
+    }
+
+    item KF_LeadShot
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        DisplayName = Cast Shot,
+        Weight = 0.006,
+        Icon = KF_LeadShot,
+        Tooltip = Tooltip_item_KF_LeadShot,
+    }
+}

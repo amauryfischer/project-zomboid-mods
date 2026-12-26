@@ -1,0 +1,1432 @@
+module Base
+{
+    /* ============================================================
+       CHIMIE DE FORTUNE — v3.2
+       ------------------------------------------------------------
+       Tout ce qui porte Tags = DIYChemBench ne se fabrique qu'a la
+       paillasse (entity DIY_ChemBench). Les procedes a chaud
+       consomment du charbon : la paillasse a un rechaud, pas une
+       prise de courant.
+       Les fluides Acid, CleaningLiquid et Dye sont declares en
+       vanilla et n'etaient utilises par aucune recette du jeu ;
+       cette famille est leur premier debouche.
+       Les recettes de paillasse sont reparties en quatre categories
+       (DIYReagents / DIYElectro / DIYFinishing / DIYPaint) : la
+       fenetre d'artisanat groupe par categorie, une seule aurait
+       donne une liste plate de 53 lignes.
+       ============================================================ */
+
+    /* ============================================================
+       OUTILLAGE — se fabrique a la main, avant la paillasse
+       ============================================================ */
+
+    /* Bocaux + goulot de bouteille + tubulure = de quoi chauffer et
+       transvaser sans se bruler. Prerequis de la paillasse. */
+    craftRecipe MakeChemGlassware
+    {
+        timedAction = Making_Surface,
+        time = 180,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Maintenance:15,
+        inputs
+        {
+            item 1 tags[base:sharpknife;base:smallfiles] mode:keep flags[Prop1;MayDegradeLight],
+            item 2 [Base.EmptyJar;Base.JarCrafted],
+            item 1 tags[base:glassbottle],
+            item 1 [Base.Straw2;Base.RubberHose;Base.MetalPipe],
+            item 1 tags[base:tape] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.DIY_ChemGlassware,
+        }
+    }
+
+    /* Meme resultat sans bocaux : un entonnoir et deux bouteilles. */
+    craftRecipe MakeChemGlasswareFromBottles
+    {
+        timedAction = SmashBottle,
+        time = 200,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = Maintenance:15,
+        inputs
+        {
+            item 1 tags[base:sharpknife;base:smallfiles] mode:keep flags[Prop1;MayDegradeLight],
+            item 3 tags[base:glassbottle] flags[ItemCount],
+            item 1 [Base.Funnel],
+            item 1 tags[base:tape] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.DIY_ChemGlassware,
+        }
+    }
+
+    /* Serpentin : un tube enroule refroidi a l'air. Sans lui, pas de
+       distillation — la vapeur repart dans la piece. */
+    craftRecipe MakeCondenser
+    {
+        timedAction = CraftWeapon1H,
+        time = 220,
+        Tags = AnySurfaceCraft,
+        category = DIY,
+        xpAward = MetalWelding:15,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet;base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.MetalPipe;Base.Pipe],
+            item 1 [Base.RubberHose;Base.ElectricWire],
+            item 2 [Base.ScrapMetal],
+        }
+        outputs
+        {
+            item 1 Base.DIY_Condenser,
+        }
+    }
+
+    /* Un bocal vide reste un bocal : on le rince et il repart au stock. */
+    craftRecipe RinseChemJar
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = DIY,
+        inputs
+        {
+            item 1 [Base.DIY_AcidJar;Base.DIY_SolventJar;Base.DIY_AlcoholJar;Base.DIY_DyeJar] mode:destroy flags[IsEmpty],
+            item 1 [*],
+            -fluid 0.3 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.EmptyJar,
+        }
+    }
+
+    /* ============================================================
+       EXTRACTION A CHAUD — chauffer un dechet pour en tirer un reactif
+       ============================================================ */
+
+    /* Le dentifrice est un abrasif doux : c'est litteralement sa
+       fonction. Chauffe, il perd son eau et devient une pate a polir. */
+    craftRecipe ExtractAbrasiveFromToothpaste
+    {
+        timedAction = MixingBowl,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 2 [Base.Toothpaste],
+        }
+        outputs
+        {
+            item 2 Base.DIY_AbrasivePaste,
+        }
+    }
+
+    /* Poudre de verre : l'abrasif du pauvre, plus mordant que le
+       dentifrice. Ne consomme aucun dentifrice, c'est justement la
+       voie de secours quand il n'y en a plus. */
+    craftRecipe GrindGlassIntoAbrasive
+    {
+        timedAction = MixingMortarPestle,
+        time = 240,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 4 [Base.BrokenGlass] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.2 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.DIY_AbrasivePaste,
+        }
+    }
+
+    /* Le savon garde sa glycerine : on la recupere en le refondant. */
+    craftRecipe ExtractGlycerinFromSoap
+    {
+        timedAction = MixingBowl,
+        time = 280,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 2 [Base.Soap2] mode:destroy flags[NotEmpty],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.DIY_CrudeGlycerin,
+        }
+    }
+
+    /* Meme produit a partir de graisse animale, quand il n'y a plus
+       un savon dans toute la ville. */
+    craftRecipe RenderGlycerinFromGrease
+    {
+        timedAction = MixingBowl,
+        time = 320,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 1 [Base.Quicklime],
+            item 1 [*],
+            -fluid 0.5 [AnimalGrease],
+        }
+        outputs
+        {
+            item 1 Base.DIY_CrudeGlycerin,
+        }
+    }
+
+    /* Une pile morte reste une enveloppe de zinc autour d'un noyau
+       de carbone. Les deux se recuperent, l'electricite non. */
+    craftRecipe SalvageZincFromBatteries
+    {
+        timedAction = DismantleElectrical,
+        time = 260,
+        Tags = DIYChemBench,
+        category = DIYElectro,
+        xpAward = Electricity:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 4 [Base.Battery] mode:destroy flags[HasNoUses;ItemCount],
+        }
+        outputs
+        {
+            item 2 Base.DIY_ZincStrip,
+            item 1 Base.DIY_CarbonPowder,
+            item 1 Base.ScrapMetal,
+        }
+    }
+
+    /* L'electrolyte d'une batterie de voiture est la source d'acide
+       la plus evidente d'un garage. */
+    craftRecipe LeachAcidFromCarBattery
+    {
+        timedAction = DismantleElectrical,
+        time = 400,
+        Tags = DIYChemBench,
+        category = DIYElectro,
+        xpAward = Electricity:20;Maintenance:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:screwdriver] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 [Base.CarBattery1;Base.CarBattery2;Base.CarBattery3] mode:destroy flags[HasNoUses],
+            item 2 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 2 Base.DIY_AcidJar,
+            item 3 Base.ScrapMetal,
+        }
+    }
+
+    /* A defaut de batterie : beaucoup de petites piles pour un seul bocal. */
+    craftRecipe LeachAcidFromBatteries
+    {
+        timedAction = DismantleElectrical,
+        time = 340,
+        Tags = DIYChemBench,
+        category = DIYElectro,
+        xpAward = Electricity:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 8 [Base.Battery] mode:destroy flags[HasNoUses;ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_AcidJar,
+        }
+    }
+
+    /* Charbon broye : pigment, filtre, matiere premiere d'encre. */
+    craftRecipe GrindCharcoalIntoCarbon
+    {
+        timedAction = MixingMortarPestle,
+        time = 160,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:6,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep flags[Prop1;MayDegradeLight],
+            item 3 [Base.Charcoal;Base.CharcoalCrafted],
+        }
+        outputs
+        {
+            item 2 Base.DIY_CarbonPowder,
+        }
+    }
+
+    /* Noir animal : de l'os calcine, plus fin que le charbon de bois. */
+    craftRecipe CalcineBoneIntoCarbon
+    {
+        timedAction = MixingMortarPestle,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 4 [Base.AnimalBone],
+        }
+        outputs
+        {
+            item 2 Base.DIY_CarbonPowder,
+        }
+    }
+
+    /* Noir de fumee : ce que laisse le caoutchouc quand il a fini
+       de bruler. Donne enfin un usage aux gommes et aux bouts de pneu. */
+    craftRecipe CollectSootFromRubber
+    {
+        timedAction = MixingBowl,
+        time = 240,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:6,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 3 [Base.TirePiece;Base.Eraser;Base.RubberBand] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.DIY_CarbonPowder,
+        }
+    }
+
+    /* Resine de pin fondue : la colle la plus ancienne du monde. */
+    craftRecipe RenderPineResinIntoGlue
+    {
+        timedAction = MixingBowl,
+        time = 280,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Woodwork:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 6 [Base.Pinecone] flags[ItemCount],
+            item 1 [Base.DIY_CarbonPowder],
+        }
+        outputs
+        {
+            item 1 Base.Glue,
+        }
+    }
+
+    /* Colle d'os : longue a faire, mais les os ne manquent pas. */
+    craftRecipe BoilBonesIntoGlue
+    {
+        timedAction = MixingBowl,
+        time = 420,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 5 [Base.AnimalBone] flags[ItemCount],
+            item 1 [*],
+            -fluid 1.0 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.Glue,
+        }
+    }
+
+    /* Un marqueur, c'est un feutre imbibe de teinture : on le presse. */
+    craftRecipe ExtractDyeFromMarkers
+    {
+        timedAction = MixingBowl,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 3 [Base.MarkerBlack;Base.MarkerBlue;Base.MarkerGreen;Base.MarkerRed] flags[ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_DyeJar,
+        }
+    }
+
+    /* Les crayons de cire fondent en un bain colore. */
+    craftRecipe ExtractDyeFromCrayons
+    {
+        timedAction = MixingBowl,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 4 [Base.Crayons] flags[ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_DyeJar,
+        }
+    }
+
+    /* Meme principe avec des stylos : le reservoir d'encre suffit. */
+    craftRecipe ExtractDyeFromPens
+    {
+        timedAction = MixingBowl,
+        time = 180,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:6,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 6 [Base.Pen] mode:destroy flags[ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_DyeJar,
+        }
+    }
+
+    /* Fleurs bouillies : le mod a deja toute une famille de recettes
+       au parfum, il fallait pouvoir en refaire. */
+    craftRecipe BoilFlowersIntoPerfume
+    {
+        timedAction = MixingBowl,
+        time = 360,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 8 [Base.Lavender;Base.LavenderPetalsDried;Base.Marigold;Base.MarigoldDried;Base.Chamomile;Base.ChamomileDried] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.3 [RubbingAlcohol],
+        }
+        outputs
+        {
+            item 2 Base.Perfume,
+        }
+    }
+
+    /* ============================================================
+       DISTILLATION — separer un fluide de son support
+       Toutes ces recettes exigent le serpentin.
+       ============================================================ */
+
+    /* N'importe quel alcool fort rend son alcool ; ce qui reste au
+       fond n'interesse personne. */
+    craftRecipe DistillSpiritsIntoAlcohol
+    {
+        timedAction = MakeCoffee,
+        time = 420,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:15,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 [Base.DIY_Condenser] mode:keep flags[Prop2],
+            item 1 tags[base:charcoal],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+            item 1 [*],
+            -fluid 1.0 categories[Alcoholic] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.DIY_AlcoholJar,
+        }
+    }
+
+    /* Un parfum, c'est surtout de l'alcool : le mod l'exploitait deja
+       comme desinfectant, autant pouvoir le purifier. */
+    craftRecipe DistillPerfumeIntoAlcohol
+    {
+        timedAction = MakeCoffee,
+        time = 380,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:15,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 [Base.DIY_Condenser] mode:keep flags[Prop2],
+            item 1 tags[base:charcoal],
+            item 5 [Base.Perfume;Base.Cologne] mode:destroy flags[NotEmpty;ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_AlcoholJar,
+        }
+    }
+
+    /* Le blanc correcteur est un solvant charge de pigment blanc :
+       on separe les deux. */
+    craftRecipe DistillCorrectionFluidIntoSolvent
+    {
+        timedAction = MakeCoffee,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 [Base.DIY_Condenser] mode:keep flags[Prop2],
+            item 1 tags[base:charcoal],
+            item 4 [Base.CorrectionFluid] mode:destroy flags[NotEmpty;ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_SolventJar,
+        }
+    }
+
+    craftRecipe DistillLighterFluidIntoSolvent
+    {
+        timedAction = MakeCoffee,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 [Base.DIY_Condenser] mode:keep flags[Prop2],
+            item 1 tags[base:charcoal],
+            item 2 [Base.LighterFluid] mode:destroy flags[NotEmpty;ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_SolventJar,
+        }
+    }
+
+    craftRecipe DistillBBQStarterIntoSolvent
+    {
+        timedAction = MakeCoffee,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 [Base.DIY_Condenser] mode:keep flags[Prop2],
+            item 1 tags[base:charcoal],
+            item 1 [Base.BBQStarterFluid] mode:destroy flags[NotEmpty],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_SolventJar,
+        }
+    }
+
+    /* Le fluide CleaningLiquid existe en vanilla et n'etait consomme
+       par aucune recette : le concentrer lui donne enfin un usage. */
+    craftRecipe ConcentrateCleanerIntoSolvent
+    {
+        timedAction = MakeCoffee,
+        time = 280,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 [Base.DIY_Condenser] mode:keep flags[Prop2],
+            item 1 tags[base:charcoal],
+            item 3 [Base.CleaningLiquid2] mode:destroy flags[NotEmpty;ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_SolventJar,
+        }
+    }
+
+    /* Essence de terebenthine : le solvant qu'on tire d'une foret. */
+    craftRecipe DistillPineResinIntoSolvent
+    {
+        timedAction = MakeCoffee,
+        time = 400,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Woodwork:12;Maintenance:8,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 [Base.DIY_Condenser] mode:keep flags[Prop2],
+            item 1 tags[base:charcoal],
+            item 10 [Base.Pinecone] flags[ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_SolventJar,
+        }
+    }
+
+    /* Vinaigre reduit : un acide faible, mais un acide. */
+    craftRecipe ConcentrateVinegarIntoAcid
+    {
+        timedAction = MakeCoffee,
+        time = 360,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 [Base.DIY_Condenser] mode:keep flags[Prop2],
+            item 1 tags[base:charcoal],
+            item 3 [Base.Vinegar2;Base.Vinegar_Jug;Base.RiceVinegar;Base.BalsamicVinegar] mode:destroy flags[NotEmpty;ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_AcidJar,
+        }
+    }
+
+    /* ============================================================
+       DEBOUCHES — ABRASIF
+       ============================================================ */
+
+    /* Le metal "inutilisable" du jeu n'est que du metal rouille :
+       une fois poli il redevient de la ferraille exploitable. */
+    craftRecipe PolishRustedMetal
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYFinishing,
+        xpAward = MetalWelding:10,
+        inputs
+        {
+            item 3 [Base.UnusableMetal] flags[ItemCount],
+            item 1 [Base.DIY_AbrasivePaste],
+            item 1 [*],
+            -fluid 0.3 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.ScrapMetal,
+        }
+    }
+
+    /* Un tesson poli assez longtemps devient une lentille. */
+    craftRecipe GrindLensFromGlass
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 500,
+        Tags = DIYChemBench,
+        category = DIYFinishing,
+        xpAward = Maintenance:25,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 3 [Base.BrokenGlass] flags[ItemCount],
+            item 2 [Base.DIY_AbrasivePaste] flags[ItemCount],
+            item 1 [Base.ScrapMetal],
+        }
+        outputs
+        {
+            item 1 Base.MagnifyingGlass,
+        }
+    }
+
+    /* Tessons ressoudes puis surfaces : une vitre de recuperation. */
+    craftRecipe PolishGlassIntoPanel
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 320,
+        Tags = DIYChemBench,
+        category = DIYFinishing,
+        xpAward = Maintenance:15,
+        inputs
+        {
+            item 5 [Base.BrokenGlass] flags[ItemCount],
+            item 1 [Base.DIY_AbrasivePaste],
+            item 1 tags[base:glue],
+        }
+        outputs
+        {
+            item 1 Base.GlassPanel,
+        }
+    }
+
+    /* Ferraille aplanie et decapee : une petite tole propre. */
+    craftRecipe PolishScrapIntoSheetMetal
+    {
+        timedAction = HammerMetalStanding,
+        time = 260,
+        Tags = DIYChemBench,
+        category = DIYFinishing,
+        xpAward = MetalWelding:12,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:mallet] mode:keep flags[Prop1;MayDegradeLight],
+            item 4 [Base.ScrapMetal] flags[ItemCount],
+            item 1 [Base.DIY_AbrasivePaste],
+        }
+        outputs
+        {
+            item 1 Base.SmallSheetMetal,
+        }
+    }
+
+    /* Des contacts oxydes ne conduisent plus rien : ponces et
+       ressoudes, la carcasse redevient un recepteur. */
+    craftRecipe CleanElectronicContacts
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 340,
+        Tags = DIYChemBench,
+        category = DIYElectro,
+        xpAward = Electricity:25,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 3 [Base.ElectronicsScrap] flags[ItemCount],
+            item 1 [Base.DIY_AbrasivePaste],
+            item 1 [Base.DIY_SolderFlux],
+            item 2 [Base.ElectricWire] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.RadioReceiver,
+        }
+    }
+
+    /* ============================================================
+       DEBOUCHES — SOLVANT
+       ============================================================ */
+
+    /* Le solvant dissout l'adhesif du ruban : il reste la colle. */
+    craftRecipe DissolveTapeIntoGlue
+    {
+        timedAction = MixingBowl,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 2 [Base.DuctTape;Base.Scotchtape;Base.FiberglassTape] mode:destroy flags[NotEmpty;ItemCount],
+            item 1 [*],
+            -fluid 0.5 [CleaningLiquid],
+        }
+        outputs
+        {
+            item 1 Base.Glue,
+        }
+    }
+
+    /* Plastique dissous dans son solvant : le ciment a maquettes. */
+    craftRecipe DissolvePlasticIntoCement
+    {
+        timedAction = MixingBowl,
+        time = 220,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 4 [Base.Comb;Base.PlasticTray;Base.Straw2;Base.Eraser;Base.PokerChips] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 [CleaningLiquid],
+        }
+        outputs
+        {
+            item 1 Base.Glue,
+        }
+    }
+
+    /* Degraissage : le mod nettoie deja les chiffons a l'eau et au
+       parfum, le solvant fait le lot d'un coup. */
+    craftRecipe DegreaseDirtyCloth
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 160,
+        Tags = DIYChemBench,
+        category = DIYFinishing,
+        xpAward = Tailoring:10,
+        inputs
+        {
+            item 4 [Base.BandageDirty;Base.DenimStripsDirty;Base.LeatherStripsDirty;Base.RippedSheetsDirty] mode:destroy flags[ItemCount] mappers[diyDirtyCloth],
+            item 1 [*],
+            -fluid 0.4 [CleaningLiquid],
+        }
+        outputs
+        {
+            item 4 mapper:diyDirtyCloth,
+        }
+        itemMapper diyDirtyCloth
+        {
+            Base.Bandage = Base.BandageDirty,
+            Base.DenimStrips = Base.DenimStripsDirty,
+            Base.LeatherStrips = Base.LeatherStripsDirty,
+            Base.RippedSheets = Base.RippedSheetsDirty,
+        }
+    }
+
+    /* Le fond seche d'un pot vide se redissout : trois bidons rinces
+       redonnent un pot. Un multiplicateur de peinture aurait boucle
+       sur lui-meme, celui-ci consomme des pots. */
+    craftRecipe RecoverPaintFromEmptyBuckets
+    {
+        timedAction = MixingBucket,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 3 [Base.PaintbucketEmpty] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.4 [CleaningLiquid],
+        }
+        outputs
+        {
+            item 1 Base.PaintGrey,
+        }
+    }
+
+    /* Noir de carbone en suspension : de l'encre. */
+    craftRecipe MakeInkFromCarbon
+    {
+        timedAction = MixingBowl,
+        time = 160,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 1 [Base.DIY_CarbonPowder],
+            item 1 [Base.DIY_CrudeGlycerin],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+            item 1 [*],
+            -fluid 0.2 [CleaningLiquid],
+        }
+        outputs
+        {
+            item 1 Base.DIY_DyeJar,
+        }
+    }
+
+    /* Meme pigment, plus de liant : de la peinture noire. */
+    craftRecipe MakeBlackPaintFromCarbon
+    {
+        timedAction = MixingBowl,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 2 [Base.DIY_CarbonPowder] flags[ItemCount],
+            item 1 [Base.PaintbucketEmpty],
+            item 1 [*],
+            -fluid 0.5 [CleaningLiquid],
+        }
+        outputs
+        {
+            item 1 Base.PaintBlack,
+        }
+    }
+
+    /* Un baton de bois fendu autour d'une mine de carbone comprimee. */
+    craftRecipe MakeCharcoalPencil
+    {
+        timedAction = SharpenStakeWood,
+        time = 140,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Woodwork:6,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.DIY_CarbonPowder],
+            item 1 [Base.WoodenStick2;Base.Twigs],
+            item 1 tags[base:glue],
+        }
+        outputs
+        {
+            item 2 Base.Pencil,
+        }
+    }
+
+    /* ============================================================
+       DEBOUCHES — ACIDE
+       ============================================================ */
+
+    /* Decapage : plus rapide que le polissage, et ca mange la rouille
+       jusqu'au fond. */
+    craftRecipe PickleRustedMetal
+    {
+        timedAction = MixingBucket,
+        time = 240,
+        Tags = DIYChemBench,
+        category = DIYFinishing,
+        xpAward = MetalWelding:12,
+        inputs
+        {
+            item 4 [Base.UnusableMetal] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 [Acid],
+        }
+        outputs
+        {
+            item 3 Base.ScrapMetal,
+        }
+    }
+
+    /* Flux de soudure : ce qui empeche la soudure de perler. */
+    craftRecipe MakeSolderFlux
+    {
+        timedAction = MixingBowl,
+        time = 220,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Electricity:15,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 [Base.DIY_ZincStrip],
+            item 1 [*],
+            -fluid 0.5 [Acid],
+        }
+        outputs
+        {
+            item 1 Base.DIY_SolderFlux,
+        }
+    }
+
+    /* Gravure d'une plaque : le cuivre non protege part, le circuit reste. */
+    craftRecipe EtchCircuitBoard
+    {
+        timedAction = MixingBowl,
+        time = 420,
+        Tags = DIYChemBench,
+        category = DIYElectro,
+        xpAward = Electricity:30,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 4 [Base.ElectronicsScrap] flags[ItemCount],
+            item 1 [Base.DIY_SolderFlux],
+            item 3 [Base.ElectricWire] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.3 [Acid],
+        }
+        outputs
+        {
+            item 1 Base.ScannerModule,
+        }
+    }
+
+    /* Une batterie de voiture vide n'est pas morte : elle a soif. */
+    craftRecipe ReviveCarBattery
+    {
+        timedAction = EmptyPan,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYElectro,
+        xpAward = Electricity:25,
+        inputs
+        {
+            item 1 [Base.CarBattery1;Base.CarBattery2;Base.CarBattery3] mode:destroy flags[HasNoUses] mappers[diyCarBattery],
+            item 1 [*],
+            -fluid 1.0 [Acid],
+        }
+        outputs
+        {
+            item 1 mapper:diyCarBattery,
+        }
+        itemMapper diyCarBattery
+        {
+            Base.CarBattery1 = Base.CarBattery1,
+            Base.CarBattery2 = Base.CarBattery2,
+            Base.CarBattery3 = Base.CarBattery3,
+        }
+    }
+
+    /* Les copeaux d'aluminium refondus en un lingot exploitable. */
+    craftRecipe DissolveAluminumFragments
+    {
+        timedAction = MixingBucket,
+        time = 220,
+        Tags = DIYChemBench,
+        category = DIYFinishing,
+        xpAward = MetalWelding:12,
+        inputs
+        {
+            item 5 [Base.AluminumFragments] flags[ItemCount],
+            item 1 [*],
+            -fluid 0.3 [Acid],
+        }
+        outputs
+        {
+            item 1 Base.Aluminum,
+        }
+    }
+
+    /* Zinc, carbone, acide, un bocal : la pile la plus simple qui soit.
+       Le mod demonte des piles depuis toujours, il peut enfin en faire. */
+    craftRecipe MakeGalvanicCell
+    {
+        timedAction = MakingElectrical,
+        time = 380,
+        Tags = DIYChemBench,
+        category = DIYElectro,
+        xpAward = Electricity:30,
+        inputs
+        {
+            item 2 [Base.DIY_ZincStrip] flags[ItemCount],
+            item 2 [Base.DIY_CarbonPowder] flags[ItemCount],
+            item 2 [Base.ElectricWire] flags[ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+            item 1 [*],
+            -fluid 0.5 [Acid],
+        }
+        outputs
+        {
+            item 2 Base.Battery,
+        }
+    }
+
+    /* ============================================================
+       DEBOUCHES — GLYCERINE
+       ============================================================ */
+
+    /* Chaux + corps gras = savon. Le seul moyen d'en refaire dans le jeu. */
+    craftRecipe MakeSoapFromGlycerin
+    {
+        timedAction = MixingBowl,
+        time = 320,
+        Tags = DIYChemBench,
+        category = DIYFinishing,
+        xpAward = Maintenance:15,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 2 [Base.DIY_CrudeGlycerin] flags[ItemCount],
+            item 1 [Base.Quicklime],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.Soap2,
+        }
+    }
+
+    /* Le cuir se craquelle en sechant : la glycerine le rend souple. */
+    craftRecipe ConditionLeatherStrips
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 240,
+        Tags = DIYChemBench,
+        category = DIYFinishing,
+        xpAward = Tailoring:12,
+        inputs
+        {
+            item 4 [Base.LeatherStripsDirty] mode:destroy flags[ItemCount],
+            item 1 [Base.DIY_CrudeGlycerin],
+            item 1 [*],
+            -fluid 0.3 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 4 Base.LeatherStrips,
+        }
+    }
+
+    /* La glycerine fixe le pigment : la teinture tient enfin en bidon. */
+    craftRecipe StabilizeDyeIntoIndustrialDye
+    {
+        timedAction = MixingBowl,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 1 [Base.DIY_CrudeGlycerin],
+            item 1 [*],
+            -fluid 1.0 [Dye] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.IndustrialDye,
+        }
+    }
+
+    /* ============================================================
+       DEBOUCHES — TEINTURE ET CHAUX
+       ============================================================ */
+
+    /* La couleur du marqueur decide la couleur du pot. */
+    craftRecipe MakePaintFromMarkers
+    {
+        timedAction = MixingBowl,
+        time = 220,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 4 [Base.MarkerBlack;Base.MarkerBlue;Base.MarkerGreen;Base.MarkerRed] mode:destroy flags[ItemCount] mappers[diyMarkerColor],
+            item 1 [Base.PaintbucketEmpty],
+            item 1 [*],
+            -fluid 0.5 [CleaningLiquid],
+        }
+        outputs
+        {
+            item 1 mapper:diyMarkerColor,
+        }
+        itemMapper diyMarkerColor
+        {
+            Base.PaintBlack = Base.MarkerBlack,
+            Base.PaintBlue = Base.MarkerBlue,
+            Base.PaintGreen = Base.MarkerGreen,
+            Base.PaintRed = Base.MarkerRed,
+        }
+    }
+
+    /* Lait de chaux : la peinture blanche des fermes, avant la chimie. */
+    craftRecipe MakeWhitewashPaint
+    {
+        timedAction = MixingBucket,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 2 [Base.Quicklime] flags[ItemCount],
+            item 1 [Base.PaintbucketEmpty],
+            item 1 [*],
+            -fluid 1.0 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.PaintWhite,
+        }
+    }
+
+    /* Une bombe vide se recharge : teinture, liant, et ca repart.
+       Le mod sait deja taguer les murs au rouge a levres. */
+    craftRecipe MakeSprayPaintFromDye
+    {
+        timedAction = MixingBowl,
+        time = 240,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 1 tags[base:aerosol] mode:destroy flags[HasNoUses],
+            item 1 [Base.DIY_CrudeGlycerin],
+            item 1 [*],
+            -fluid 0.5 [Dye] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.SprayPaint,
+        }
+    }
+
+    /* Teinture diluee dans un support gras : de la coloration. */
+    craftRecipe MakeHairDyeFromDye
+    {
+        timedAction = MixingBowl,
+        time = 180,
+        Tags = DIYChemBench,
+        category = DIYPaint,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 1 [Base.DIY_CrudeGlycerin],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+            item 1 [*],
+            -fluid 0.5 [Dye] mode:mixture,
+        }
+        outputs
+        {
+            item 1 Base.HairDyeCommon,
+        }
+    }
+
+    /* ============================================================
+       DEBOUCHES — ELECTRONIQUE SOUDEE
+       ============================================================ */
+
+    craftRecipe SolderSpeakerFromScrap
+    {
+        timedAction = MakingElectrical,
+        time = 320,
+        Tags = DIYChemBench,
+        category = DIYElectro,
+        xpAward = Electricity:25,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 3 [Base.ElectronicsScrap] flags[ItemCount],
+            item 1 [Base.DIY_SolderFlux],
+            item 1 [Base.DIY_ZincStrip],
+            item 2 [Base.ElectricWire] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.Speaker,
+        }
+    }
+
+    craftRecipe SolderMicrophoneFromScrap
+    {
+        timedAction = MakingElectrical,
+        time = 320,
+        Tags = DIYChemBench,
+        category = DIYElectro,
+        xpAward = Electricity:25,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 3 [Base.ElectronicsScrap] flags[ItemCount],
+            item 1 [Base.DIY_SolderFlux],
+            item 1 [Base.DIY_AbrasivePaste],
+            item 2 [Base.ElectricWire] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.Microphone,
+        }
+    }
+
+    craftRecipe SolderAmplifierFromScrap
+    {
+        timedAction = MakingElectrical,
+        time = 420,
+        Tags = DIYChemBench,
+        category = DIYElectro,
+        xpAward = Electricity:35,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 5 [Base.ElectronicsScrap] flags[ItemCount],
+            item 1 [Base.DIY_SolderFlux],
+            item 1 [Base.SmallSheetMetal],
+            item 4 [Base.ElectricWire] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.Amplifier,
+        }
+    }
+
+    craftRecipe SolderTransmitterFromScrap
+    {
+        timedAction = MakingElectrical,
+        time = 480,
+        Tags = DIYChemBench,
+        category = DIYElectro,
+        xpAward = Electricity:40,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[Prop1;MayDegradeLight],
+            item 6 [Base.ElectronicsScrap] flags[ItemCount],
+            item 1 [Base.DIY_SolderFlux],
+            item 1 [Base.DIY_ZincStrip],
+            item 4 [Base.ElectricWire] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.RadioTransmitter,
+        }
+    }
+
+    /* ============================================================
+       v3.3 — NOUVEAUX INTRANTS
+       ------------------------------------------------------------
+       Six entrees supplementaires branchees sur les chaines qui
+       existent deja (alcool, colle, solvant, abrasif) plutot que sur
+       de nouveaux produits.
+       ============================================================ */
+
+    /* Une lingette imbibee garde son alcool tant qu'elle est
+       emballee : dix suffisent a remplir un bocal. */
+    craftRecipe WringAlcoholFromWipes
+    {
+        timedAction = MixingBowl,
+        time = 180,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 10 [Base.AlcoholWipes] mode:destroy flags[ItemCount],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_AlcoholJar,
+        }
+    }
+
+    craftRecipe ConcentrateDisinfectantIntoAlcohol
+    {
+        timedAction = MakeCoffee,
+        time = 380,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 [Base.DIY_Condenser] mode:keep flags[Prop2],
+            item 2 [Base.Disinfectant] mode:destroy flags[NotEmpty;ItemCount],
+            item 1 tags[base:charcoal],
+            item 1 [Base.EmptyJar;Base.JarCrafted],
+        }
+        outputs
+        {
+            item 1 Base.DIY_AlcoholJar,
+        }
+    }
+
+    /* Colle de poisson : la plus vieille colle forte connue, et la
+       seule que des abats donnent sans materiel. */
+    craftRecipe BoilFishGutsIntoGlue
+    {
+        timedAction = MixingBowl,
+        time = 300,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:12,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 tags[base:charcoal],
+            item 4 [Base.FishGuts] mode:destroy flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 2 Base.Glue,
+        }
+    }
+
+    craftRecipe ThinEpoxyIntoGlue
+    {
+        timedAction = MixingBowl,
+        time = 160,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 1 [Base.DIY_ChemGlassware] mode:keep flags[Prop1],
+            item 1 [Base.Epoxy] mode:destroy flags[NotEmpty],
+            item 1 [*],
+            -fluid 0.4 [CleaningLiquid],
+        }
+        outputs
+        {
+            item 3 Base.Glue,
+        }
+    }
+
+    craftRecipe PolishBrassScrap
+    {
+        timedAction = ScrubClothWithSoap,
+        time = 220,
+        Tags = DIYChemBench,
+        category = DIYFinishing,
+        xpAward = MetalWelding:10,
+        inputs
+        {
+            item 4 [Base.BrassScrap] mode:destroy flags[ItemCount],
+            item 1 [Base.DIY_AbrasivePaste],
+        }
+        outputs
+        {
+            item 3 Base.ScrapMetal,
+        }
+    }
+
+    /* La litiere agglomerante est de l'argile : trempee, elle
+       redevient une pate a modeler utilisable au four. */
+    craftRecipe ReclaimClayFromLitter
+    {
+        timedAction = MixingBucket,
+        time = 200,
+        Tags = DIYChemBench,
+        category = DIYReagents,
+        xpAward = Pottery:10,
+        inputs
+        {
+            item 3 [Base.Clitter] mode:destroy flags[ItemCount],
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 3 Base.Clay,
+        }
+    }
+}

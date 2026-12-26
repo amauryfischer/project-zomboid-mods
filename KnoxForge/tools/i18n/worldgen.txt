@@ -1,0 +1,18 @@
+IG_UI|IGUI_KF_Deposit_KF_StoneDeposit|Rock|Rocher
+IG_UI|IGUI_KF_Deposit_KF_CoalSeam|Coal Seam|Veine de charbon
+IG_UI|IGUI_KF_Deposit_KF_CopperVein|Copper Vein|Filon de cuivre
+IG_UI|IGUI_KF_Deposit_KF_TinVein|Tin Vein|Filon d'étain
+IG_UI|IGUI_KF_Deposit_KF_IronVein|Iron Vein|Filon de fer
+IG_UI|IGUI_KF_Deposit_KF_SulfurDeposit|Sulfur Deposit|Gisement de soufre
+IG_UI|IGUI_KF_Deposit_KF_ZincVein|Zinc Vein|Filon de zinc
+IG_UI|IGUI_KF_Deposit_KF_LeadVein|Lead Vein|Filon de plomb
+IG_UI|IGUI_KF_Deposit_KF_NickelVein|Nickel Vein|Filon de nickel
+IG_UI|IGUI_KF_Deposit_KF_SilverVein|Silver Vein|Filon d'argent
+IG_UI|IGUI_KF_Deposit_KF_AluminumVein|Aluminum Vein|Filon d'aluminium
+IG_UI|IGUI_KF_Deposit_KF_GoldVein|Gold Vein|Filon d'or
+IG_UI|IGUI_KF_Deposit_KF_GemDeposit|Gem-bearing Rock|Roche à gemmes
+IG_UI|IGUI_KF_Deposit_KF_TitaniumVein|Titanium Vein|Filon de titane
+IG_UI|IGUI_KF_Deposit_KF_TungstenVein|Tungsten Vein|Filon de tungstène
+ContextMenu|ContextMenu_KF_Mine_Named|Mine: %1|Miner : %1
+Sandbox|Sandbox_KnoxForge_RemoteOreEnabled|Realistic ore geography|Géographie réaliste des minerais
+Sandbox|Sandbox_KnoxForge_RemoteOreEnabled_tooltip|Rare metals and gems only spawn far from towns and deep in the forest. Disable for a uniform random spread like before.|Les métaux rares et les gemmes n'apparaissent que loin des villes et en forêt profonde. Désactive pour revenir à une répartition uniforme aléatoire.

@@ -1,0 +1,85 @@
+module Base
+{
+    craftRecipe KF_Reforge_MetalTool
+    {
+        time = 600,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        Tags = KnoxForgeAnvil;PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        AllowBatchCraft = false,
+        Tooltip = Tooltip_craft_KF_Reforge,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 tags[base:barstockquarter],
+            item 1 tags[base:kfpickaxet0;base:kfaxet0;base:kfhammert0;base:kfchisel] flags[Prop2;IsDamaged] mappers[ReforgeMapper],
+            item 1 tags[base:smithinghammer;base:ballpeenhammer] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 mapper:ReforgeMapper,
+        }
+        itemMapper ReforgeMapper
+        {
+            Base.KF_BronzeAxe = Base.KF_BronzeAxe,
+            Base.KF_BronzeChisel = Base.KF_BronzeChisel,
+            Base.KF_BronzeHammer = Base.KF_BronzeHammer,
+            Base.KF_BronzePickaxe = Base.KF_BronzePickaxe,
+            Base.KF_CopperAxe = Base.KF_CopperAxe,
+            Base.KF_CopperChisel = Base.KF_CopperChisel,
+            Base.KF_CopperHammer = Base.KF_CopperHammer,
+            Base.KF_CopperPickaxe = Base.KF_CopperPickaxe,
+            Base.KF_DamascusAxe = Base.KF_DamascusAxe,
+            Base.KF_IronAxe = Base.KF_IronAxe,
+            Base.KF_IronChisel = Base.KF_IronChisel,
+            Base.KF_IronHammer = Base.KF_IronHammer,
+            Base.KF_IronPickaxe = Base.KF_IronPickaxe,
+            Base.KF_IronProspectorHammer = Base.KF_IronProspectorHammer,
+            Base.KF_MasterHammer = Base.KF_MasterHammer,
+            Base.KF_SteelAxe = Base.KF_SteelAxe,
+            Base.KF_SteelChisel = Base.KF_SteelChisel,
+            Base.KF_SteelHammer = Base.KF_SteelHammer,
+            Base.KF_SteelPickaxe = Base.KF_SteelPickaxe,
+            Base.KF_StoneProspectorHammer = Base.KF_StoneProspectorHammer,
+            Base.KF_TitaniumAxe = Base.KF_TitaniumAxe,
+            Base.KF_TitaniumChisel = Base.KF_TitaniumChisel,
+            Base.KF_TitaniumHammer = Base.KF_TitaniumHammer,
+            Base.KF_TitaniumPickaxe = Base.KF_TitaniumPickaxe,
+            Base.KF_TungstenAxe = Base.KF_TungstenAxe,
+            Base.KF_TungstenChisel = Base.KF_TungstenChisel,
+            Base.KF_TungstenHammer = Base.KF_TungstenHammer,
+            Base.KF_TungstenPickaxe = Base.KF_TungstenPickaxe,
+            default = Base.KF_BronzeAxe,
+        }
+    }
+
+    craftRecipe KF_Reknap_StoneTool
+    {
+        time = 300,
+        xpAward = Masonry:10,
+        Tags = InHandCraft,
+        category = KnoxForgeTools,
+        timedAction = Making,
+        AllowBatchCraft = false,
+        Tooltip = Tooltip_craft_KF_Reknap,
+        inputs
+        {
+            item 2 [Base.Stone2],
+            item 1 [Base.SharpedStone],
+            item 1 tags[base:kfpickaxet0;base:kfaxet0;base:kfhammert0;base:kfchisel] flags[Prop2;IsDamaged] mappers[ReknapMapper],
+        }
+        outputs
+        {
+            item 1 mapper:ReknapMapper,
+        }
+        itemMapper ReknapMapper
+        {
+            Base.KF_StoneChisel = Base.KF_StoneChisel,
+            Base.KF_StoneHammer = Base.KF_StoneHammer,
+            Base.KF_StonePickaxe = Base.KF_StonePickaxe,
+            default = Base.KF_StoneChisel,
+        }
+    }
+}

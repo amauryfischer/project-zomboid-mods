@@ -1,0 +1,5 @@
+# Caisse rudimentaire : premier rangement, fabrique a l'atelier de fortune et pose comme un meuble.
+ItemName|ItemName_Base.KF_RusticCrate|Rustic Crate|Caisse rudimentaire
+Recipes|Recipe_KF_CraftRusticCrate|Rustic Crate|Caisse rudimentaire
+Tooltip|Tooltip_craft_KF_RusticCrate|Lash branches into a small crate that holds 25. Place it with the furniture tool (Place tab), pick it up again to move it.|Lier des branches en une petite caisse de capacité 25. Se pose avec l'outil de déplacement de meubles (onglet Placer) et se ramasse pour la déplacer.
+Tooltip|Tooltip_item_KF_RusticCrate|A small wooden crate, capacity 25. Place it with the furniture tool (Place tab).|Petite caisse en bois, capacité 25. Se pose avec l'outil de déplacement de meubles (onglet Placer).

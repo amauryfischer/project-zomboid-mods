@@ -1,0 +1,27 @@
+IG_UI|IGUI_CraftingCategories_DIYMineral|Mineral Chemistry|Chimie minérale
+ItemName|Base.DIY_Min_WoodAsh|Wood Ash|Cendres de bois
+ItemName|Base.DIY_Min_Potash|Ash Alkali|Alcali de cendres
+ItemName|Base.DIY_Min_LimeLiquor|Lime Bath|Bain de chaux
+ItemName|Base.DIY_Min_FireStriker|Flint Striker|Briquet à silex
+ItemName|Base.DIY_Min_OchrePigment|Ochre Pigment|Pigment d'ocre
+ItemName|Base.DIY_Min_RedPigment|Red Earth Pigment|Pigment de terre rouge
+ItemName|Base.DIY_Min_GreenPigment|Green Copper Pigment|Pigment vert de cuivre
+Recipes|KnapFlintStriker|Knap a Flint Striker|Tailler un briquet à silex
+Recipes|RefitFireStriker|Refit a Flint Striker|Regarnir un briquet à silex
+Recipes|MixLimeMortar|Mix Lime Mortar|Gâcher un mortier de chaux
+Recipes|MakeLimeLiquor|Make a Lime Bath|Préparer un bain de chaux
+Recipes|BurnWoodIntoAsh|Burn Wood into Ash|Réduire du bois en cendres
+Recipes|LeachAshIntoPotash|Leach Ash into Alkali|Lessiver des cendres en alcali
+Recipes|MakeSoapFromPotash|Make Soap from Ash Alkali|Fabriquer du savon à l'alcali de cendres
+Recipes|MakeBoneMealFertilizer|Make Bone Meal Fertilizer|Fabriquer un engrais de poudre d'os
+Recipes|MeltSandIntoGlass|Melt Sand into Glass|Fondre du sable en verre
+Recipes|CalcineClayIntoOchre|Calcine Clay into Ochre|Calciner de l'argile en ocre
+Recipes|CalcineOchreIntoRedPigment|Calcine Ochre into Red Pigment|Calciner de l'ocre en pigment rouge
+Recipes|MakeVerdigrisPigment|Make Verdigris Pigment|Préparer un pigment de vert-de-gris
+Recipes|MakeRedPaintFromPigment|Make Red Paint from Pigment|Fabriquer de la peinture rouge au pigment
+Recipes|MakeYellowPaintFromOchre|Make Yellow Paint from Ochre|Fabriquer de la peinture jaune à l'ocre
+Recipes|MakeGreenPaintFromPigment|Make Green Paint from Pigment|Fabriquer de la peinture verte au pigment
+Recipes|MakeMineralDye|Bottle Mineral Dye|Mettre en bocal une teinture minérale
+Tooltip|Tooltip_DIY_Min_FireStriker|Struck against steel, this flint throws sparks. No fuel to run out of: when the stone wears down, fit another nodule and it lights again.|Frappé contre l'acier, ce silex crache des étincelles. Aucun combustible à trouver : quand la pierre s'use, on y remet un nodule et il rallume.
+Tooltip|Tooltip_DIY_Min_LimeLiquor|A tanning bath the leather rack accepts in place of brain matter.|Un bain de tannage que le séchoir à cuir accepte à la place de la cervelle.
+Tooltip|Tooltip_DIY_Min_Potash|The alkali left when wood ash is leached. Makes soap, feeds a garden, fluxes molten glass.|L'alcali que laissent les cendres lessivées. Il fait le savon, nourrit le potager, aide le verre à fondre.

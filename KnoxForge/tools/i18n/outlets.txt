@@ -1,0 +1,35 @@
+# Debouches des metaux sans usage : sorties vanilla, pas de nouvel item.
+Recipes|Recipe_KF_Cast_AluminumCanteen|Canteen (Aluminum)|Gourde (aluminium)
+Recipes|Recipe_KF_Cast_AluminumSaucepan|Saucepan (Aluminum)|Casserole (aluminium)
+Recipes|Recipe_KF_Cast_AluminumBakingPan|Baking Pan (Aluminum)|Plat à four (aluminium)
+Recipes|Recipe_KF_Cast_AluminumBucket|Bucket (Aluminum)|Seau (aluminium)
+Recipes|Recipe_KF_Forge_StainlessKnives|Table Knives (Stainless Steel)|Couteaux de table (inox)
+Recipes|Recipe_KF_Forge_StainlessKettle|Kettle (Stainless Steel)|Bouilloire (inox)
+Recipes|Recipe_KF_Forge_StainlessPot|Cooking Pot (Stainless Steel)|Marmite (inox)
+Recipes|Recipe_KF_Forge_CupronickelGoblet|Goblet (Cupronickel)|Gobelet (cupronickel)
+Recipes|Recipe_KF_Forge_CupronickelLadle|Ladles (Cupronickel)|Louches (cupronickel)
+Recipes|Recipe_KF_Forge_CupronickelWhisk|Whisks (Cupronickel)|Fouets (cupronickel)
+Recipes|Recipe_KF_Forge_NickelSilverSpoons|Spoons (Nickel Silver)|Cuillères (maillechort)
+Recipes|Recipe_KF_Forge_NickelSilverForks|Forks (Nickel Silver)|Fourchettes (maillechort)
+Recipes|Recipe_KF_Forge_NickelSilverGoblet|Goblet (Nickel Silver)|Gobelet (maillechort)
+Recipes|Recipe_KF_Cast_PewterGoblet|Goblet (Pewter)|Gobelet (étain-plomb)
+Recipes|Recipe_KF_Cast_PewterPlates|Plates (Pewter)|Assiettes (étain-plomb)
+Recipes|Recipe_KF_Cast_PewterBowls|Bowls (Pewter)|Bols (étain-plomb)
+Recipes|Recipe_KF_Shape_Crucible|Large Crucible (Unfired)|Grand creuset (cru)
+Recipes|Recipe_KF_Shape_CrucibleSmall|Small Crucible (Unfired)|Petit creuset (cru)
+Recipes|Recipe_KF_Fire_Crucible|Large Crucible (Fired)|Grand creuset (cuit)
+Recipes|Recipe_KF_Fire_CrucibleSmall|Small Crucible (Fired)|Petit creuset (cuit)
+Recipes|Recipe_KF_Cut_IronChunks|Iron Chunks (Cut)|Chutes de fer (débitage)
+Recipes|Recipe_KF_Cut_SteelChunks|Steel Chunks (Cut)|Chutes d'acier (débitage)
+Recipes|Recipe_KF_Cut_CopperScrap|Copper Scrap (Cut)|Chutes de cuivre (débitage)
+Recipes|Recipe_KF_Sew_SheetSack|Sack (from a sheet)|Sac (dans un drap)
+Tooltip|Tooltip_craft_KF_SheetSack|Sew a bed sheet into a digging sack. Needle and thread, nothing else. With a spade in hand, right-click sand, dirt, gravel or clay to fill it.|Coudre un drap en sac à creuser. Aiguille et fil, rien d'autre. Une bêche en main, clic droit sur du sable, de la terre, du gravier ou de l'argile.
+Recipes|Recipe_KF_Grind_BlackPowder|Black Powder|Poudre noire
+Recipes|Recipe_KF_Craft_DiamondWhetstone|Diamond Whetstone|Pierre à aiguiser diamantée
+ItemName|ItemName_Base.KF_DiamondWhetstone|Diamond Whetstone|Pierre à aiguiser diamantée
+Tooltip|Tooltip_item_KF_DiamondWhetstone|Diamond grit bonded to a stone block. It sharpens exactly like any other whetstone, and outlasts three of them.|De la poudre de diamant liée à un bloc de pierre. Elle affûte comme n'importe quelle autre pierre, et en vaut trois à l'usage.
+Tooltip|Tooltip_craft_KF_Crucible|Shape a crucible by hand. The pottery wheel makes finer ones; this one only has to hold molten metal.|Façonner un creuset à la main. Le tour de potier en fait de plus fins ; celui-ci n'a qu'à tenir du métal en fusion. Le sable se creuse à la bêche, un sac vide en main : cousez-en un dans un drap.
+Tooltip|Tooltip_craft_KF_CrucibleFire|Fire a crucible in the forge instead of a kiln. It opens the game's own scrap-melting recipes, which all demand one.|Cuire un creuset dans la forge plutôt qu'au four de potier. Il ouvre les recettes de refonte de ferraille du jeu, qui en réclament toutes un.
+Tooltip|Tooltip_craft_KF_Scrap|Cut an ingot into chunks. Vanilla blacksmithing recipes, nails included, ask for chunks and never for ingots.|Débiter un lingot en chutes. Les recettes de forge du jeu, clous compris, réclament des chutes et jamais des lingots.
+Tooltip|Tooltip_craft_KF_Outlet|Work an alloy that has no other use into something the world already knows.|Travailler un alliage sans autre usage pour en faire un objet que le monde connait deja.
+Tooltip|Tooltip_craft_KF_Powder|Grind sulfur with charcoal into black powder. The only source that does not cost you a cartridge.|Broyer du soufre avec du charbon pour obtenir de la poudre noire. La seule source qui ne coute pas une cartouche.

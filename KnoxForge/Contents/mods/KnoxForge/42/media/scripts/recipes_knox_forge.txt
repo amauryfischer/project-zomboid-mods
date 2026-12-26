@@ -1,0 +1,1782 @@
+module Base
+{
+    craftRecipe KF_CraftStonePickaxe
+    {
+        time = 200,
+        NeedToBeLearn = false,
+        SkillRequired = Maintenance:0,
+        xpAward = Maintenance:20,
+        Tags = KnoxForgeWorkshop,
+        category = KnoxForgeTools,
+        timedAction = CraftWeapon2H,
+        Tooltip = Tooltip_craft_KF_StoneTool,
+        inputs
+        {
+            item 1 [Base.TreeBranch2;Base.Plank;Base.LongHandle;Base.Handle] flags[Prop2;InheritCondition],
+            item 2 [Base.Stone2] flags[Prop1],
+            item 2 tags[base:simpleweaponbinding] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.KF_StonePickaxe,
+        }
+    }
+
+    craftRecipe KF_CraftStoneHammer
+    {
+        time = 200,
+        NeedToBeLearn = false,
+        SkillRequired = Maintenance:0,
+        xpAward = Maintenance:20,
+        Tags = InHandCraft,
+        category = KnoxForgeTools,
+        timedAction = CraftWeapon1H,
+        Tooltip = Tooltip_craft_KF_StoneTool,
+        inputs
+        {
+            item 1 [Base.TreeBranch2;Base.Plank;Base.LongHandle;Base.Handle] flags[Prop2;InheritCondition],
+            item 1 [Base.Stone2] flags[Prop1],
+            item 2 tags[base:simpleweaponbinding] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.KF_StoneHammer,
+        }
+    }
+
+    craftRecipe KF_CraftStoneSpade
+    {
+        time = 250,
+        NeedToBeLearn = false,
+        SkillRequired = Maintenance:0,
+        xpAward = Maintenance:20,
+        Tags = KnoxForgeWorkshop,
+        category = KnoxForgeTools,
+        timedAction = CraftWeapon2H,
+        Tooltip = Tooltip_craft_KF_StoneSpade,
+        inputs
+        {
+            item 1 tags[base:sharpknife;base:meatcleaver] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Base.LargeBranch;Base.Plank] flags[Prop2;InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.SpadeWood,
+        }
+    }
+
+    craftRecipe KF_CraftStoneProspectorHammer
+    {
+        time = 200,
+        NeedToBeLearn = false,
+        SkillRequired = Maintenance:0,
+        xpAward = Maintenance:20,
+        Tags = KnoxForgeWorkshop,
+        category = KnoxForgeTools,
+        timedAction = CraftWeapon1H,
+        Tooltip = Tooltip_craft_KF_Prospect,
+        inputs
+        {
+            item 1 [Base.TreeBranch2;Base.Plank;Base.LongHandle;Base.Handle] flags[Prop2;InheritCondition],
+            item 1 [Base.SharpedStone] flags[Prop1],
+            item 2 tags[base:simpleweaponbinding] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.KF_StoneProspectorHammer,
+        }
+    }
+
+    craftRecipe KF_CraftStoneChisel
+    {
+        time = 200,
+        NeedToBeLearn = false,
+        SkillRequired = Maintenance:0,
+        xpAward = Maintenance:20,
+        Tags = InHandCraft,
+        category = KnoxForgeTools,
+        timedAction = HammerStoneStanding,
+        Tooltip = Tooltip_craft_KF_StoneTool,
+        inputs
+        {
+            item 2 [Base.SharpedStone] flags[Prop2],
+            item 1 tags[base:hammerstone] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.KF_StoneChisel,
+        }
+    }
+
+    craftRecipe KF_CraftRusticCrate
+    {
+        time = 300,
+        NeedToBeLearn = false,
+        SkillRequired = Woodwork:0,
+        xpAward = Woodwork:20,
+        OnCreate = KnoxForge.Moveables.onCreate,
+        Tags = KnoxForgeWorkshop,
+        category = KnoxForgeBuild,
+        Tooltip = Tooltip_craft_KF_RusticCrate,
+        inputs
+        {
+            item 8 [Base.TreeBranch2;Base.WoodenStick2],
+            item 2 tags[base:simpleweaponbinding] flags[DontReplace],
+        }
+        outputs
+        {
+            item 1 Base.KF_RusticCrate,
+        }
+    }
+
+    craftRecipe KF_CraftPlankCrate
+    {
+        time = 400,
+        NeedToBeLearn = false,
+        SkillRequired = Woodwork:1,
+        xpAward = Woodwork:40,
+        OnCreate = KnoxForge.Moveables.onCreate,
+        Tags = KnoxForgeWorkshop,
+        category = KnoxForgeBuild,
+        Tooltip = Tooltip_craft_KF_PlankCrate,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 4 [Base.Plank],
+            item 4 [Base.Nails],
+        }
+        outputs
+        {
+            item 1 Base.KF_PlankCrate,
+        }
+    }
+
+    craftRecipe KF_CraftSheetMetalCrate
+    {
+        time = 500,
+        NeedToBeLearn = false,
+        SkillRequired = Woodwork:2,
+        xpAward = Woodwork:60,
+        OnCreate = KnoxForge.Moveables.onCreate,
+        Tags = KnoxForgeWorkshop,
+        category = KnoxForgeBuild,
+        Tooltip = Tooltip_craft_KF_SheetMetalCrate,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 4 [Base.SheetMetal],
+            item 2 [Base.IronBar],
+            item 4 [Base.Nails],
+        }
+        outputs
+        {
+            item 1 Base.KF_SheetMetalCrate,
+        }
+    }
+
+    craftRecipe KF_Smelt_Iron
+    {
+        time = 200,
+        SkillRequired = Blacksmith:0,
+        xpAward = Blacksmith:20,
+        AllowBatchCraft = true,
+        Tags = PrimitiveFurnace,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Smelt,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_IronOre;4:Base.IronOre],
+        }
+        outputs
+        {
+            item 1 Base.IronIngot,
+        }
+    }
+
+    craftRecipe KF_Smelt_Copper
+    {
+        time = 200,
+        SkillRequired = Blacksmith:0,
+        xpAward = Blacksmith:20,
+        AllowBatchCraft = true,
+        Tags = PrimitiveFurnace,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Smelt,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_CopperOre;4:Base.CopperOre],
+        }
+        outputs
+        {
+            item 1 Base.CopperIngot,
+        }
+    }
+
+    craftRecipe KF_Smelt_Tin
+    {
+        time = 200,
+        SkillRequired = Blacksmith:0,
+        xpAward = Blacksmith:20,
+        AllowBatchCraft = true,
+        Tags = PrimitiveFurnace,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Smelt,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_TinOre],
+        }
+        outputs
+        {
+            item 1 Base.KF_TinIngot,
+        }
+    }
+
+    craftRecipe KF_Smelt_Zinc
+    {
+        time = 200,
+        SkillRequired = Blacksmith:0,
+        xpAward = Blacksmith:20,
+        AllowBatchCraft = true,
+        Tags = PrimitiveFurnace,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Smelt,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_ZincOre],
+        }
+        outputs
+        {
+            item 1 Base.KF_ZincIngot,
+        }
+    }
+
+    craftRecipe KF_Smelt_Lead
+    {
+        time = 200,
+        SkillRequired = Blacksmith:0,
+        xpAward = Blacksmith:20,
+        AllowBatchCraft = true,
+        Tags = PrimitiveFurnace,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Smelt,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_LeadOre],
+        }
+        outputs
+        {
+            item 1 Base.KF_LeadIngot,
+        }
+    }
+
+    craftRecipe KF_Smelt_Nickel
+    {
+        time = 200,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        AllowBatchCraft = true,
+        Tags = PrimitiveFurnace,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Smelt,
+        inputs
+        {
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 4 tags[base:charcoal],
+            item 2 [Base.KF_NickelOre],
+        }
+        outputs
+        {
+            item 1 Base.KF_NickelIngot,
+        }
+    }
+
+    craftRecipe KF_Smelt_Silver
+    {
+        time = 200,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        AllowBatchCraft = true,
+        Tags = PrimitiveFurnace,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Smelt,
+        inputs
+        {
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 4 tags[base:charcoal],
+            item 2 [Base.KF_SilverOre],
+        }
+        outputs
+        {
+            item 1 Base.KF_SilverIngot,
+        }
+    }
+
+    craftRecipe KF_Smelt_Aluminum
+    {
+        time = 200,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        AllowBatchCraft = true,
+        Tags = PrimitiveFurnace,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Smelt,
+        inputs
+        {
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 4 tags[base:charcoal],
+            item 2 [Base.KF_AluminumOre],
+        }
+        outputs
+        {
+            item 1 Base.KF_AluminumIngot,
+        }
+    }
+
+    craftRecipe KF_Smelt_Gold
+    {
+        time = 200,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        AllowBatchCraft = true,
+        Tags = PrimitiveFurnace,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Smelt,
+        inputs
+        {
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 4 tags[base:charcoal],
+            item 2 [Base.KF_GoldOre],
+        }
+        outputs
+        {
+            item 1 Base.KF_GoldIngot,
+        }
+    }
+
+    craftRecipe KF_Smelt_Titanium
+    {
+        time = 200,
+        SkillRequired = Blacksmith:4,
+        xpAward = Blacksmith:100,
+        AllowBatchCraft = true,
+        Tags = KnoxForgeFoundry,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Smelt,
+        inputs
+        {
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 4 [Base.KF_Coal;Base.KF_CokedCoal],
+            item 2 [Base.KF_TitaniumOre],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumIngot,
+        }
+    }
+
+    craftRecipe KF_Smelt_Tungsten
+    {
+        time = 200,
+        SkillRequired = Blacksmith:6,
+        xpAward = Blacksmith:140,
+        AllowBatchCraft = true,
+        Tags = KnoxForgeFoundry,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Smelt,
+        inputs
+        {
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 4 [Base.KF_CokedCoal],
+            item 2 [Base.KF_TungstenOre],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenIngot,
+        }
+    }
+
+    craftRecipe KF_MakeCoke
+    {
+        time = 150,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        AllowBatchCraft = true,
+        Tags = PrimitiveFurnace,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Smelt,
+        inputs
+        {
+            item 4 [Base.KF_Coal],
+        }
+        outputs
+        {
+            item 3 Base.KF_CokedCoal,
+        }
+    }
+
+    craftRecipe KF_Pour_Iron
+    {
+        time = 600,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        AllowBatchCraft = true,
+        Tags = KnoxForgeFoundry,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Pour,
+        inputs
+        {
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 6 [Base.KF_CokedCoal],
+            item 8 [Base.KF_IronOre;4:Base.IronOre],
+        }
+        outputs
+        {
+            item 5 Base.IronIngot,
+        }
+    }
+
+    craftRecipe KF_Pour_Copper
+    {
+        time = 600,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        AllowBatchCraft = true,
+        Tags = KnoxForgeFoundry,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Pour,
+        inputs
+        {
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 6 [Base.KF_CokedCoal],
+            item 8 [Base.KF_CopperOre;4:Base.CopperOre],
+        }
+        outputs
+        {
+            item 5 Base.CopperIngot,
+        }
+    }
+
+    craftRecipe KF_Remelt_IronScrap
+    {
+        time = 600,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        AllowBatchCraft = true,
+        Tags = KnoxForgeFoundry,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Remelt,
+        inputs
+        {
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 4 [Base.KF_CokedCoal],
+            item 12 [Base.IronScrap;Base.ScrapMetal] mode:destroy flags[ItemCount;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.IronIngot,
+        }
+    }
+
+    craftRecipe KF_Remelt_SteelScrap
+    {
+        time = 600,
+        SkillRequired = Blacksmith:4,
+        xpAward = Blacksmith:100,
+        AllowBatchCraft = true,
+        Tags = KnoxForgeFoundry,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Remelt,
+        inputs
+        {
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 4 [Base.KF_CokedCoal],
+            item 12 [Base.SteelScrap] mode:destroy flags[ItemCount;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.SteelIngot,
+        }
+    }
+
+    craftRecipe KF_Remelt_Heavy
+    {
+        time = 600,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        AllowBatchCraft = true,
+        Tags = KnoxForgeFoundry,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_Remelt,
+        inputs
+        {
+            item 1 tags[base:tongs] mode:keep flags[MayDegradeLight],
+            item 6 [Base.KF_CokedCoal],
+            item 4 [Base.Extinguisher;Base.Oxygen_Tank;Base.PropaneTank;Base.DumbBell;Base.CircularSawblade;Base.HeavyChainLink;Base.Bell] mode:destroy flags[ItemCount;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 3 Base.IronIngot,
+        }
+    }
+
+    craftRecipe KF_Coke_Batch
+    {
+        time = 500,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        AllowBatchCraft = true,
+        Tags = KnoxForgeFoundry,
+        category = KnoxForgeMetal,
+        timedAction = Making_With_Kiln,
+        Tooltip = Tooltip_craft_KF_CokeBatch,
+        inputs
+        {
+            item 16 [Base.KF_Coal],
+        }
+        outputs
+        {
+            item 15 Base.KF_CokedCoal,
+        }
+    }
+
+    craftRecipe KF_Bars_Iron
+    {
+        time = 300,
+        SkillRequired = Blacksmith:0,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.IronIngot],
+        }
+        outputs
+        {
+            item 3 Base.IronBar,
+        }
+    }
+
+    craftRecipe KF_HalfBars_Iron
+    {
+        time = 300,
+        SkillRequired = Blacksmith:0,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.IronBar],
+        }
+        outputs
+        {
+            item 2 Base.IronBarHalf,
+        }
+    }
+
+    craftRecipe KF_QuarterBars_Iron
+    {
+        time = 300,
+        SkillRequired = Blacksmith:0,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.IronBarHalf],
+        }
+        outputs
+        {
+            item 2 Base.IronBarQuarter,
+        }
+    }
+
+    craftRecipe KF_Bars_Steel
+    {
+        time = 300,
+        SkillRequired = Blacksmith:0,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.SteelIngot],
+        }
+        outputs
+        {
+            item 3 Base.SteelBar,
+        }
+    }
+
+    craftRecipe KF_HalfBars_Steel
+    {
+        time = 300,
+        SkillRequired = Blacksmith:0,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.SteelBar],
+        }
+        outputs
+        {
+            item 2 Base.SteelBarHalf,
+        }
+    }
+
+    craftRecipe KF_QuarterBars_Steel
+    {
+        time = 300,
+        SkillRequired = Blacksmith:0,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.SteelBarHalf],
+        }
+        outputs
+        {
+            item 2 Base.SteelBarQuarter,
+        }
+    }
+
+    craftRecipe KF_Bars_Bronze
+    {
+        time = 300,
+        SkillRequired = Blacksmith:1,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_BronzeIngot],
+        }
+        outputs
+        {
+            item 3 Base.KF_BronzeBar,
+        }
+    }
+
+    craftRecipe KF_HalfBars_Bronze
+    {
+        time = 300,
+        SkillRequired = Blacksmith:1,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_BronzeBar],
+        }
+        outputs
+        {
+            item 2 Base.KF_BronzeBarHalf,
+        }
+    }
+
+    craftRecipe KF_QuarterBars_Bronze
+    {
+        time = 300,
+        SkillRequired = Blacksmith:1,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_BronzeBarHalf],
+        }
+        outputs
+        {
+            item 2 Base.KF_BronzeBarQuarter,
+        }
+    }
+
+    craftRecipe KF_Bars_Titanium
+    {
+        time = 300,
+        SkillRequired = Blacksmith:4,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumIngot],
+        }
+        outputs
+        {
+            item 3 Base.KF_TitaniumBar,
+        }
+    }
+
+    craftRecipe KF_HalfBars_Titanium
+    {
+        time = 300,
+        SkillRequired = Blacksmith:4,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBar],
+        }
+        outputs
+        {
+            item 2 Base.KF_TitaniumBarHalf,
+        }
+    }
+
+    craftRecipe KF_QuarterBars_Titanium
+    {
+        time = 300,
+        SkillRequired = Blacksmith:4,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumBarHalf],
+        }
+        outputs
+        {
+            item 2 Base.KF_TitaniumBarQuarter,
+        }
+    }
+
+    craftRecipe KF_Bars_Damascus
+    {
+        time = 300,
+        SkillRequired = Blacksmith:6,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_DamascusIngot],
+        }
+        outputs
+        {
+            item 3 Base.KF_DamascusBar,
+        }
+    }
+
+    craftRecipe KF_HalfBars_Damascus
+    {
+        time = 300,
+        SkillRequired = Blacksmith:6,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_DamascusBar],
+        }
+        outputs
+        {
+            item 2 Base.KF_DamascusBarHalf,
+        }
+    }
+
+    craftRecipe KF_QuarterBars_Damascus
+    {
+        time = 300,
+        SkillRequired = Blacksmith:6,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_DamascusBarHalf],
+        }
+        outputs
+        {
+            item 2 Base.KF_DamascusBarQuarter,
+        }
+    }
+
+    craftRecipe KF_Bars_TungstenSteel
+    {
+        time = 300,
+        SkillRequired = Blacksmith:7,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelIngot],
+        }
+        outputs
+        {
+            item 3 Base.KF_TungstenSteelBar,
+        }
+    }
+
+    craftRecipe KF_HalfBars_TungstenSteel
+    {
+        time = 300,
+        SkillRequired = Blacksmith:7,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelBar],
+        }
+        outputs
+        {
+            item 2 Base.KF_TungstenSteelBarHalf,
+        }
+    }
+
+    craftRecipe KF_QuarterBars_TungstenSteel
+    {
+        time = 300,
+        SkillRequired = Blacksmith:7,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelBarHalf],
+        }
+        outputs
+        {
+            item 2 Base.KF_TungstenSteelBarQuarter,
+        }
+    }
+
+    craftRecipe KF_Bars_Stainless
+    {
+        time = 300,
+        SkillRequired = Blacksmith:5,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_StainlessIngot],
+        }
+        outputs
+        {
+            item 3 Base.KF_StainlessBar,
+        }
+    }
+
+    craftRecipe KF_HalfBars_Stainless
+    {
+        time = 300,
+        SkillRequired = Blacksmith:5,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_StainlessBar],
+        }
+        outputs
+        {
+            item 2 Base.KF_StainlessBarHalf,
+        }
+    }
+
+    craftRecipe KF_QuarterBars_Stainless
+    {
+        time = 300,
+        SkillRequired = Blacksmith:5,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeMetal,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Bar,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.KF_StainlessBarHalf],
+        }
+        outputs
+        {
+            item 2 Base.KF_StainlessBarQuarter,
+        }
+    }
+
+    craftRecipe KF_Forge_CopperPickaxe
+    {
+        time = 400,
+        SkillRequired = Blacksmith:0,
+        xpAward = Blacksmith:20,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert0] mode:keep flags[Prop1;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.CopperIngot],
+            item 1 [Base.LongHandle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_CopperPickaxe,
+        }
+    }
+
+    craftRecipe KF_Forge_CopperAxe
+    {
+        time = 400,
+        SkillRequired = Blacksmith:0,
+        xpAward = Blacksmith:20,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert0] mode:keep flags[Prop1;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.CopperIngot],
+            item 1 [Base.LongHandle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_CopperAxe,
+        }
+    }
+
+    craftRecipe KF_Forge_CopperHammer
+    {
+        time = 400,
+        SkillRequired = Blacksmith:0,
+        xpAward = Blacksmith:20,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert0] mode:keep flags[Prop1;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.CopperIngot],
+            item 1 [Base.Handle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_CopperHammer,
+        }
+    }
+
+    craftRecipe KF_Forge_CopperChisel
+    {
+        time = 400,
+        SkillRequired = Blacksmith:0,
+        xpAward = Blacksmith:20,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert0] mode:keep flags[Prop1;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 1 [Base.CopperIngot],
+        }
+        outputs
+        {
+            item 1 Base.KF_CopperChisel,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzePickaxe
+    {
+        time = 400,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert0] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_BronzeIngot],
+            item 1 [Base.LongHandle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzePickaxe,
+        }
+    }
+
+    craftRecipe KF_Forge_IronPickaxe
+    {
+        time = 400,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert0] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.IronIngot],
+            item 1 [Base.LongHandle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_IronPickaxe,
+        }
+    }
+
+    craftRecipe KF_Forge_SteelPickaxe
+    {
+        time = 400,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert1] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.SteelIngot],
+            item 1 [Base.LongHandle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_SteelPickaxe,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumPickaxe
+    {
+        time = 400,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert2] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_TitaniumIngot],
+            item 1 [Base.LongHandle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumPickaxe,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenPickaxe
+    {
+        time = 400,
+        SkillRequired = Blacksmith:7,
+        xpAward = Blacksmith:160,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert3] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_TungstenSteelIngot],
+            item 1 [Base.LongHandle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenPickaxe,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeAxe
+    {
+        time = 400,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert0] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_BronzeIngot],
+            item 1 [Base.LongHandle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeAxe,
+        }
+    }
+
+    craftRecipe KF_Forge_IronAxe
+    {
+        time = 400,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert0] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.IronIngot],
+            item 1 [Base.LongHandle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_IronAxe,
+        }
+    }
+
+    craftRecipe KF_Forge_SteelAxe
+    {
+        time = 400,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert1] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.SteelIngot],
+            item 1 [Base.LongHandle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_SteelAxe,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumAxe
+    {
+        time = 400,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert2] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_TitaniumIngot],
+            item 1 [Base.LongHandle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumAxe,
+        }
+    }
+
+    craftRecipe KF_Forge_DamascusAxe
+    {
+        time = 400,
+        SkillRequired = Blacksmith:7,
+        xpAward = Blacksmith:160,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert3] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_DamascusIngot],
+            item 1 [Base.LongHandle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_DamascusAxe,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenAxe
+    {
+        time = 400,
+        SkillRequired = Blacksmith:7,
+        xpAward = Blacksmith:160,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert3] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_TungstenSteelIngot],
+            item 1 [Base.LongHandle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenAxe,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeHammer
+    {
+        time = 400,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert0] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_BronzeIngot],
+            item 1 [Base.Handle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeHammer,
+        }
+    }
+
+    craftRecipe KF_Forge_IronHammer
+    {
+        time = 400,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert0] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.IronIngot],
+            item 1 [Base.Handle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_IronHammer,
+        }
+    }
+
+    craftRecipe KF_Forge_SteelHammer
+    {
+        time = 400,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert1] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.SteelIngot],
+            item 1 [Base.Handle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_SteelHammer,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumHammer
+    {
+        time = 400,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert2] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_TitaniumIngot],
+            item 1 [Base.Handle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumHammer,
+        }
+    }
+
+    craftRecipe KF_Forge_MasterHammer
+    {
+        time = 400,
+        SkillRequired = Blacksmith:7,
+        xpAward = Blacksmith:160,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert3] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_DamascusIngot],
+            item 1 [Base.KF_ElectrumIngot],
+            item 1 [Base.Handle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_MasterHammer,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenHammer
+    {
+        time = 400,
+        SkillRequired = Blacksmith:7,
+        xpAward = Blacksmith:160,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert3] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 2 [Base.KF_TungstenSteelIngot],
+            item 1 [Base.Handle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenHammer,
+        }
+    }
+
+    craftRecipe KF_Forge_ProspectorHammer
+    {
+        time = 400,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert0] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 1 [Base.IronIngot],
+            item 1 [Base.Handle] flags[InheritCondition],
+        }
+        outputs
+        {
+            item 1 Base.KF_IronProspectorHammer,
+        }
+    }
+
+    craftRecipe KF_Forge_BronzeChisel
+    {
+        time = 400,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert0] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_BronzeIngot],
+        }
+        outputs
+        {
+            item 1 Base.KF_BronzeChisel,
+        }
+    }
+
+    craftRecipe KF_Forge_IronChisel
+    {
+        time = 400,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:40,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert0] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 1 [Base.IronIngot],
+        }
+        outputs
+        {
+            item 1 Base.KF_IronChisel,
+        }
+    }
+
+    craftRecipe KF_Forge_SteelChisel
+    {
+        time = 400,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert1] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 1 [Base.SteelIngot],
+        }
+        outputs
+        {
+            item 1 Base.KF_SteelChisel,
+        }
+    }
+
+    craftRecipe KF_Forge_TitaniumChisel
+    {
+        time = 400,
+        SkillRequired = Blacksmith:5,
+        xpAward = Blacksmith:120,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert2] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_TitaniumIngot],
+        }
+        outputs
+        {
+            item 1 Base.KF_TitaniumChisel,
+        }
+    }
+
+    craftRecipe KF_Forge_TungstenChisel
+    {
+        time = 400,
+        SkillRequired = Blacksmith:7,
+        xpAward = Blacksmith:160,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:kfhammert3] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 3 tags[base:charcoal],
+            item 1 [Base.KF_TungstenSteelIngot],
+        }
+        outputs
+        {
+            item 1 Base.KF_TungstenChisel,
+        }
+    }
+
+    craftRecipe KF_Forge_Tongs
+    {
+        time = 250,
+        SkillRequired = Blacksmith:0,
+        xpAward = Blacksmith:20,
+        Tags = PrimitiveForge,
+        category = KnoxForgeTools,
+        timedAction = HammerMetalStanding,
+        Tooltip = Tooltip_craft_KF_Tool,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 2 tags[base:charcoal],
+            item 1 [Base.CopperIngot;Base.KF_BronzeIngot;Base.IronBarQuarter],
+        }
+        outputs
+        {
+            item 1 Base.KF_Tongs,
+        }
+    }
+
+    craftRecipe KF_Cut_Ruby
+    {
+        time = 150,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeBuild,
+        timedAction = HammerStoneStanding,
+        Tooltip = Tooltip_craft_KF_Gem,
+        inputs
+        {
+            item 1 tags[base:kfchisel] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_RawRuby] flags[Prop2],
+        }
+        outputs
+        {
+            item 1 Base.Ruby,
+        }
+    }
+
+    craftRecipe KF_Cut_Sapphire
+    {
+        time = 150,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeBuild,
+        timedAction = HammerStoneStanding,
+        Tooltip = Tooltip_craft_KF_Gem,
+        inputs
+        {
+            item 1 tags[base:kfchisel] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_RawSapphire] flags[Prop2],
+        }
+        outputs
+        {
+            item 1 Base.Sapphire,
+        }
+    }
+
+    craftRecipe KF_Cut_Emerald
+    {
+        time = 150,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:80,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeBuild,
+        timedAction = HammerStoneStanding,
+        Tooltip = Tooltip_craft_KF_Gem,
+        inputs
+        {
+            item 1 tags[base:kfchisel] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_RawEmerald] flags[Prop2],
+        }
+        outputs
+        {
+            item 1 Base.Emerald,
+        }
+    }
+
+    craftRecipe KF_Cut_Diamond
+    {
+        time = 150,
+        SkillRequired = Blacksmith:4,
+        xpAward = Blacksmith:100,
+        AllowBatchCraft = true,
+        Tags = PrimitiveForge,
+        category = KnoxForgeBuild,
+        timedAction = HammerStoneStanding,
+        Tooltip = Tooltip_craft_KF_Gem,
+        inputs
+        {
+            item 1 tags[base:kfchisel] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.KF_RawDiamond] flags[Prop2],
+        }
+        outputs
+        {
+            item 1 Base.Diamond,
+        }
+    }
+
+    craftRecipe KF_Melt_Iron
+    {
+        time = 7200,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        Tags = KnoxForgeMelt,
+        category = KnoxForgeMetal,
+        overlayStyle = KFMelt,
+        Tooltip = Tooltip_craft_KF_Melt,
+        inputs
+        {
+            item 8 [Base.KF_IronOre;4:Base.IronOre],
+            item 6 [Base.KF_CokedCoal],
+        }
+        outputs
+        {
+            item 5 Base.IronIngot,
+        }
+    }
+
+    craftRecipe KF_Melt_Copper
+    {
+        time = 7200,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:60,
+        Tags = KnoxForgeMelt,
+        category = KnoxForgeMetal,
+        overlayStyle = KFMelt,
+        Tooltip = Tooltip_craft_KF_Melt,
+        inputs
+        {
+            item 8 [Base.KF_CopperOre;4:Base.CopperOre],
+            item 6 [Base.KF_CokedCoal],
+        }
+        outputs
+        {
+            item 5 Base.CopperIngot,
+        }
+    }
+}

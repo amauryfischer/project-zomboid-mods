@@ -1,0 +1,2 @@
+Sandbox|Sandbox_KnoxForge_StarterForageBoost|Starter material foraging|Fouille des matières de départ
+Sandbox|Sandbox_KnoxForge_StarterForageBoost_tooltip|Multiplies the chance of finding stone, flint and branches while foraging.|Multiplie les chances de trouver pierre, silex et branches en fouillant.

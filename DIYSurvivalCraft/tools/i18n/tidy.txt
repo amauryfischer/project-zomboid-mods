@@ -1,0 +1,2 @@
+IG_UI|IGUI_CraftingCategories_Maintenance|Maintenance|Entretien
+IG_UI|IGUI_CraftingCategories_Salvage|Salvage|Récupération
